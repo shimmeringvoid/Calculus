@@ -149,6 +149,7 @@
       doc.head.appendChild(s);
     }
 
+    var live = [];                          /* the live graphs on this page, for the self-test below */
     doc.querySelectorAll("figure[data-live]").forEach(function (fig) {
       var spec = graphs[fig.getAttribute("data-live")];
       var board = fig.querySelector(".board");
@@ -159,6 +160,7 @@
       btn.setAttribute("aria-pressed", "false");
       bar.appendChild(btn); fig.appendChild(bar);
       var still = null, calc = null;
+      live.push({ name: fig.getAttribute("data-live"), spec: spec, btn: btn, calc: function () { return calc; } });
 
       btn.addEventListener("click", function () {
         if (calc) {                         /* back to the drawn figure */
@@ -199,6 +201,41 @@
         });
       });
     });
+
+    /* Self-test: add &livecheck=1 to the address (figures.html has every graph) and each live
+       graph on the page is opened in turn; any expression Desmos rejects is listed at the top. */
+    if (/[?&]livecheck=/.test(window.location.search) && live.length) {
+      var report = doc.getElementById("livecheck");
+      if (!report) { report = doc.createElement("div"); report.id = "livecheck"; doc.body.insertBefore(report, doc.body.firstChild); }
+      report.hidden = false;
+      report.textContent = "Checking " + live.length + " live graphs…";
+      var lines = [], at = 0;
+      (function next() {
+        if (at >= live.length) { report.textContent = "Live graphs checked: " + live.length + "\n" + lines.join("\n"); return; }
+        var item = live[at++], tries = 0;
+        item.btn.click();
+        (function wait() {
+          var calc = item.calc();
+          if (!calc) {
+            if (++tries > 60) { lines.push(item.name + ": did not load"); next(); return; }
+            setTimeout(wait, 250); return;
+          }
+          setTimeout(function () {
+            var analysis = calc.expressionAnalysis || {}, bad = [], n = 0, id, k;
+            for (id in analysis) {
+              n++;
+              if (analysis[id] && analysis[id].isError) {
+                k = parseInt(id.slice(1), 10);
+                bad.push((item.spec.expr[k] ? item.spec.expr[k].latex : id) + "  [" + (analysis[id].errorMessage || "error") + "]");
+              }
+            }
+            lines.push(item.name + ": " + (bad.length ? "ERROR  " + bad.join("   ") : "ok, " + n + " expressions"));
+            item.btn.click();               /* back to the drawn figure */
+            next();
+          }, 1500);
+        })();
+      })();
+    }
   })();
 
   /* ---------- 7  3-D lab figures ---------- */

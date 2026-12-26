@@ -394,6 +394,16 @@ def apply_boxes(soup: BeautifulSoup, filename: str, sec: str = '') -> None:
             warn(f'box: only {taken} of {count} blocks for {needle!r} in {filename}')
 
 
+def figures_in(soup: BeautifulSoup) -> list[tuple[str, str]]:
+    """(name, caption html) of each figure in a piece of a page."""
+    out = []
+    for fig in soup.find_all('figure'):
+        if fig.get('data-live'):
+            cap = fig.find('figcaption')
+            out.append((fig['data-live'], cap.decode_contents() if cap else ''))
+    return out
+
+
 def lecture_sections(course: dict, ch: dict) -> list[dict]:
     """The sections of one chapter: [{'sec': '1.3', 'id': 's1-3', 'title': html, 'body': html, 'file': path}]."""
     folder = os.path.join(course['dir'], 'lectures')
@@ -417,7 +427,8 @@ def lecture_sections(course: dict, ch: dict) -> list[dict]:
                 apply_boxes(soup, name, sec)
                 polish(soup)
                 restructure(soup, sid, 3)
-                out.append({'sec': sec, 'id': sid, 'title': md_inline(m.group(2)), 'body': str(soup), 'file': f'{folder}/{name}'})
+                out.append({'sec': sec, 'id': sid, 'title': md_inline(m.group(2)), 'body': str(soup), 'file': f'{folder}/{name}',
+                            'figs': figures_in(soup)})
         return out
     for path in files:
         name = os.path.basename(path)
@@ -432,7 +443,7 @@ def lecture_sections(course: dict, ch: dict) -> list[dict]:
         polish(soup)
         restructure(soup, sid, 2)
         out.append({'sec': sec, 'id': sid, 'title': md_inline(m.group(2)), 'body': str(soup), 'file': f'{folder}/{name}',
-                    'own': sec.split('.')[0] == str(ch['no'])})
+                    'own': sec.split('.')[0] == str(ch['no']), 'figs': figures_in(soup)})
     # a supplement borrowed from another chapter (5.8 inside chapter 8) goes last, as in the exercises
     out.sort(key=lambda s: (not s['own'], [int(x) for x in s['sec'].split('.')]))
     return out
@@ -726,10 +737,17 @@ def footer(where: str) -> str:
             f'<a href="{GH}" style="color:inherit">source on GitHub</a></footer>')
 
 
+GALLERY: list[dict] = []          # every figure met while building the chapters, in reading order
+
+
 def chapter_page(seq: list[dict], i: int) -> str:
     entry = seq[i]
     course, ch = entry['course'], entry['ch']
     sections = lecture_sections(course, ch)
+    for s in sections:
+        for name, caption in s['figs']:
+            GALLERY.append({'name': name, 'caption': caption, 'course': course, 'href': f'{entry["file"]}#{s["id"]}',
+                            'where': f'{course["name"]} · §{s["sec"]}'})
     if not sections:
         warn(f'{entry["file"]}: no lecture sections found')
     ids = {s['id'] for s in sections}
@@ -846,6 +864,50 @@ def worked_page(seq: list[dict], i: int) -> str:
                 f'Open-Source Calculus — {course["name"]}: worked examples from past exams')
 
 
+def figures_page() -> str:
+    """Every figure on one page, each with a link to the section it belongs to."""
+    seen, parts = {}, []
+    for item in GALLERY:
+        if item['name'] in seen:
+            seen[item['name']]['also'].append(item)
+        else:
+            item['also'] = []
+            seen[item['name']] = item
+    for course in SD.COURSES:
+        figs = [it for it in seen.values() if it['course'] is course]
+        if not figs:
+            continue
+        block = [f'<section class="section" id="{course["key"]}">\n<div class="measure">\n<div class="sec-no">{esc(course["name"])}</div>\n'
+                 f'<h2>{len(figs)} figures</h2>']
+        for it in figs:
+            links = ' · '.join(f'<a href="{x["href"]}">{esc(x["where"])}</a>' for x in [it] + it['also'])
+            block.append(f'<figure data-live="{it["name"]}" id="{it["name"]}"><div class="board plot wide" data-fig="{it["name"]}"></div>'
+                         f'<figcaption>{it["caption"]} <span class="where">{links}</span></figcaption></figure>')
+        block.append('</div>\n</section>')
+        parts.append('\n'.join(block))
+    jump = ''.join(f'<a href="#{c["key"]}">{esc(c["name"])}</a>' for c in SD.COURSES)
+    body = f'''<nav class="topnav measure" aria-label="Course">
+  <a href="index.html">← All chapters</a>
+</nav>
+
+<header class="hero measure">
+  <div class="crumbs"><a href="index.html">Open-Source Calculus</a> · <b>Figures</b></div>
+  <div class="eyebrow">All three courses <span class="dot">·</span> {len(seen)} figures</div>
+  <h1>The <span class="q">Figures</span></h1>
+  <p class="lede">Every figure in the course on one page. Each caption ends with the section the figure belongs to.</p>
+  <nav class="jump" aria-label="Courses">{jump}</nav>
+</header>
+
+<main>
+<div id="livecheck" hidden></div>
+{(chr(10) * 2).join(parts)}
+</main>
+
+{footer("figures")}'''
+    return page('The Figures — Open-Source Calculus', 'Every figure of the Open-Source Calculus course on one page.',
+                place_figures(body), 'Open-Source Calculus — all figures')
+
+
 HERO_MARK = '''<div class="hero-mark" aria-hidden="true">
     <svg viewBox="0 0 360 170">
       <path d="M18 142 H342 M40 160 V14" fill="none" stroke="#5A5D66" stroke-width="1.1"/>
@@ -907,6 +969,7 @@ def index_page(seq: list[dict]) -> str:
       <span class="tag">How to use these pages</span>
       <p><strong>With pencil and paper.</strong> Every chapter can be read from start to finish without a computer. Do the exercises before opening their solutions; the “Show every solution” button is there for checking a whole set afterwards.</p>
       <p><strong>With Python, if you like.</strong> The labs are folded away at the end of a chapter; the button at the top of a chapter page opens or closes them. All {nlab} labs are Jupyter notebooks in the repository, each in a student version and a solution version, and each can be opened in Colab from its chapter page.</p>
+      <p><strong>The pictures.</strong> All the figures are gathered on <a href="figures.html">one page</a>, each with a link to the section it comes from.</p>
       <p><strong>As plain files.</strong> The notes, exercises and solutions are also kept as Markdown, readable directly on <a href="{GH}">GitHub</a>. Text is licensed CC BY 4.0 and code MIT, so the material may be reused and adapted with credit.</p>
     </div>
   </div>
@@ -959,6 +1022,7 @@ def main(argv: list[str]) -> int:
     pages = {'index.html': index_page(seq)}
     for i, entry in enumerate(seq):
         pages[entry['file']] = chapter_page(seq, i) if entry['kind'] == 'chapter' else worked_page(seq, i)
+    pages['figures.html'] = figures_page()
     check_pages(pages)
     stats = []
     for name, markup in pages.items():

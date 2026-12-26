@@ -499,6 +499,10 @@ svg.cfig .halo{paint-order:stroke;stroke:#FBFAF6;stroke-width:4px;stroke-linejoi
 .board.live{padding:0;height:min(470px,78vw);border-radius:3px}
 .board.live::before{display:none}
 .board.live .dcg-container{font-size:16px}
+figcaption .where{display:block;margin-top:6px;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.04em}
+figcaption .where a{color:var(--arrow);text-decoration:none}
+figcaption .where a:hover{text-decoration:underline}
+#livecheck{max-width:var(--maxw);margin:26px auto 0;padding:14px 26px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;color:var(--ink-soft)}
 .livenote{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.03em;color:var(--ink-faint);margin-top:8px}
 
 /* ---------- exercises ---------- */

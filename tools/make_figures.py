@@ -631,7 +631,8 @@ def _(n):
     F.curve(lo, -1.45, 2.14, 'c1').curve(hi, -1.7, 2.5, 'c1')
     F.pt(-1, 1).pt(2, 4)
     F.label(-1.3, lo(-1.3), 'y = x²', 'b', 'end', dx=-8, dy=4).label(1.35, hi(1.35), 'y = x + 2', 'b', 'end', dx=-12, dy=-6)
-    F.label(0.76, 0, 'x', 'a s', 'middle', dy=18).label(0.83, 1.8, 'dy', 'a s', 'start', dx=8)
+    F.arrow((1.0, 1.15), (1.0, 2.75), 'c2 thin', 'a')
+    F.label(0.76, 0, 'x', 'a s', 'middle', dy=18).label(1.0, 1.9, 'y', 'a s', 'start', dx=7)
     return F
 
 

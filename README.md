@@ -56,6 +56,7 @@ without code. Python is an optional track.
 index.html                       the front page of the web site
 calcN-chNN-<topic>.html          one page per chapter (generated; do not edit)
 calcN-worked-examples.html       exam-review pages (generated)
+figures.html                     every figure on one page (generated)
 assets/course.css, course.js     the stylesheet and script shared by every page
 assets/config.js                 site settings (the optional Desmos key lives here)
 assets/graphs.js                 the live-graph versions of some figures
@@ -116,6 +117,10 @@ Desmos API key of its own: get one at <https://www.desmos.com/my-api>, paste it
 into [`assets/config.js`](assets/config.js), and an "Explore this graph live"
 button appears under each of those figures. The graphs themselves are listed in
 [`assets/graphs.js`](assets/graphs.js) and are easy to add to.
+
+To try a key before saving it, add `?desmos=YOUR_KEY` to the address of any
+page. Adding `&livecheck=1` as well on `figures.html` opens every live graph in
+turn and lists, at the top of the page, any expression Desmos could not draw.
 
 ## Publishing with GitHub Pages
 
