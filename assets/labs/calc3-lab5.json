@@ -1,0 +1,31 @@
+{
+ "notebook": "calculus-3/labs/lab5_stokes_divergence_theorems_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Identity verified: div(curl(F)) = 0 (exterior derivative d^2 = 0)\nStokes Line Integral = 2*pi | Curl Surface Flux = 2*pi",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "div(H) = 3*x**2 + 3*y**2 + 3*z**2 | Total Outward Flux (Divergence Theorem) = 384*pi/5",
+   "images": [],
+   "plotly": [
+    "calc3-lab5-cell3-1"
+   ],
+   "widget": false,
+   "stills": [
+    "calc3-lab5-cell3-1.jpg"
+   ]
+  }
+ ]
+}

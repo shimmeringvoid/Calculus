@@ -1,0 +1,29 @@
+{
+ "notebook": "calculus-1/labs/lab1_limits_continuity_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "sin(3x)/x -> 3 | (x^2-9)/(x-3) -> 6 | |x|/x: right=1, left=-1",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Squeeze limit: 0",
+   "images": [
+    "calc1-lab1-cell3-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

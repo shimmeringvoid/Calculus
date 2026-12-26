@@ -1,0 +1,29 @@
+{
+ "notebook": "calculus-2/labs/lab1_transcendentals_growth_decay_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "d/dx atan(x) = 1/(x**2 + 1) | cosh^2 - sinh^2 = 1",
+   "images": [
+    "calc2-lab1-cell2-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "r = -0.00012097 / yr | Age of skull = 13304.65 years",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

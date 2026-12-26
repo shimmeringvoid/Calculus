@@ -1,0 +1,29 @@
+{
+ "notebook": "calculus-2/labs/lab4_infinite_series_taylor_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "T5(x) = x**5/120 - x**3/6 + x",
+   "images": [
+    "calc2-lab4-cell2-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "5-term Maclaurin approx = 0.74748677 | Error bound = 0.000758 (< 0.001)",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

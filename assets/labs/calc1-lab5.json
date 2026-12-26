@@ -1,0 +1,31 @@
+{
+ "notebook": "calculus-1/labs/lab5_volumes_revolution_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Volume of paraboloid: 8*pi",
+   "images": [],
+   "plotly": [
+    "calc1-lab5-cell2-1"
+   ],
+   "widget": false,
+   "stills": [
+    "calc1-lab5-cell2-1.jpg"
+   ]
+  },
+  {
+   "text": "About x-axis (Disk):   32*pi/5\nAbout y-axis (Shell):  8*pi\nAbout y-axis (Washer): 8*pi",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

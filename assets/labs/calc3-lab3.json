@@ -1,0 +1,31 @@
+{
+ "notebook": "calculus-3/labs/lab3_multiple_integrals_jacobians_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Exact Volume = 8*pi (25.132741) | SciPy dblquad = 25.132741",
+   "images": [],
+   "plotly": [
+    "calc3-lab3-cell2-1"
+   ],
+   "widget": false,
+   "stills": [
+    "calc3-lab3-cell2-1.jpg"
+   ]
+  },
+  {
+   "text": "Spherical Jacobian = rho**2*sin(phi) | Custom |J| = 1/2 | Integral = 2*sinh(1)/3",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

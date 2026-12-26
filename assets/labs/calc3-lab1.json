@@ -1,0 +1,31 @@
+{
+ "notebook": "calculus-3/labs/lab1_vectors_space_curves_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "A x B = [-6, 30, -12] | Area = 6*sqrt(30)",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Speed = 5 | Arc Length = 10*pi | kappa = 3/25 | tau = 4/25",
+   "images": [],
+   "plotly": [
+    "calc3-lab1-cell3-1"
+   ],
+   "widget": false,
+   "stills": [
+    "calc3-lab1-cell3-1.jpg"
+   ]
+  }
+ ]
+}

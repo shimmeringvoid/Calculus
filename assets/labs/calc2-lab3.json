@@ -1,0 +1,33 @@
+{
+ "notebook": "calculus-2/labs/lab3_parametric_arc_length_surface_area_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Cycloid arc length: 8",
+   "images": [
+    "calc2-lab3-cell2-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Exact Surface Area: 2*pi*(-3*sqrt(3) + 5*sqrt(5))/3",
+   "images": [],
+   "plotly": [
+    "calc2-lab3-cell3-1"
+   ],
+   "widget": false,
+   "stills": [
+    "calc2-lab3-cell3-1.jpg"
+   ]
+  }
+ ]
+}

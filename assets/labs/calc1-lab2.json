@@ -1,0 +1,36 @@
+{
+ "notebook": "calculus-1/labs/lab2_derivatives_newtons_method_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "f'(x) = 3*x**2 - 2\nL(x) at a=2: 10*x - 21",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Iter 0: x = 3.000000000000 | f(x) = 1.60e+01\nIter 1: x = 2.360000000000 | f(x) = 3.42e+00\nIter 2: x = 2.127196780159 | f(x) = 3.71e-01\nIter 3: x = 2.095136036934 | f(x) = 6.53e-03\nIter 4: x = 2.094551673824 | f(x) = 2.15e-06\nIter 5: x = 2.094551481542 | f(x) = 2.33e-13\nIter 6: x = 2.094551481542 | f(x) = -8.88e-16",
+   "images": [
+    "calc1-lab2-cell3-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "dy/dx = (x**2 - 2*y)/(2*x - y**2) | slope at (3,3) = -1",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

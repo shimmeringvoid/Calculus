@@ -1,0 +1,31 @@
+{
+ "notebook": "calculus-2/labs/lab5_polar_conics_folium_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Exact Cardioid Area: 3*pi/2",
+   "images": [
+    "calc2-lab5-cell2-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Exact Folium of Descartes Loop Area (a=2): 6",
+   "images": [
+    "calc2-lab5-cell3-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

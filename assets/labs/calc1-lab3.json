@@ -1,0 +1,40 @@
+{
+ "notebook": "calculus-1/labs/lab3_optimization_curve_sketching_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Symbolic r_opt = 6.827841 cm | Numerical r_opt = 6.827840 cm\nOptimal height h_opt = 6.827841 cm (Notice h_opt == r_opt!)",
+   "images": [
+    "calc1-lab3-cell2-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Critical points: [0, 3] | Inflection points: [0, 2]",
+   "images": [
+    "calc1-lab3-cell3-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Final weight w = 2.999601 (True minimum w* = 3.0)",
+   "images": [
+    "calc1-lab3-cell4-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

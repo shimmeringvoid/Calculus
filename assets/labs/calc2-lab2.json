@@ -1,0 +1,27 @@
+{
+ "notebook": "calculus-2/labs/lab2_integration_techniques_numerical_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "IBP: 1/4 + exp(2)/4 | PFD: -1/(x + 3) + 3/(x - 3) + 5/x | Improper: pi/2",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Simpson (n=10) = 0.7468249483 | SciPy quad = 0.7468241328 | Error = 8.15e-07",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

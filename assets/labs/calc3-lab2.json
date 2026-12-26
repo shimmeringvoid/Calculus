@@ -1,0 +1,29 @@
+{
+ "notebook": "calculus-3/labs/lab2_gradients_optimization_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Point (0, 0): D = -9, f_xx = 0 -> Saddle\nPoint (1, 1): D = 27, f_xx = 6 -> Local Min",
+   "images": [
+    "calc3-lab2-cell2-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Closest point: (1, 2, 2) | Min dist = 3\nOptimal interface x1 = 1.362650 | n1*sin(t1) = 0.80620091 | n2*sin(t2) = 0.80620091",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

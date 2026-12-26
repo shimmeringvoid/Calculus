@@ -1,0 +1,27 @@
+{
+ "notebook": "calculus-1/labs/lab4_riemann_sums_ftc_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Exact Integral: 2 + 3*pi/2 (approx 6.71238898)\n    Left (n=100): 6.71222448 | Error = 1.64e-04\n   Right (n=100): 6.71222448 | Error = 1.64e-04\nMidpoint (n=100): 6.71247123 | Error = 8.22e-05",
+   "images": [],
+   "plotly": [],
+   "widget": true,
+   "stills": []
+  },
+  {
+   "text": "G'(x) = 2*x*sin(x**4)",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

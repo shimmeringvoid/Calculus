@@ -1,0 +1,29 @@
+{
+ "notebook": "calculus-3/labs/lab4_vector_fields_greens_theorem_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "2D Curl = 0 (Conservative!) | Work (0,0)->(2,1) = 6",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Direct Line Integral = 3*pi/2 | Green Double Integral = 3*pi/2",
+   "images": [
+    "calc3-lab4-cell3-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}
