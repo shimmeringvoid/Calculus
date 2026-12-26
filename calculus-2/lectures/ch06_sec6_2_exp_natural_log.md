@@ -24,7 +24,7 @@ In base $e$ (where $\ln e = 1$), calculus becomes remarkably clean:
 
 $$\frac{d}{dx} e^x = e^x \qquad \text{and} \qquad \frac{d}{dx} \ln x = \frac{1}{x}$$
 
-*(Perhaps “$e$” really stands for “easy”!) *
+*(Perhaps “$e$” really stands for “easy”!)*
 
 ---
 
@@ -34,7 +34,7 @@ $$\frac{d}{dx} e^{f(x)} = e^{f(x)} \cdot f'(x) \qquad \text{and} \qquad \frac{d}
 
 The quantity $\frac{f'(x)}{f(x)}$ is called the **relative rate of change** of $f$.
 
-> **Intuition:** Imagine Bill Gates won $1,000,000 in a lottery. His absolute rate of change $f'$ equals $1,000,000—the same as mine if I won. For Bill, $\frac{f'}{f} \approx \frac{1{,}000{,}000}{50{,}000{,}000{,}000} = \frac{1}{50{,}000}$ barely registers; for me, $\frac{f'}{f} \approx \frac{1{,}000{,}000}{5{,}000} = 200$ is life-changing. The derivative of $\ln f$ captures that relative impact.
+> **Intuition:** Imagine Bill Gates won \$1,000,000 in a lottery. His absolute rate of change $f'$ equals \$1,000,000—the same as mine if I won. For Bill, $\frac{f'}{f} \approx \frac{1{,}000{,}000}{50{,}000{,}000{,}000} = \frac{1}{50{,}000}$ barely registers; for me, $\frac{f'}{f} \approx \frac{1{,}000{,}000}{5{,}000} = 200$ is life-changing. The derivative of $\ln f$ captures that relative impact.
 
 ### Corresponding Integral Formulas
 

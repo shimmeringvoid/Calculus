@@ -29,7 +29,7 @@ Points where concavity switches from up to down (or vice versa, where $f''(x) = 
    $$\frac{d(D^2)}{dx} = 2(x - 1) + 6(3x - 7) = 20x - 44 = 0 \implies x = \frac{11}{5}$$
    Minimum distance: $D = \dfrac{4}{\sqrt{10}} = \dfrac{2\sqrt{10}}{5} \approx 1.2649$.
 
-2. **Rectangular Fence with Fixed Budget ($2,400):**
+2. **Rectangular Fence with Fixed Budget (\$2,400):**
    Three sides cost $\$8/\text{ft}$ and the fourth costs $\$12/\text{ft}$. Let $x$ be the length of the $\$12$ side (and its opposite $\$8$ side), and $y$ be the other two sides:
    $$\text{Cost} = (12 + 8)x + (8 + 8)y = 20x + 16y = 2400 \implies y = 150 - \frac{5}{4}x$$
    Maximize area $A(x) = xy = 150x - \frac{5}{4}x^2$:

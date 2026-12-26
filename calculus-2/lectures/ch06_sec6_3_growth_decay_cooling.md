@@ -21,9 +21,9 @@ This differential equation models any process whose rate of change is proportion
 ### Continuous Compounding of Interest
 1. **One cent for 2,110 years at $r = 0.01$:**
    $$A(2110) = 0.01 e^{(0.01)(2110)} = 0.01 e^{21.1} \approx \$14{,}575{,}167.96$$
-2. **Present value for $1,000,000 in 30 years at $8\%$:**
+2. **Present value for \$1,000,000 in 30 years at 8%:**
    $$A_0 e^{0.08(30)} = 1{,}000{,}000 \implies A_0 = \frac{1{,}000{,}000}{e^{2.4}} \approx \$90{,}717.95$$
-3. **Rate needed to grow $3,000 to $300,000 in 25 years:**
+3. **Rate needed to grow \$3,000 to \$300,000 in 25 years:**
    $$e^{25r} = 100 \implies r = \frac{\ln 100}{25} \approx 18.42\%$$
 4. **Doubling time at $5\%$ continuous interest:**
    $$e^{0.05t} = 2 \implies t = \frac{\ln 2}{0.05} \approx 13.8629\text{ years}$$
