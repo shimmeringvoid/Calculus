@@ -98,6 +98,10 @@ As $`x \to 0^+`$, both $`\cos x \to 1`$ and $`\frac{1}{\cos x} \to 1`$ (and by e
 \lim_{x \to 0} \frac{\sin x}{x} = 1
 ```
 
+![The graph of x squared times sine of one over x, squeezed between the parabolas x squared and minus x squared.](../../figures/c1-squeeze.svg)
+
+*Figure. Trapped between −x² and x², the wildly oscillating x² sin(1/x) has nowhere to go but 0 as x → 0.*
+
 ---
 
 ## 4. Limits Involving Infinity

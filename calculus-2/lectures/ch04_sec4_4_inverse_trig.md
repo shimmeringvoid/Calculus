@@ -43,6 +43,10 @@ Corresponding integral formula:
 \int \frac{dx}{\sqrt{1 - x^2}} = \sin^{-1} x + C, \qquad x \in (-1, 1)
 ```
 
+![The graphs of arcsine on the interval from minus 1 to 1 and of arctangent with its horizontal asymptotes at plus and minus pi over 2.](../../figures/c2-arctan.svg)
+
+*Figure. Two inverse trigonometric graphs. arcsin lives only on [−1, 1] and its slope 1/√(1 − x²) blows up at the ends; arctan is defined everywhere and levels off at ±π/2, its slope 1/(1 + x²) dying away.*
+
 ---
 
 ### The Arc Cosine ($`\cos^{-1} x = \arccos x`$)

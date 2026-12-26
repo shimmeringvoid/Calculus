@@ -38,6 +38,10 @@ Dividing $`\cosh^2 t - \sinh^2 t = 1`$ by $`\cosh^2 t`$ and $`\sinh^2 t`$ yields
 1 - \tanh^2 t = \operatorname{sech}^2 t \qquad \text{and} \qquad \coth^2 t - 1 = \operatorname{csch}^2 t
 ```
 
+![The graphs of hyperbolic cosine and hyperbolic sine, with half of e to the x shown dashed.](../../figures/c2-hyperbolic.svg)
+
+*Figure. cosh and sinh are the even and odd parts of eˣ. For large x both hug ½eˣ; cosh bottoms out at 1, the shape of a hanging chain.*
+
 ---
 
 ## 2. Derivatives of Hyperbolic Functions

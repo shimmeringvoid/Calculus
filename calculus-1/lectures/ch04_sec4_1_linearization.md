@@ -41,3 +41,7 @@ L(x) = f(a) + f'(a)(x - a)
    * Exact value: $`f(1.01) = (1.01)^3 - 5(1.01)^2 + 3(1.01) - 1 = -2.040199`$
 
    * Absolute error: $`|f(1.01) - L(1.01)| = 0.000199`$
+
+![The curve y = square root of x with its tangent line at x = 4, and the small gap between them at x = 6.](../../figures/c1-linearization.svg)
+
+*Figure. Near the point of tangency the tangent line is almost indistinguishable from the curve; the gap between them is the error of the linear approximation.*

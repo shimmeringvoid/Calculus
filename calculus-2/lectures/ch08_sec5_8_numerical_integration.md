@@ -36,6 +36,10 @@ S_n = \frac{\Delta x}{3}\Big[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \cdots + 2f(
 
 *(Notice the exact weighting relation: $`S_{2n} = \frac{2M_n + T_n}{3}`$. Because the Midpoint Rule's error is roughly half as large as the Trapezoidal Rule's error with the opposite sign, this weighted average cancels the $`O(\Delta x^2)`$ error term completely!)*
 
+![A curve sampled at five points, with a dashed parabola through the first three points and another through the last three.](../../figures/c2-simpson.svg)
+
+*Figure. Simpson's Rule fits a parabola through each consecutive triple of sample points. The parabolas (dashed) follow the curve so closely that the error falls like 1/n⁴.*
+
 ---
 
 ## 2. Error Bounds & Convergence Rates
@@ -79,6 +83,10 @@ From Section 8.2 Example 9, $`L = \int_0^{2\pi}\sqrt{1 + \cos^2 t}\,dt \approx 7
 * With $`n = 8`$ subintervals ($`\Delta t = \pi/4`$): $`S_8 \approx 7.65835785`$ (error $`\approx 1.80 \times 10^{-2}`$)
 
 * With $`n = 16`$ subintervals ($`\Delta t = \pi/8`$): $`S_{16} \approx 7.64056481`$ (error $`\approx 1.69 \times 10^{-4}`$ — over a **100×** error reduction from doubling $`n`$!)
+
+![Four trapezoids approximating the area under y = 1 over x from 1 to 2.](../../figures/trapezoid-rule.svg)
+
+*Figure. The Trapezoidal Rule with n = 4 on ∫₁² dx/x = ln 2: straight chords replace the curve. Because 1/x is concave up, every chord lies above it and the estimate is slightly too big.*
 
 ---
 

@@ -34,6 +34,10 @@ Find $`\displaystyle \lim_{x \to 0^+} f(x)`$ and $`\displaystyle \lim_{x \to 0^-
 \lim_{x \to 0^-} f(x) = 0
 ```
 
+![A piecewise graph with a jump at x = 1: the left branch approaches height 1 and the right branch starts at height 2.](../../figures/c1-one-sided.svg)
+
+*Figure. Approaching x = 1 from the left the heights head for 1; from the right they head for 2. The one-sided limits disagree, so the two-sided limit does not exist.*
+
 ---
 
 ### Example 2: Jump Discontinuity at $`x = 1`$ (Geometrically)

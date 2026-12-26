@@ -16,6 +16,10 @@ For any non-zero constants $`A`$ and $`r`$, differentiating $`y = Ae^{rt}`$ give
 
 This differential equation models any process whose rate of change is proportional to the quantity present—continuous compounding of interest, unconstrained population growth ($`r \gt 0`$), and radioactive decay ($`r \lt 0`$). Here $`A = y(0)`$ is the initial amount, and $`r = \frac{y'}{y}`$ is the constant **relative rate of change**.
 
+![An exponential growth curve and an exponential decay curve, with the decay curve marked at one and two half-lives.](../../figures/c2-growth-decay.svg)
+
+*Figure. Solutions of y′ = ry. With r > 0 the quantity doubles in every stretch of length (ln 2)/r; with r < 0 it halves in every stretch of length (ln 2)/|r|, the half-life.*
+
 ---
 
 ## 2. Worked Applications

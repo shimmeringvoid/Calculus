@@ -57,6 +57,10 @@ Taking $`n \to \infty`$, since $`r^{n+1} \to 0`$ when $`|r| \lt 1`$:
 
 * **Example 7 (Linearity):** $`\displaystyle \sum_{n=0}^{\infty}\left(\frac{1}{n^2 + 3n + 2} - \frac{1}{5^n}\right) = 1 - \frac{5}{4} = -\frac{1}{4}`$.
 
+![The partial sums of one half plus one quarter plus one eighth and so on, plotted as points rising toward the line y = 1.](../../figures/c2-partial-sums.svg)
+
+*Figure. Zeno's walk: ½ + ¼ + ⅛ + ⋯. Each term covers half the distance that remains, so the partial sums climb toward 1 and never pass it. The sum of a series is the limit of its partial sums.*
+
 ---
 
 ## 2. The $`n`$th-Term Divergence Test

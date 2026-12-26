@@ -37,3 +37,7 @@ V_x = \pi\int_0^2 (x^2)^2\,dx = \pi\left[\frac{x^5}{5}\right]_0^2 = \frac{32\pi}
      $`\displaystyle V_y = \pi\int_0^4 \Big(2^2 - (\sqrt{y})^2\Big)\,dy = \pi\left[4y - \frac{y^2}{2}\right]_0^4 = \pi(16 - 8) = 8\pi`$
 
 Both methods yield the exact same volume $`8\pi`$. *(Render these 3D solids of revolution interactively with Plotly in **Calculus I, Lab 5**.)*
+
+![The region under y = x squared from 0 to 2 with one vertical strip and one horizontal strip, to be revolved about the y-axis.](../../figures/c1-shell-washer.svg)
+
+*Figure. One region, two ways to slice it for rotation about the y-axis: a vertical strip sweeps out a cylindrical shell (integrate in x); a horizontal strip sweeps out a washer (integrate in y).*

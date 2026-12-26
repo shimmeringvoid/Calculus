@@ -49,3 +49,7 @@ A'(x) = 150 - \frac{5}{2}x = 0 \implies x = 60\text{ ft},\quad y = 75\text{ ft},
 ```
 
 *(Explore constrained optimization and 1D Gradient Descent in Python using **Calculus I, Lab 3**.)*
+
+![The line y = 3x, the point P = (1, 7), and the perpendicular segment from P to the nearest point Q on the line.](../../figures/c1-closest-point.svg)
+
+*Figure. The closest point on a line: minimizing the squared distance from P = (1, 7) to the line y = 3x picks out the foot of the perpendicular, Q = (11/5, 33/5).*

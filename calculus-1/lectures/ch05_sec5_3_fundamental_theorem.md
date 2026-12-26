@@ -51,3 +51,7 @@ When both limits of integration are differentiable functions of $`x`$, applying 
 ```
 
 * **Example:** $`\displaystyle \frac{d}{dx}\int_0^{x^2} \sin(t^2)\,dt = \sin\big((x^2)^2\big)\cdot 2x - 0 = 2x\sin(x^4)`$ *(verified symbolically in **Calculus I, Lab 4**)*.
+
+![The area under a curve from a to x, with a thin extra strip of width dx at its right-hand edge.](../../figures/c1-ftc.svg)
+
+*Figure. Why the derivative of the area function is the integrand: nudging x by dx adds a sliver of area that is very nearly a rectangle, f(x) high and dx wide.*

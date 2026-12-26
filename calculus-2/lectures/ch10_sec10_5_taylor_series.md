@@ -32,6 +32,10 @@ The error in approximating $`f(x)`$ by $`T_n(x)`$ satisfies, for some $`c`$ betw
 
 *(Actual error: $`\approx 8.126 \times 10^{-6}`$.)*
 
+![The sine curve together with its Taylor polynomials of degrees 1, 3, 5 and 7.](../../figures/c2-taylor-sine.svg)
+
+*Figure. Taylor polynomials of sin x centered at 0. Each new term buys agreement over a wider interval: T₁ is the tangent line, and T₇ stays close out to about ±π.*
+
 ---
 
 ## 2. Canonical Maclaurin Series Expansions

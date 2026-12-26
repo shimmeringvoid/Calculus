@@ -40,6 +40,10 @@ A vector $`\mathbf{v} = \langle v_1, v_2, v_3 \rangle`$ has magnitude $`|\mathbf
 
 * **Example:** For $`\mathbf{A} = \langle 7, 2 \rangle`$ and $`\mathbf{B} = \langle -2, -3 \rangle`$, $`\mathbf{A}\cdot\mathbf{B} = -20`$ and $`|\mathbf{B}|^2 = 13`$, so $`\operatorname{proj}_{\mathbf{B}}(\mathbf{A}) = \left\langle \dfrac{40}{13},\ \dfrac{60}{13} \right\rangle`$.
 
+![Two vectors A and B from a common point, with the projection of A onto B and the perpendicular dropped from the tip of A.](../../figures/c3-projection.svg)
+
+*Figure. The projection of A onto B is the shadow A casts on the line of B. Its length is |A| cos θ = (A·B)/|B|, and what is left over is perpendicular to B.*
+
 ## 12.4 Cross Product, Areas & Volumes
 
 ```math
@@ -51,6 +55,10 @@ A vector $`\mathbf{v} = \langle v_1, v_2, v_3 \rangle`$ has magnitude $`|\mathbf
 * **Parallelepiped Volume (Box Product):** $`V = \big|\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})\big|`$ (tetrahedron volume $`= \frac{1}{6}V`$).
 
 * **Example:** For $`\mathbf{A} = \langle -6, 0, 3 \rangle`$ and $`\mathbf{B} = \langle 2, 2, 4 \rangle`$, $`\mathbf{A} \times \mathbf{B} = \langle -6, 30, -12 \rangle`$ and $`\text{Area} = \sqrt{1080} = 6\sqrt{30}`$.
+
+![A parallelogram spanned by vectors A and B, with its height drawn in.](../../figures/c3-cross-area.svg)
+
+*Figure. The length of A × B is the area of the parallelogram on A and B: base |A| times height |B| sin θ. The vector itself points straight out of the page.*
 
 ## 12.5 Lines, Planes & Quadric Surfaces
 

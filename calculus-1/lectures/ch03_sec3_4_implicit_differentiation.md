@@ -44,3 +44,7 @@ Substitute $`x = -1`$ and $`y = 2`$ immediately (much easier than solving symbol
 So the tangent line at $`(-1, 2)`$ is $`y - 2 = \frac{4}{3}(x + 1)`$.
 
 3. **Vertical Tangent Lines (Example 5):** If substituting $`(x_0, y_0)`$ after implicit differentiation yields a contradiction (such as $`0 \cdot \frac{dy}{dx} = 1`$), then the assumption that $`\frac{dy}{dx}`$ exists fails—the curve has a **vertical tangent line** at that point.
+
+![A circle of radius 5 with the radius to the point (3, 4) and the tangent line there.](../../figures/c1-implicit-circle.svg)
+
+*Figure. On the circle x² + y² = 25 the tangent is perpendicular to the radius, so its slope is −x/y: at (3, 4) that is −3/4.*

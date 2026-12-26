@@ -32,6 +32,10 @@ At any regular point along a smooth curve, three mutually orthogonal unit vector
 
 3. **Unit Binormal:** $`\mathbf{B}(t) = \mathbf{T}(t) \times \mathbf{N}(t)`$ *(orthogonal to the osculating plane)*
 
+![A helix winding around a vertical axis, with the unit tangent and unit normal vectors drawn at one point.](../../figures/c3-helix.svg)
+
+*Figure. A helix with part of its moving frame: at every point the unit tangent T points along the motion and the unit normal N points toward the axis, the way the curve is turning.*
+
 ## 13.4 Curvature, Torsion & Acceleration Components
 
 * **Curvature** (rate at which the curve bends):

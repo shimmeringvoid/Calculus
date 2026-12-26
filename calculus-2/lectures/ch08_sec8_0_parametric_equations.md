@@ -38,6 +38,10 @@ x = a + A\cos t, \qquad y = b + B\sin t \qquad (0 \le t \lt 2\pi)
 
 * **Lissajous Figures:** $`x = A\cos(mt),\ y = B\sin(nt)`$ for positive integers $`m, n`$ (e.g., $`x = 3\cos t,\ y = \sin 3t`$).
 
+![Two arches of a cycloid with the rolling circle shown at one instant.](../../figures/c2-cycloid.svg)
+
+*Figure. A curve no single formula y = f(x) describes comfortably: the cycloid x = t − sin t, y = 1 − cos t, traced by a point on the rim of a rolling wheel.*
+
 ---
 
 ## 2. Calculus with Parametric Equations: Slope, Speed & Curvature

@@ -52,3 +52,7 @@ In plain English: *to get continuously from here to there, you must pass through
 ### Surprising Consequence: 1D Brouwer Fixed-Point Theorem
 
 If $`f`$ is continuous on $`[a, b]`$ and maps $`[a, b]`$ into $`[a, b]`$ (so $`a \le f(x) \le b`$ for all $`x \in [a, b]`$), then there exists at least one **fixed point** $`c \in [a, b]`$ such that $`f(c) = c`$. *(Proof sketch: apply the IVT to $`g(x) = f(x) - x`$, since $`g(a) \ge 0`$ and $`g(b) \le 0`$.)*
+
+![A continuous curve from the point a, f of a up to the point b, f of b, crossing the horizontal level N at x = c.](../../figures/c1-ivt.svg)
+
+*Figure. A continuous graph cannot get from height f(a) to height f(b) without crossing every level N in between.*

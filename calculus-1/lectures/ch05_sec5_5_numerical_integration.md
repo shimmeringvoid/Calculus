@@ -29,3 +29,7 @@ S_n = \frac{\Delta x}{3}\Big[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \cdots + 4f(
 ```
 
 In Python, `scipy.integrate.quad` uses adaptive quadrature to achieve near machine-precision accuracy automatically.
+
+![Four trapezoids approximating the area under y = 1 over x from 1 to 2.](../../figures/trapezoid-rule.svg)
+
+*Figure. The Trapezoidal Rule with n = 4 on ∫₁² dx/x = ln 2: straight chords replace the curve. Because 1/x is concave up, every chord lies above it and the estimate is slightly too big.*

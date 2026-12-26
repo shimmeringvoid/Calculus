@@ -47,6 +47,10 @@ Thus $`\ln(xy) = \ln x + C`$. Setting $`x = 1`$ gives $`\ln y = 0 + C \implies C
 
 * **Quotient Rule:** $`\ln(x/y) = \ln(x \cdot y^{-1}) = \ln x - \ln y`$.
 
+![The curve y = 1 over t with the area between t = 1 and t = x shaded.](../../figures/c2-ln-area.svg)
+
+*Figure. The natural logarithm as an area: ln x is the area under y = 1/t from 1 to x. Past 1 the area grows without bound, but more and more slowly.*
+
 ---
 
 ## 2. Integrals Yielding Logarithms

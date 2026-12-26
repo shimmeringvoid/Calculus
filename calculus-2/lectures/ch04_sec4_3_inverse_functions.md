@@ -54,6 +54,10 @@ So $`f^{-1}(x) = \frac{x + 5}{3}`$.
 
 *(Note: You can also do this in the reverse order—first solve for $`x`$ as a function of $`y`$, and then switch $`x`$ and $`y`$ if desired.)*
 
+![A one-to-one function and its inverse, mirror images of each other in the line y = x.](../../figures/c2-inverse-reflection.svg)
+
+*Figure. Swapping the coordinates of every point reflects a graph across the line y = x. That is all an inverse function is: (2, 3) on f becomes (3, 2) on f⁻¹.*
+
 ---
 
 ## 2. Worked Examples (Algebraic Inverses & Derivatives)

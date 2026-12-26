@@ -70,6 +70,10 @@ A_{\text{petal}} &= \frac{1}{2}\int_{-\pi/4}^{\pi/4} \cos^2(2\theta)\,d\theta \\
 A = \frac{1}{2}\int_{-\pi/3}^{\pi/3} \left[(3\cos\theta)^2 - (1 + \cos\theta)^2\right]d\theta = \pi
 ```
 
+![A polar curve with the region it encloses between two rays shaded and one thin sector of angle d-theta picked out.](../../figures/c2-polar-area.svg)
+
+*Figure. Polar area is built from thin sectors, not thin rectangles. A sector of radius r and angle dθ has area ½r² dθ, which is where the formula A = ½∫r² dθ comes from.*
+
 ---
 
 ## 3. Signature Case Study: Area of One Loop of Descartes' Folium (`looparea.htm`)

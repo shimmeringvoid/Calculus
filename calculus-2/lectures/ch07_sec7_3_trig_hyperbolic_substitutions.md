@@ -57,6 +57,10 @@ Unlike standard $`u`$-substitution ($`u = f(x)`$), trigonometric and hyperbolic 
 
 *(The constant of integration $`C`$ absorbs $`-\frac{a^2}{2}\ln a`$.)*
 
+![A right triangle with hypotenuse a, opposite side x, adjacent side square root of a squared minus x squared, and angle theta.](../../figures/c2-trig-sub-triangle.svg)
+
+*Figure. The reference triangle for x = a sin θ. It turns the radical into a side, √(a² − x²) = a cos θ, and it is how every answer in θ gets translated back into x.*
+
 ---
 
 ## 3. Hyperbolic Substitutions (Often Faster!)

@@ -26,6 +26,10 @@ L(x, y) = f(x_0, y_0) + f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)
 
 * $`\nabla f`$ points in the direction of **steepest ascent** (max rate $`= |\nabla f|`$) and is **orthogonal to level curves/surfaces** $`f = c`$.
 
+![Elliptical level curves of a function of two variables with gradient arrows crossing them at right angles.](../../figures/c3-gradient.svg)
+
+*Figure. Level curves of f(x, y) = x² + 2y² with gradient vectors. The gradient is everywhere perpendicular to the level curve through its foot and points uphill; where the level curves crowd together it is long.*
+
 ## 14.3 Unconstrained Optimization (Second Derivative / Hessian Test)
 
 At a critical point $`(x_0, y_0)`$ where $`\nabla f = \mathbf{0}`$, let $`D = \det(H) = f_{xx}f_{yy} - (f_{xy})^2`$:
@@ -45,6 +49,10 @@ To extremize $`f(x, y, z)`$ subject to $`g(x, y, z) = k`$, solve the system:
 ```math
 \nabla f(x, y, z) = \lambda\,\nabla g(x, y, z) \qquad \text{and} \qquad g(x, y, z) = k
 ```
+
+![A circle with parallel level lines of x + y; one line is tangent to the circle, and the two gradient vectors at the point of tangency are parallel.](../../figures/c3-lagrange.svg)
+
+*Figure. Lagrange multipliers in one picture: to make f = x + y as large as possible on the circle, slide the level line f = c outward until it last touches. At that tangency ∇f and ∇g point the same way.*
 
 ---
 

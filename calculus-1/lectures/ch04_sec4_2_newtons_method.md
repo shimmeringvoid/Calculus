@@ -24,6 +24,10 @@ F(x) = x - \frac{f(x)}{f'(x)}
 
 Whenever $`f(r) = 0`$ (and $`f'(r) \neq 0`$), we have $`F(r) = r - \frac{0}{f'(r)} = r`$. Thus, **the roots of $`f`$ are precisely the fixed points of its Newton transform $`F`$!**
 
+![The parabola y = x squared minus 2 with two Newton steps starting from x = 2, landing at 1.5 and then near 1.417.](../../figures/c1-newton.svg)
+
+*Figure. Newton's method: follow the tangent line down to the axis, go straight up to the curve, and repeat. Here f(x) = x² − 2, so the iterates home in on √2.*
+
 ---
 
 ## 2. Worked Examples (Implemented in Calculus I, Lab 2)

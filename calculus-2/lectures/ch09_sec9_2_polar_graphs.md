@@ -34,6 +34,10 @@ A polar curve $`r = f(\theta)`$ is symmetric about:
 | **Archimedean Spiral** | $`r = a\theta`$ | Uniformly spaced spiral arms |
 | **Conic Sections** | $`r = \dfrac{ed}{1 \pm e\cos\theta}`$ | Focus at pole; ellipse ($`e \lt 1`$), parabola ($`e = 1`$), hyperbola ($`e \gt 1`$) |
 
+![A four-petal rose curve drawn on polar graph paper, with one petal shaded.](../../figures/c2-rose.svg)
+
+*Figure. The four-leaved rose r = cos 2θ on a polar grid. One petal is traced as θ runs from −π/4 to π/4, and its area, ½∫r² dθ, comes to π/8.*
+
 ---
 
 ## 3. Graphing Strategy & Python Plotting

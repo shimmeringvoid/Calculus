@@ -26,6 +26,10 @@ Partition $`[a, b]`$ into $`n`$ equal subintervals of width $`\Delta x = \dfrac{
 
 * In the limit $`n \to \infty`$, the exact area is $`\dfrac{45}{4} = 11.25`$.
 
+![Eight midpoint rectangles under the curve y = sin x + 1.5 between 0 and pi.](../../figures/c1-riemann.svg)
+
+*Figure. A midpoint Riemann sum with n = 8: each rectangle takes its height from the curve at the middle of its base. As n grows, the total area of the rectangles converges to the integral.*
+
 ---
 
 ## 2. Signed Area & Core Properties
@@ -39,3 +43,7 @@ When $`f(x) \lt 0`$, $`f(x_i)\,\Delta x \lt 0`$, so the definite integral measur
 * $`\displaystyle \int_a^c f(x)\,dx + \int_c^b f(x)\,dx = \int_a^b f(x)\,dx`$
 
 *(Explore Left, Right, and Midpoint Riemann sums interactively in Python using **Calculus I, Lab 4**.)*
+
+![A cubic curve crossing the x-axis at 1, 4 and 5, with the region above the axis and the region below it shaded differently.](../../figures/c1-signed-area.svg)
+
+*Figure. The integral counts area above the axis as positive and area below as negative. For f(x) = x³ − 10x² + 29x − 20 the region over [1, 4] counts +, the one over [4, 5] counts −.*

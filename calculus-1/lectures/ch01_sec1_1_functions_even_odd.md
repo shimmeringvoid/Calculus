@@ -50,6 +50,10 @@ Geometrically, odd functions are **symmetric about the origin** (rotating the gr
 
 * **Sine is odd:** $`s(x) = \sin x`$ satisfies $`\sin(-x) = -\sin x`$.
 
+![Graphs of y = x squared, which is even, and y = x cubed, which is odd.](../../figures/c1-even-odd.svg)
+
+*Figure. An even function is its own mirror image in the y-axis; an odd function is unchanged by a half-turn about the origin.*
+
 ---
 
 ## 3. Unique Even–Odd Decomposition

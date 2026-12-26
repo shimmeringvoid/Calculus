@@ -31,6 +31,10 @@ There is a striking duality between $`p`$-integrals on $`(0, 1]`$ and $`[1, \inf
 | $`\displaystyle \int_0^1 \frac{dx}{x^p}`$ | **Converges** to $`\dfrac{1}{1 - p}`$ | Diverges ($`\infty`$) | Diverges ($`\infty`$) |
 | $`\displaystyle \int_1^\infty \frac{dx}{x^p}`$ | Diverges ($`\infty`$) | Diverges ($`\infty`$) | **Converges** to $`\dfrac{1}{p - 1}`$ |
 
+![The curves 1 over x and 1 over x squared from x = 1 onward, with the areas beneath them shaded.](../../figures/c2-improper.svg)
+
+*Figure. Both curves sink to zero, yet the areas out to infinity are utterly different: under 1/x² the total is exactly 1, under 1/x it is infinite. How fast the integrand decays is everything.*
+
 ---
 
 ## 3. Integral Comparison Tests

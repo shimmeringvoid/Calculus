@@ -40,3 +40,7 @@ V = \int_0^{10} \sin\!\left(\frac{\pi x}{10}\right)dx = \left[-\frac{10}{\pi}\co
 ```math
 V = \int_0^2 \pi\big(2 + \sin(4\pi x)\big)\,dx = \pi\left[2x - \frac{\cos(4\pi x)}{4\pi}\right]_0^2 = 4\pi
 ```
+
+![A cone lying on its side, seen in profile, with one thin circular slice at distance x from the apex.](../../figures/c1-slice-cone.svg)
+
+*Figure. Volume by slicing: cut the cone perpendicular to its axis. By similar triangles the slice at distance x from the apex is a disk of radius r = (R/h)x, and the volume is the integral of the disk areas.*

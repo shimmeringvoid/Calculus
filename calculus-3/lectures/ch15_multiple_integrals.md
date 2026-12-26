@@ -16,6 +16,10 @@ For a continuous function $`f(x, y)`$ on $`R = [a, b] \times [c, d]`$:
 
 Over general Type I ($`g_1(x) \le y \le g_2(x)`$) or Type II ($`h_1(y) \le x \le h_2(y)`$) regions, reversing the order of integration often turns an unsolvable inner integral into an elementary one.
 
+![A region between a parabola and a line, with one vertical strip drawn from the lower curve to the upper curve.](../../figures/c3-region.svg)
+
+*Figure. Setting up an iterated integral: hold x fixed and let y run up a vertical strip from the lower curve to the upper one; then let x sweep the strips across the region.*
+
 ## 15.2 Polar, Cylindrical & Spherical Coordinates
 
 | Coordinate System | Transformation | Volume / Area Element | Typical Bounds |
@@ -23,6 +27,10 @@ Over general Type I ($`g_1(x) \le y \le g_2(x)`$) or Type II ($`h_1(y) \le x \le
 | **Polar (2D)** | $`x = r\cos\theta,\ y = r\sin\theta`$ | $`dA = r\,dr\,d\theta`$ | $`r \ge 0,\ 0 \le \theta \le 2\pi`$ |
 | **Cylindrical (3D)** | $`x = r\cos\theta,\ y = r\sin\theta,\ z = z`$ | $`dV = r\,dz\,dr\,d\theta`$ | $`r \ge 0,\ 0 \le \theta \le 2\pi`$ |
 | **Spherical (3D)** | $`x = \rho\sin\phi\cos\theta,\ y = \rho\sin\phi\sin\theta,\ z = \rho\cos\phi`$ | $`dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta`$ | $`\rho \ge 0,\ 0 \le \phi \le \pi,\ 0 \le \theta \le 2\pi`$ |
+
+![A small polar patch bounded by two circular arcs and two rays, with its sides labelled dr and r d-theta.](../../figures/c3-polar-element.svg)
+
+*Figure. Why the extra r appears in polar integrals: the patch between r and r + dr, θ and θ + dθ is nearly a rectangle with sides dr and r dθ, so dA = r dr dθ. Patches farther out are bigger.*
 
 ## 15.3 General Change of Variables & the Jacobian Determinant
 

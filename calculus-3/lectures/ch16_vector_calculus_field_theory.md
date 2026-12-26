@@ -16,6 +16,10 @@ For a vector field $`\mathbf{F} = \langle P, Q, R \rangle`$ along a smooth curve
 
 * **Fundamental Theorem for Line Integrals:** If $`\mathbf{F} = \nabla\phi`$ is conservative, then $`\displaystyle \int_C \nabla\phi \cdot d\mathbf{r} = \phi(\mathbf{r}(b)) - \phi(\mathbf{r}(a))`$ (path-independent, and $`\oint_C \mathbf{F}\cdot d\mathbf{r} = 0`$ on every closed loop).
 
+![A swirling vector field with a counter-clockwise circular path drawn through it.](../../figures/c3-vector-field.svg)
+
+*Figure. The rotation field F = ⟨−y, x⟩ with a circle traversed counter-clockwise. The field is tangent to the path all the way round, so the work ∮ F·dr is as large as it can be: here 2π.*
+
 ## 16.2 Green's Theorem in the Plane
 
 For a positively oriented simple closed curve $`C = \partial D`$ enclosing a simply connected planar region $`D`$:
@@ -23,6 +27,10 @@ For a positively oriented simple closed curve $`C = \partial D`$ enclosing a sim
 ```math
 \oint_C (P\,dx + Q\,dy) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA
 ```
+
+![A region D with its boundary curve oriented counter-clockwise and small counter-clockwise loops filling the interior.](../../figures/c3-greens.svg)
+
+*Figure. Green's Theorem: the circulation around the boundary C equals the total of all the tiny circulations (the curl) inside D. Interior edges are traversed twice in opposite directions and cancel, leaving only the boundary.*
 
 ## 16.3 Curl, Divergence & Parametric Surface Flux
 

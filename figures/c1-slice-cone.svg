@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" height="330" role="img" class="cfig" data-fig="c1-slice-cone"><title>A cone lying on its side, seen in profile, with one thin circular slice at distance x from the apex.</title><defs><style>.bg{fill:#FBFAF6}
+.ax{stroke:#5A5D66;stroke-width:1.1;fill:none}
+.gr{stroke:#E2DDCF;stroke-width:1;fill:none}
+.tl{font:13px Newsreader,Georgia,'Times New Roman',serif;fill:#5A5D66}
+.c1,.c2,.c3,.c4{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.c1{stroke:#2A3FA6} .c2{stroke:#8F5212} .c3{stroke:#7983C2} .c4{stroke:#33363F}
+.thin{stroke-width:1.4} .thick{stroke-width:3}
+.dash{stroke-dasharray:6 5} .dot{stroke-dasharray:2 4}
+.f1{fill:#2A3FA6;fill-opacity:.14;stroke:none} .f2{fill:#8F5212;fill-opacity:.17;stroke:none}
+.f1s{fill:#2A3FA6;fill-opacity:.14;stroke:#2A3FA6;stroke-width:1.1}
+.f2s{fill:#8F5212;fill-opacity:.17;stroke:#8F5212;stroke-width:1.1}
+.p1{fill:#2A3FA6} .p2{fill:#8F5212} .p4{fill:#121318}
+.o1{fill:#FBFAF6;stroke:#2A3FA6;stroke-width:2} .o2{fill:#FBFAF6;stroke:#8F5212;stroke-width:2}
+.lb{font:italic 16.5px Newsreader,Georgia,'Times New Roman',serif;fill:#121318}
+.lb.b{fill:#2A3FA6} .lb.a{fill:#8F5212} .lb.g{fill:#5A5D66} .lb.s{font-size:14px}
+.lb.up{font-style:normal}
+.halo{paint-order:stroke;stroke:#FBFAF6;stroke-width:4px;stroke-linejoin:round}</style><marker id="ah-c1-slice-cone-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#2A3FA6"/></marker><marker id="ah-c1-slice-cone-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#8F5212"/></marker><marker id="ah-c1-slice-cone-k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#121318"/></marker><marker id="ah-c1-slice-cone-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#7983C2"/></marker><marker id="ah-c1-slice-cone-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#5A5D66"/></marker><clipPath id="cl-c1-slice-cone"><rect x="28" y="8" width="522" height="298"/></clipPath></defs><rect class="bg" width="560" height="330" rx="4"/><g clip-path="url(#cl-c1-slice-cone)"><path class="f1" d="M88.6,157.0 L452.9,52.4 L452.9,261.6 Z"/><path class="f2s" d="M320.0,225.0 L330.9,225.0 L330.9,89.0 L320.0,89.0 Z"/></g><path class="ax" d="M34.0,157.0 L544.0,157.0" marker-end="url(#ah-c1-slice-cone-g)"/><path class="ax" d="M88.6,300.0 L88.6,14.0" marker-end="url(#ah-c1-slice-cone-g)"/><text class="lb s g" x="540.0" y="148.0" text-anchor="end">x</text><g clip-path="url(#cl-c1-slice-cone)"><path class="c1 dr" d="M452.9,52.4 L88.6,157.0 L452.9,261.6"/><path class="c1" d="M452.9,261.6 L452.9,52.4"/><path class="c2" d="M325.4,157.0 L325.4,89.0"/></g><text class="lb a halo" x="317.4" y="127.0" text-anchor="end">r</text><text class="lb b halo" x="460.9" y="104.7" text-anchor="start">R</text><text class="lb a halo" x="325.4" y="245.0" text-anchor="middle">x</text><text class="lb b halo" x="452.9" y="281.6" text-anchor="middle">h</text></svg>

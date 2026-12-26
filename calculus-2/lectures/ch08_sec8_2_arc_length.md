@@ -24,6 +24,10 @@ L = \int_a^b \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\
 
 *(Both arise from the differential arc length element $`ds = \sqrt{dx^2 + dy^2}`$.)*
 
+![A curve approximated by five straight chords, one of them shown as the hypotenuse of a small right triangle with legs dx and dy.](../../figures/c2-arc-length.svg)
+
+*Figure. Arc length from Pythagoras: replace the curve by short chords. Each chord is the hypotenuse of a tiny right triangle, ds² = dx² + dy², and the length is the integral of ds.*
+
 ---
 
 ## 2. Worked Cartesian Examples

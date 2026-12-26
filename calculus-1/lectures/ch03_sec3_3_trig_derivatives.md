@@ -61,3 +61,7 @@ All six trigonometric functions are built from $`\sin x`$ and $`\cos x`$ via div
 ```math
 \frac{d}{dx}\big[\sec(x^3)\big] = \sec(x^3)\tan(x^3) \cdot 3x^2 = 3x^2\sec(x^3)\tan(x^3)
 ```
+
+![The graphs of sine and cosine with short tangent segments on the sine curve at 0, pi over 2 and pi.](../../figures/c1-sine-cosine.svg)
+
+*Figure. At every x the slope of the sine curve is the height of the cosine curve: steepest (slope 1) at 0, flat at π/2, steepest downhill (slope −1) at π.*

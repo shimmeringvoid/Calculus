@@ -18,6 +18,10 @@ f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = \lim_{\Delta x \to 0} \frac{\
 
 * **Geometrically:** As $`h \to 0`$, the secant line pivots into the **tangent line** to the graph of $`f`$ at $`x`$, so $`f'(x)`$ is the slope of the tangent line.
 
+![The parabola y = x squared with three secant lines through P = (1, 1) approaching the tangent line there.](../../figures/c1-secant-tangent.svg)
+
+*Figure. Slide Q down the curve toward P: the secant lines swing into the tangent line, and their slopes approach the derivative.*
+
 ---
 
 ## 2. "Stone-Age Calculus" Worked Examples (From the Limit Definition)
@@ -88,3 +92,7 @@ So $`f'(0)`$ does not exist.
 ```
 
 Since $`\infty`$ is not a real number, $`g'(0)`$ is undefined—the tangent line at $`(0, 0)`$ is the vertical $`y`$-axis.
+
+![The graphs of y = absolute value of 2x, with a corner at the origin, and y = cube root of x, with a vertical tangent there.](../../figures/c1-no-derivative.svg)
+
+*Figure. Two ways to be continuous and still have no derivative at 0: a corner (the one-sided slopes disagree) and a vertical tangent (the slope is infinite).*
