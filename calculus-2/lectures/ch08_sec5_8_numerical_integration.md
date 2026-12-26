@@ -1,0 +1,74 @@
+# Chapter 8 Supplement (Section 5.8): Numerical Integration
+
+**Course:** Open-Source Calculus II (Math B6B)  
+**Author:** Open-Source Curriculum Extension (aligned with Prof. Rafael Espericueta's Course Map)  
+**License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+---
+
+As we saw in Sections 8.2 and 8.3—for example, computing the arc length of one period of $y = \sin x$, $\int_0^{2\pi}\sqrt{1 + \cos^2 t}\,dt$—most definite integrals encountered in science and engineering have **no elementary antiderivative**. Numerical quadrature approximates $\int_a^b f(x)\,dx$ by partitioning $[a, b]$ into $n$ equal subintervals of width $\Delta x = \frac{b - a}{n}$ with grid points $x_k = a + k\Delta x$ ($k = 0, 1, \dots, n$).
+
+## 1. The Three Classical Quadrature Rules
+
+### Midpoint Rule ($M_n$)
+Approximates each slice with a rectangle whose height is evaluated at the midpoint $\bar{x}_k = \frac{x_{k-1} + x_k}{2}$:
+
+$$M_n = \Delta x \sum_{k=1}^n f(\bar{x}_k)$$
+
+### Trapezoidal Rule ($T_n$)
+Connects adjacent points $(x_{k-1}, f(x_{k-1}))$ and $(x_k, f(x_k))$ with straight line segments (linear interpolation):
+
+$$T_n = \frac{\Delta x}{2}\Big[f(x_0) + 2f(x_1) + 2f(x_2) + \cdots + 2f(x_{n-1}) + f(x_n)\Big]$$
+
+### Simpson's Rule ($S_n$, requires $n$ even)
+Fits a quadratic parabola through every consecutive triple of points $(x_{2k-2}, x_{2k-1}, x_{2k})$:
+
+$$S_n = \frac{\Delta x}{3}\Big[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \cdots + 2f(x_{n-2}) + 4f(x_{n-1}) + f(x_n)\Big]$$
+
+*(Notice the exact weighting relation: $S_{2n} = \frac{2M_n + T_n}{3}$. Because the Midpoint Rule's error is roughly half as large as the Trapezoidal Rule's error with the opposite sign, this weighted average cancels the $O(\Delta x^2)$ error term completely!)*
+
+---
+
+## 2. Error Bounds & Convergence Rates
+
+Suppose $|f''(x)| \le K_2$ and $|f^{(4)}(x)| \le K_4$ for all $x \in [a, b]$:
+
+| Rule | Error Bound | Convergence Order |
+| :-: | :-: | :-: |
+| **Midpoint ($M_n$)** | $|E_M| \le \dfrac{K_2 (b - a)^3}{24 n^2}$ | $O(1/n^2)$ |
+| **Trapezoidal ($T_n$)** | $|E_T| \le \dfrac{K_2 (b - a)^3}{12 n^2}$ | $O(1/n^2)$ |
+| **Simpson's ($S_n$)** | $|E_S| \le \dfrac{K_4 (b - a)^5}{180 n^4}$ | $O(1/n^4)$ |
+
+Doubling $n$ shrinks the Trapezoidal/Midpoint error by a factor of $4$, while shrinking **Simpson's Rule** error by a factor of **$16$** (and Simpson's Rule is exact for all polynomials up to degree $3$!).
+
+---
+
+## 3. Worked Examples
+
+### Example 1: Approximating $\ln 2 = \displaystyle \int_1^2 \frac{1}{x}\,dx$ with $n = 4$
+Here $\Delta x = \frac{2 - 1}{4} = 0.25$ and grid points are $1.00,\ 1.25,\ 1.50,\ 1.75,\ 2.00$:
+
+* **Trapezoidal Rule ($T_4$):**
+  $$T_4 = \frac{0.25}{2}\left(1 + \frac{2}{1.25} + \frac{2}{1.50} + \frac{2}{1.75} + \frac{1}{2}\right) \approx 0.69702381 \quad (\text{error } \approx 3.88 \times 10^{-3})$$
+* **Simpson's Rule ($S_4$):**
+  $$S_4 = \frac{0.25}{3}\left(1 + \frac{4}{1.25} + \frac{2}{1.50} + \frac{4}{1.75} + \frac{1}{2}\right) \approx 0.69325397 \quad (\text{error } \approx 1.07 \times 10^{-4})$$
+  *(Exact value: $\ln 2 \approx 0.69314718$.)*
+
+### Example 2: Arc Length of $y = \sin x$ on $[0, 2\pi]$ via Simpson's Rule ($n = 8$ and $n = 16$)
+From Section 8.2 Example 9, $L = \int_0^{2\pi}\sqrt{1 + \cos^2 t}\,dt \approx 7.64039558$:
+* With $n = 8$ subintervals ($\Delta t = \pi/4$): $S_8 \approx 7.65835785$ (error $\approx 1.80 \times 10^{-2}$)
+* With $n = 16$ subintervals ($\Delta t = \pi/8$): $S_{16} \approx 7.64056481$ (error $\approx 1.69 \times 10^{-4}$ — over a **100×** error reduction from doubling $n$!)
+
+---
+
+## 4. Modern Python Implementation (`SciPy`)
+In practice, we implement these rules in NumPy for learning and verify with adaptive Gauss-Kronrod quadrature in `scipy.integrate.quad`:
+
+```python
+import numpy as np
+from scipy import integrate
+
+f = lambda t: np.sqrt(1 + np.cos(t)**2)
+val, err = integrate.quad(f, 0, 2 * np.pi)
+print(f"Arc length of sin(x) on [0, 2*pi] = {val:.10f} (est. error {err:.2e})")
+```
