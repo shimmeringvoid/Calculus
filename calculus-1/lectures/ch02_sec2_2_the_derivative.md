@@ -8,28 +8,60 @@
 
 ## 1. Limit Definition of the Derivative
 
-Taking the limit of the average rate of change (secant slope) as $h \to 0$ produces a new function derived from $f$, called the **derivative of $f$**, denoted $f'(x)$ or $\frac{dy}{dx}$:
+Taking the limit of the average rate of change (secant slope) as $`h \to 0`$ produces a new function derived from $`f`$, called the **derivative of $`f`$**, denoted $`f'(x)`$ or $`\frac{dy}{dx}`$:
 
-$$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = \lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x}$$
+```math
+f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = \lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x}
+```
 
-* **Physically:** $f'(x)$ is the **instantaneous rate of change** of $f$ at $x$.
-* **Geometrically:** As $h \to 0$, the secant line pivots into the **tangent line** to the graph of $f$ at $x$, so $f'(x)$ is the slope of the tangent line.
+* **Physically:** $`f'(x)`$ is the **instantaneous rate of change** of $`f`$ at $`x`$.
+
+* **Geometrically:** As $`h \to 0`$, the secant line pivots into the **tangent line** to the graph of $`f`$ at $`x`$, so $`f'(x)`$ is the slope of the tangent line.
 
 ---
 
 ## 2. "Stone-Age Calculus" Worked Examples (From the Limit Definition)
 
-1. **$g(x) = 5x - 2$:**
-   $$g'(x) = \lim_{h \to 0} \frac{\big[5(x + h) - 2\big] - (5x - 2)}{h} = \lim_{h \to 0} \frac{5h}{h} = 5$$
+1. **$`g(x) = 5x - 2`$:**
 
-2. **$F(x) = 3x^2 - 2$:**
-   $$F'(x) = \lim_{h \to 0} \frac{\big[3(x + h)^2 - 2\big] - (3x^2 - 2)}{h} = \lim_{h \to 0} \frac{6xh + 3h^2}{h} = \lim_{h \to 0} (6x + 3h) = 6x$$
+```math
+\begin{aligned}
+g'(x) &= \lim_{h \to 0} \frac{\big[5(x + h) - 2\big] - (5x - 2)}{h} \\
+&= \lim_{h \to 0} \frac{5h}{h} \\
+&= 5
+\end{aligned}
+```
 
-3. **$f(x) = \sqrt{x}$** *(rationalize the numerator)*:
-   $$f'(x) = \lim_{h \to 0} \frac{\sqrt{x + h} - \sqrt{x}}{h} \cdot \frac{\sqrt{x + h} + \sqrt{x}}{\sqrt{x + h} + \sqrt{x}} = \lim_{h \to 0} \frac{h}{h\left(\sqrt{x + h} + \sqrt{x}\right)} = \frac{1}{2\sqrt{x}}$$
+2. **$`F(x) = 3x^2 - 2`$:**
 
-4. **$f(x) = \dfrac{1}{x}$** *(find a common denominator)*:
-   $$f'(x) = \lim_{h \to 0} \frac{\frac{1}{x + h} - \frac{1}{x}}{h} = \lim_{h \to 0} \frac{-h}{hx(x + h)} = -\frac{1}{x^2}$$
+```math
+\begin{aligned}
+F'(x) &= \lim_{h \to 0} \frac{\big[3(x + h)^2 - 2\big] - (3x^2 - 2)}{h} \\
+&= \lim_{h \to 0} \frac{6xh + 3h^2}{h} \\
+&= \lim_{h \to 0} (6x + 3h) \\
+&= 6x
+\end{aligned}
+```
+
+3. **$`f(x) = \sqrt{x}`$** *(rationalize the numerator)*:
+
+```math
+\begin{aligned}
+f'(x) &= \lim_{h \to 0} \frac{\sqrt{x + h} - \sqrt{x}}{h} \cdot \frac{\sqrt{x + h} + \sqrt{x}}{\sqrt{x + h} + \sqrt{x}} \\
+&= \lim_{h \to 0} \frac{h}{h\left(\sqrt{x + h} + \sqrt{x}\right)} \\
+&= \frac{1}{2\sqrt{x}}
+\end{aligned}
+```
+
+4. **$`f(x) = \dfrac{1}{x}`$** *(find a common denominator)*:
+
+```math
+\begin{aligned}
+f'(x) &= \lim_{h \to 0} \frac{\frac{1}{x + h} - \frac{1}{x}}{h} \\
+&= \lim_{h \to 0} \frac{-h}{hx(x + h)} \\
+&= -\frac{1}{x^2}
+\end{aligned}
+```
 
 *(Soon we will leave these "crude stone implements" behind and forge fast derivative rules—though every rule comes directly from this limit!)*
 
@@ -40,11 +72,19 @@ $$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = \lim_{\Delta x \to 0} \frac
 A function **must be continuous** at any point where it is differentiable (differentiability implies continuity). However, a continuous function can still fail to be differentiable in two classic ways:
 
 1. **Corner / Sharp Turn (Left and Right Slopes Disagree):**
-   Consider $f(x) = |2x|$. On the left ($x < 0$), the graph is the line $y = -2x$ (slope $-2$); on the right ($x > 0$), it is $y = 2x$ (slope $+2$). At $x = 0$:
-   $$\lim_{h \to 0^-} \frac{|2h| - 0}{h} = -2 \neq 2 = \lim_{h \to 0^+} \frac{|2h| - 0}{h}$$
-   So $f'(0)$ does not exist.
+   Consider $`f(x) = |2x|`$. On the left ($`x \lt 0`$), the graph is the line $`y = -2x`$ (slope $`-2`$); on the right ($`x \gt 0`$), it is $`y = 2x`$ (slope $`+2`$). At $`x = 0`$:
+
+```math
+\lim_{h \to 0^-} \frac{|2h| - 0}{h} = -2 \neq 2 = \lim_{h \to 0^+} \frac{|2h| - 0}{h}
+```
+
+So $`f'(0)`$ does not exist.
 
 2. **Vertical Tangent Line (Infinite Limit):**
-   Consider $g(x) = x^{1/3}$ at $x = 0$:
-   $$\lim_{h \to 0} \frac{h^{1/3} - 0}{h} = \lim_{h \to 0} \frac{1}{h^{2/3}} = \infty$$
-   Since $\infty$ is not a real number, $g'(0)$ is undefined—the tangent line at $(0, 0)$ is the vertical $y$-axis.
+   Consider $`g(x) = x^{1/3}`$ at $`x = 0`$:
+
+```math
+\lim_{h \to 0} \frac{h^{1/3} - 0}{h} = \lim_{h \to 0} \frac{1}{h^{2/3}} = \infty
+```
+
+Since $`\infty`$ is not a real number, $`g'(0)`$ is undefined—the tangent line at $`(0, 0)`$ is the vertical $`y`$-axis.

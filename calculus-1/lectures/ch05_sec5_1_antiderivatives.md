@@ -6,26 +6,30 @@
 
 ---
 
-An **antiderivative** of a function $f$ is a function $F$ whose derivative is $f$ ($F'(x) = f(x)$). Because the derivative of any constant is $0$, if $F(x)$ is one antiderivative of $f(x)$, then **all** antiderivatives of $f$ form a one-parameter family of curves:
+An **antiderivative** of a function $`f`$ is a function $`F`$ whose derivative is $`f`$ ($`F'(x) = f(x)`$). Because the derivative of any constant is $`0`$, if $`F(x)`$ is one antiderivative of $`f(x)`$, then **all** antiderivatives of $`f`$ form a one-parameter family of curves:
 
-$$\int f(x)\,dx = F(x) + C$$
+```math
+\int f(x)\,dx = F(x) + C
+```
 
-where $C$ is the **constant of integration**.
+where $`C`$ is the **constant of integration**.
 
 ## 1. Linearity & Core Antiderivative Rules
 
 Indefinite integration inherits **linearity** from differentiation:
 
-$$\int \big[r\,f(x) + s\,g(x)\big]\,dx = r\int f(x)\,dx + s\int g(x)\,dx$$
+```math
+\int \big[r\,f(x) + s\,g(x)\big]\,dx = r\int f(x)\,dx + s\int g(x)\,dx
+```
 
 | Function | Indefinite Integral |
 | :-: | :-: |
-| $k$ (constant) | $kx + C$ |
-| $x^n\ (n \neq -1)$ | $\dfrac{x^{n+1}}{n + 1} + C$ |
-| $\cos x$ | $\sin x + C$ |
-| $\sin x$ | $-\cos x + C$ |
-| $\sec^2 x$ | $\tan x + C$ |
-| $\sec x\tan x$ | $\sec x + C$ |
+| $`k`$ (constant) | $`kx + C`$ |
+| $`x^n\ (n \neq -1)`$ | $`\dfrac{x^{n+1}}{n + 1} + C`$ |
+| $`\cos x`$ | $`\sin x + C`$ |
+| $`\sin x`$ | $`-\cos x + C`$ |
+| $`\sec^2 x`$ | $`\tan x + C`$ |
+| $`\sec x\tan x`$ | $`\sec x + C`$ |
 
 *(Every continuous function on an interval has an antiderivative on that interval—a weaker requirement than differentiability.)*
 
@@ -33,14 +37,22 @@ $$\int \big[r\,f(x) + s\,g(x)\big]\,dx = r\int f(x)\,dx + s\int g(x)\,dx$$
 
 ## 2. Worked Examples & Initial Value Problems
 
-1. **Guess-and-Check with Chain Rule Compensation (Example 2):** Find $\displaystyle \int \cos(3x)\,dx$.
-   * First guess: $\sin(3x)$, whose derivative is $3\cos(3x)$ (off by a factor of $3$).
-   * Compensate by dividing by $3$:
-     $$\int \cos(3x)\,dx = \frac{\sin(3x)}{3} + C$$
+1. **Guess-and-Check with Chain Rule Compensation (Example 2):** Find $`\displaystyle \int \cos(3x)\,dx`$.
 
-2. **Initial Value Problem (Example 3):** Find $F(x)$ if $F'(x) = 8x^3 - 10\sec^2(5x)$ and $F(0) = 1$.
+   * First guess: $`\sin(3x)`$, whose derivative is $`3\cos(3x)`$ (off by a factor of $`3`$).
+
+   * Compensate by dividing by $`3`$:
+
+     $`\displaystyle \int \cos(3x)\,dx = \frac{\sin(3x)}{3} + C`$
+
+2. **Initial Value Problem (Example 3):** Find $`F(x)`$ if $`F'(x) = 8x^3 - 10\sec^2(5x)`$ and $`F(0) = 1`$.
+
    * Integrate term-by-term:
-     $$F(x) = 8\cdot\frac{x^4}{4} - 10\cdot\frac{\tan(5x)}{5} + C = 2x^4 - 2\tan(5x) + C$$
-   * Apply $F(0) = 1$: $2(0)^4 - 2\tan(0) + C = 1 \implies C = 1$.
+
+     $`\displaystyle F(x) = 8\cdot\frac{x^4}{4} - 10\cdot\frac{\tan(5x)}{5} + C = 2x^4 - 2\tan(5x) + C`$
+
+   * Apply $`F(0) = 1`$: $`2(0)^4 - 2\tan(0) + C = 1 \implies C = 1`$.
+
    * Particular solution:
-     $$F(x) = 2x^4 - 2\tan(5x) + 1$$
+
+     $`\displaystyle F(x) = 2x^4 - 2\tan(5x) + 1`$

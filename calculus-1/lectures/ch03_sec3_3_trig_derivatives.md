@@ -6,31 +6,58 @@
 
 ---
 
-All six trigonometric functions are built from $\sin x$ and $\cos x$ via division. Using the fundamental limit $\lim_{h \to 0}\frac{\sin h}{h} = 1$ (proved via the Squeeze Theorem in Section 1.3) and $\lim_{h \to 0}\frac{\cos h - 1}{h} = 0$, the limit definition yields:
+All six trigonometric functions are built from $`\sin x`$ and $`\cos x`$ via division. Using the fundamental limit $`\lim_{h \to 0}\frac{\sin h}{h} = 1`$ (proved via the Squeeze Theorem in Section 1.3) and $`\lim_{h \to 0}\frac{\cos h - 1}{h} = 0`$, the limit definition yields:
 
-$$\frac{d}{dx}(\sin x) = \cos x \qquad \text{and} \qquad \frac{d}{dx}(\cos x) = -\sin x$$
+```math
+\frac{d}{dx}(\sin x) = \cos x \qquad \text{and} \qquad \frac{d}{dx}(\cos x) = -\sin x
+```
 
 ## 1. Deriving the Remaining Four via the Quotient Rule
 
 * **Tangent:**
-  $$\frac{d}{dx}(\tan x) = \frac{d}{dx}\left(\frac{\sin x}{\cos x}\right) = \frac{\cos x(\cos x) - \sin x(-\sin x)}{\cos^2 x} = \frac{\cos^2 x + \sin^2 x}{\cos^2 x} = \frac{1}{\cos^2 x} = \sec^2 x$$
+
+```math
+\begin{aligned}
+\frac{d}{dx}(\tan x) &= \frac{d}{dx}\left(\frac{\sin x}{\cos x}\right) \\
+&= \frac{\cos x(\cos x) - \sin x(-\sin x)}{\cos^2 x} \\
+&= \frac{\cos^2 x + \sin^2 x}{\cos^2 x} \\
+&= \frac{1}{\cos^2 x} \\
+&= \sec^2 x
+\end{aligned}
+```
+
 * **Secant:**
-  $$\frac{d}{dx}(\sec x) = \frac{d}{dx}\big[(\cos x)^{-1}\big] = -(\cos x)^{-2}(-\sin x) = \frac{1}{\cos x}\cdot\frac{\sin x}{\cos x} = \sec x\tan x$$
+
+```math
+\begin{aligned}
+\frac{d}{dx}(\sec x) &= \frac{d}{dx}\big[(\cos x)^{-1}\big] \\
+&= -(\cos x)^{-2}(-\sin x) \\
+&= \frac{1}{\cos x}\cdot\frac{\sin x}{\cos x} \\
+&= \sec x\tan x
+\end{aligned}
+```
+
 * **Cotangent & Cosecant** *(by the same method)*:
-  $$\frac{d}{dx}(\cot x) = -\csc^2 x, \qquad \frac{d}{dx}(\csc x) = -\csc x\cot x$$
+
+```math
+\frac{d}{dx}(\cot x) = -\csc^2 x, \qquad \frac{d}{dx}(\csc x) = -\csc x\cot x
+```
 
 ---
 
 ## 2. Summary Table & Chain Rule Examples
 
-| Function | Derivative | Chain Rule Form ($u = g(x)$) |
+| Function | Derivative | Chain Rule Form ($`u = g(x)`$) |
 | :-: | :-: | :-: |
-| $\sin x$ | $\cos x$ | $\cos(u)\cdot u'$ |
-| $\cos x$ | $-\sin x$ | $-\sin(u)\cdot u'$ |
-| $\tan x$ | $\sec^2 x$ | $\sec^2(u)\cdot u'$ |
-| $\cot x$ | $-\csc^2 x$ | $-\csc^2(u)\cdot u'$ |
-| $\sec x$ | $\sec x\tan x$ | $\sec(u)\tan(u)\cdot u'$ |
-| $\csc x$ | $-\csc x\cot x$ | $-\csc(u)\cot(u)\cdot u'$ |
+| $`\sin x`$ | $`\cos x`$ | $`\cos(u)\cdot u'`$ |
+| $`\cos x`$ | $`-\sin x`$ | $`-\sin(u)\cdot u'`$ |
+| $`\tan x`$ | $`\sec^2 x`$ | $`\sec^2(u)\cdot u'`$ |
+| $`\cot x`$ | $`-\csc^2 x`$ | $`-\csc^2(u)\cdot u'`$ |
+| $`\sec x`$ | $`\sec x\tan x`$ | $`\sec(u)\tan(u)\cdot u'`$ |
+| $`\csc x`$ | $`-\csc x\cot x`$ | $`-\csc(u)\cot(u)\cdot u'`$ |
 
-* **Example (Secant + Chain Rule):** Differentiate $\sec(x^3)$. Defining $h(u) = \sec u\tan u$, we get:
-  $$\frac{d}{dx}\big[\sec(x^3)\big] = \sec(x^3)\tan(x^3) \cdot 3x^2 = 3x^2\sec(x^3)\tan(x^3)$$
+* **Example (Secant + Chain Rule):** Differentiate $`\sec(x^3)`$. Defining $`h(u) = \sec u\tan u`$, we get:
+
+```math
+\frac{d}{dx}\big[\sec(x^3)\big] = \sec(x^3)\tan(x^3) \cdot 3x^2 = 3x^2\sec(x^3)\tan(x^3)
+```
