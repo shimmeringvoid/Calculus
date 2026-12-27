@@ -150,11 +150,13 @@ It should be no surprise that the inverses are logarithms: the hyperbolic functi
 *(Note: The integrand is odd, so its antiderivative is naturally an even function!)*
 
 7. **Definite Integral — $`\displaystyle \int_1^{\ln 2} \frac{e^{-x}}{(1 - e^{-x})\sqrt{1 - (1 - e^{-x})^2}}\,dx`$:**
-   Let $`u = 1 - e^{-x}`$ (or $`u = e^{-x}`$ as in the original notes):
+   Let $`u = 1 - e^{-x}`$, so that $`du = e^{-x}\,dx`$. When $`x = 1`$, $`u = 1 - \frac{1}{e}`$, and when $`x = \ln 2`$, $`u = \frac{1}{2}`$:
 
 ```math
-\left[\operatorname{sech}^{-1} u\right]_{1/e}^{1/2} = \operatorname{sech}^{-1}\!\left(\frac{1}{2}\right) - \operatorname{sech}^{-1}\!\left(\frac{1}{e}\right)
+\int_{1 - 1/e}^{1/2} \frac{du}{u\sqrt{1 - u^2}} = \Big[-\operatorname{sech}^{-1} u\Big]_{1 - 1/e}^{1/2} = \operatorname{sech}^{-1}\!\left(1 - \frac{1}{e}\right) - \operatorname{sech}^{-1}\!\left(\frac{1}{2}\right) \approx -0.285
 ```
+
+*(The value is negative because the upper limit $`\ln 2 \approx 0.693`$ is smaller than the lower limit $`1`$, while the integrand is positive.)*
 
 Example 4 hides an identity, like Example 5 of Section 4.4. Its answer, $`\dfrac{1}{1 - x^2}`$, is the derivative of $`\tanh^{-1} x`$, so $`\operatorname{sech}^{-1}\!\left(\sqrt{1 - x^2}\right)`$ and $`\tanh^{-1} x`$ differ by a constant on $`(0, 1)`$. Both tend to $`0`$ as $`x \to 0^+`$, so the constant is zero and the two functions are equal there.
 
