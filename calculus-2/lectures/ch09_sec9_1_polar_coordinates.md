@@ -26,6 +26,10 @@ Unlike Cartesian coordinates, a single point in the plane has **infinitely many*
 
 3. The pole itself is represented by $`(0, \theta)`$ for **any** angle $`\theta`$.
 
+For example, the point $`\left(2, \frac{\pi}{3}\right)`$ is also $`\left(2, \frac{7\pi}{3}\right)`$, $`\left(2, -\frac{5\pi}{3}\right)`$ and $`\left(-2, \frac{4\pi}{3}\right)`$. To plot a point with negative $`r`$, face in the direction $`\theta`$ and walk backwards.
+
+Negative values of $`r`$ may look like an unnecessary complication, but they are what allows a formula such as $`r = \cos 2\theta`$ to describe a complete curve, including the stretches where the cosine is negative. The price is that a point no longer has a single address, and this has to be kept in mind whenever two polar curves are intersected or a symmetry is tested.
+
 ---
 
 ## 2. Converting Between Polar and Cartesian Coordinates
@@ -66,3 +70,29 @@ r^2 = 4r\cos\theta \implies x^2 + y^2 = 4x \implies (x - 2)^2 + y^2 = 4
 ```
 
 This is a circle of radius $`2`$ centered at $`(2, 0)`$.
+
+The device used in Example 3, multiplying both sides by $`r`$, is the standard one: it creates the combinations $`r^2`$, $`r\cos\theta`$ and $`r\sin\theta`$, which can be replaced directly by $`x^2 + y^2`$, $`x`$ and $`y`$.
+
+### Example: From Cartesian equations to polar ones
+
+Going the other way, substitute $`x = r\cos\theta`$ and $`y = r\sin\theta`$ and solve for $`r`$:
+
+* The circle $`x^2 + y^2 = 9`$ becomes $`r^2 = 9`$, that is, $`r = 3`$.
+
+* The line $`y = x`$ becomes $`\tan\theta = 1`$, that is, $`\theta = \dfrac{\pi}{4}`$.
+
+* The vertical line $`x = 3`$ becomes $`r\cos\theta = 3`$, that is, $`r = 3\sec\theta`$.
+
+* The parabola $`y = x^2`$ becomes $`r\sin\theta = r^2\cos^2\theta`$, that is, $`r = \tan\theta\sec\theta`$.
+
+Circles about the pole and lines through it are as simple as possible in polar form. A line that misses the pole, so simple in Cartesian coordinates, is not. Each system has the curves it describes best.
+
+### Example: The distance between two points
+
+By the Law of Cosines, applied to the triangle formed by the pole and the points $`(r_1, \theta_1)`$ and $`(r_2, \theta_2)`$, the distance $`d`$ between the points satisfies
+
+```math
+d^2 = r_1^2 + r_2^2 - 2r_1 r_2\cos(\theta_1 - \theta_2)
+```
+
+For $`\left(3, \frac{\pi}{6}\right)`$ and $`\left(4, \frac{\pi}{2}\right)`$ this gives $`d^2 = 9 + 16 - 24\cos\frac{\pi}{3} = 13`$, so $`d = \sqrt{13}`$. Converting both points to Cartesian coordinates and using the ordinary distance formula gives the same result.
