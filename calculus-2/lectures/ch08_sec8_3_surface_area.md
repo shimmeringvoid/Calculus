@@ -127,9 +127,11 @@ Most surface-area integrals have no elementary antiderivative. Setting them up a
 
 * **Example 10 ($`y = e^x`$ on $`[0, \ln 3]`$ about $`y`$-axis, $`r = x`$):** $`\displaystyle 2\pi\int_0^{\ln 3} x\sqrt{1 + e^{2x}}\,dx \approx 9.024262`$
 
-* **Example 11 ($`x = e^t\cos(t^2),\ y = e^t\sin(t^2)`$ on $`[0, \pi/2]`$ about $`y`$-axis):** $`\displaystyle 2\pi\int_0^{\pi/2} e^{2t}\cos(t^2)\sqrt{1 + 4t^2}\,dt \approx 37.164617`$
+* **Example 11 ($`x = e^t\cos(t^2),\ y = e^t\sin(t^2)`$ on $`\left[0, \sqrt{\pi/2}\right]`$ about $`y`$-axis):** $`\displaystyle 2\pi\int_0^{\sqrt{\pi/2}} e^{2t}\cos(t^2)\sqrt{1 + 4t^2}\,dt \approx 37.164617`$
 
 * **Example 12 (Ellipse $`x = 2\cos t,\ y = 3\sin t`$ on $`[0, \pi/2]`$ about $`x = 4`$, $`r = 4 - 2\cos t`$):** $`\displaystyle 4\pi\int_0^{\pi/2} (2 - \cos t)\sqrt{4 + 5\cos^2 t}\,dt \approx 65.849061`$
+
+When the axis of revolution could cross the curve, remember that $`r`$ is a distance and must not be negative. In Example 11 the interval ends at $`t = \sqrt{\pi/2}`$, which is exactly where $`\cos(t^2)`$, and with it $`x(t)`$, reaches zero. So $`r = x(t)`$ is positive throughout.
 
 ### Example: Gabriel's horn
 
