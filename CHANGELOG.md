@@ -2,6 +2,58 @@
 
 ## The lectures, written out
 
+### Calculus I
+
+The 23 section files of Calculus I were already real notes, with the
+examples of the original course and their numbering. Nothing in them was
+rewritten. Explanation and further worked examples were added between the
+existing passages, so the difference from the previous version consists of
+additions only (four existing sentences were given a further sentence at
+their ends).
+
+| | Before | Now |
+|---|---|---|
+| Length of the 23 section files | about 59 KB (some 5,600 words) | about 124 KB (some 14,400 words) |
+| Worked examples under their own heading | 8 | 58 |
+
+What was added, chapter by chapter:
+
+- **Limits and continuity.** A refresher on domain, composition and
+  inverses; the uniqueness of the even and odd parts of a function;
+  one-sided limits on examples with a hole, a jump and an asymptote; the
+  ways a limit can fail to exist, the precise definition in words, and the
+  limit laws at work; limits at infinity; continuity on an interval,
+  removable discontinuities, and the bisection method carried through.
+- **The derivative.** Average against instantaneous rate on a falling ball;
+  the difference quotient step by step; why a differentiable function is
+  continuous; the power rule put to use; position, velocity and
+  acceleration; concavity.
+- **Derivative rules.** Why rates multiply in the Chain Rule, and how to
+  work from the outside in; the Quotient Rule and when not to use it; where
+  the derivative of the sine comes from; simple harmonic motion; implicit
+  differentiation in three steps, with second derivatives.
+- **Applications of the derivative.** How good a linear approximation is,
+  and differentials; where Newton's formula comes from, the square root of
+  two computed by it, and a starting value for which it fails; the closed
+  interval method, the first derivative test, a plan for optimization
+  problems and the cheapest can; related rates.
+- **Integration.** What the constant of integration means, and motion
+  recovered from acceleration; a Riemann sum carried to its limit by hand;
+  why the two parts of the Fundamental Theorem imply each other, and net
+  change against total distance; substitution as a procedure; the
+  trapezoid, midpoint and Simpson rules compared on one integral.
+- **Applications of integration.** Where Cavalieri's Principle comes from,
+  a pyramid and a solid with square cross-sections; what the disk, the
+  washer and the shell each are, and revolution about a line other than an
+  axis.
+
+The new examples are not numbered, so the original example numbers, which
+follow those of the original course, are undisturbed. None of them is one
+of the homework exercises.
+
+Every number in the new examples was recomputed with a computer algebra
+system, along with the results of the original examples beside them.
+
 ### Calculus III
 
 The five chapter files of Calculus III were outlines: the definitions, the
@@ -35,7 +87,8 @@ system.
 A lecture can now mark its own boxes: a blockquote that begins with a bold
 label such as **Definition (Dot product).** becomes a box labelled
 "Definition · Dot product". And a full stop or comma that follows a formula
-is kept on the same line as the formula.
+is kept on the same line as the formula, and a colon there is set as
+punctuation.
 
 ## The web edition
 

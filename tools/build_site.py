@@ -717,7 +717,8 @@ def glue(markup: str) -> str:
             return f'<span class="nb">{m.group(0)}</span>'
         stop = re.match(r'[.,;:]+', trail)
         if stop and not tex.rstrip().endswith(('.', ',', ';', ':')):
-            return f'{lead}<span class="tex">{tex}{stop.group(0)}</span>{trail[stop.end():]}'
+            marks = stop.group(0).replace(':', '\\colon ')          # a colon set by TeX as punctuation, not as a relation
+            return f'{lead}<span class="tex">{tex}{marks}</span>{trail[stop.end():]}'
         return m.group(0)
     return GLUE_RE.sub(fix, markup)
 
