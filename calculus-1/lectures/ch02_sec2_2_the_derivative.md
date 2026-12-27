@@ -22,6 +22,18 @@ f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = \lim_{\Delta x \to 0} \frac{\
 
 *Figure. Slide Q down the curve toward P: the secant lines swing into the tangent line, and their slopes approach the derivative.*
 
+Three remarks on the definition.
+
+*It is a limit of the $`0/0`$ type.* Setting $`h = 0`$ in the difference quotient gives $`\dfrac{f(x) - f(x)}{0}`$. As in Chapter 1, the quotient has to be simplified until the troublesome $`h`$ in the denominator cancels.
+
+*The derivative is a function.* For each $`x`$ the limit gives a number, the slope of the graph at that point. When we want the slope at one particular point $`x = a`$, we write $`f'(a)`$.
+
+*The tangent line* at $`x = a`$ is the line through the point $`\big(a, f(a)\big)`$ with slope $`f'(a)`$:
+
+```math
+y = f(a) + f'(a)\,(x - a)
+```
+
 ---
 
 ## 2. "Stone-Age Calculus" Worked Examples (From the Limit Definition)
@@ -67,7 +79,19 @@ f'(x) &= \lim_{h \to 0} \frac{\frac{1}{x + h} - \frac{1}{x}}{h} \\
 \end{aligned}
 ```
 
+Every one of these calculations follows the same four steps: write down $`f(x + h)`$; subtract $`f(x)`$; divide by $`h`$ and simplify until the $`h`$ in the denominator cancels; then let $`h \to 0`$. The algebra needed for the third step is exactly the algebra of Chapter 1: expand, rationalize, or find a common denominator.
+
 *(Soon we will leave these "crude stone implements" behind and forge fast derivative rules—though every rule comes directly from this limit!)*
+
+### Example: A tangent line and an instantaneous velocity
+
+The difference quotient of $`x^2`$ was found in Section 2.1 to be $`2x + h`$, so the derivative of $`x^2`$ is $`2x`$. The tangent line to the parabola $`y = x^2`$ at the point $`P = (1, 1)`$ of the figure therefore has slope $`2`$, and its equation is
+
+```math
+y = 1 + 2(x - 1), \qquad \text{that is,} \qquad y = 2x - 1
+```
+
+In the same way, the falling ball of Section 2.1, with position $`s(t) = 16t^2`$, has velocity $`s'(t) = 32t`$. At $`t = 1`$ this is $`32`$ feet per second, the number that the table of average velocities was approaching.
 
 ---
 
@@ -96,3 +120,13 @@ Since $`\infty`$ is not a real number, $`g'(0)`$ is undefined—the tangent line
 ![The graphs of y = absolute value of 2x, with a corner at the origin, and y = cube root of x, with a vertical tangent there.](../../figures/c1-no-derivative.svg)
 
 *Figure. Two ways to be continuous and still have no derivative at 0: a corner (the one-sided slopes disagree) and a vertical tangent (the slope is infinite).*
+
+Why must a differentiable function be continuous? If $`f'(a)`$ exists, then
+
+```math
+f(a + h) - f(a) = \frac{f(a + h) - f(a)}{h} \cdot h \ \longrightarrow\ f'(a) \cdot 0 = 0 \qquad \text{as } h \to 0
+```
+
+so $`f(a + h) \to f(a)`$, which is continuity at $`a`$. In particular a function has no derivative at a jump, a hole or a vertical asymptote. The two examples above show that the converse is false: continuity is necessary for differentiability, but it is not enough.
+
+A good way to remember the failures is to ask what the tangent line would have to be. At a discontinuity there is no single point for it to touch. At a corner there are two candidates. At a vertical tangent there is one, but its slope is not a number.
