@@ -107,7 +107,7 @@ For non-negative functions $`f(x), g(x)`$:
 
 ### Worked Comparison Examples
 
-* **Example 10:** $`\displaystyle 0 \lt \int_0^1 \frac{dx}{\sqrt{x} + e^x} \le \int_0^1 \frac{dx}{\sqrt{x}} = 2`$ (converges; numerically $`\approx 0.7061`$).
+* **Example 10:** $`\displaystyle 0 \lt \int_0^1 \frac{dx}{\sqrt{x + e^x}} \le \int_0^1 \frac{dx}{\sqrt{x}} = 2`$ (converges; numerically $`\approx 0.7061`$).
 
 * **Example 11:** $`\displaystyle 0 \lt \int_1^\infty \frac{dx}{x^3(x^4 + 1)} \le \frac{1}{2}\int_1^\infty \frac{dx}{x^3} = \frac{1}{4}`$ (converges; exact value $`\frac{1}{2} - \frac{\pi}{8} \approx 0.1073`$).
 
