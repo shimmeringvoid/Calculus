@@ -22,6 +22,10 @@ Because trigonometric functions are periodic, they are not one-to-one on their f
 
 Restrict $`\sin x`$ to $`\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]`$ (range $`[-1, 1]`$). Then $`\sin^{-1} x`$ has domain $`[-1, 1]`$ and range $`\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]`$. Think of $`\sin^{-1}(a)`$ as the angle in $`\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]`$ whose sine is $`a`$.
 
+For example, $`\sin^{-1}\!\left(\tfrac{1}{2}\right) = \tfrac{\pi}{6}`$ and $`\sin^{-1}(-1) = -\tfrac{\pi}{2}`$. Infinitely many other angles have these same sines, but only one of them lies in the chosen interval. The interval is not an arbitrary choice: it is the longest stretch through the origin on which the sine never repeats a value, and on it the sine takes each value from $`-1`$ to $`1`$ exactly once.
+
+A word about the notation. In $`\sin^2 x`$ the exponent means a power, $`(\sin x)^2`$. In $`\sin^{-1} x`$ it does not: $`\sin^{-1} x`$ is the inverse function, while the reciprocal $`\dfrac{1}{\sin x}`$ is written $`(\sin x)^{-1}`$ or $`\csc x`$. The name $`\arcsin x`$ avoids the ambiguity, and both notations are in common use.
+
 Differentiating $`\sin(\sin^{-1} x) = x`$:
 
 ```math
@@ -36,6 +40,10 @@ Let $`\theta = \sin^{-1} x`$, so $`\sin \theta = x = \frac{x}{1}`$. From a right
 ```math
 \frac{d}{dx} \sin^{-1} x = \frac{1}{\sqrt{1 - x^2}}, \qquad x \in (-1, 1)
 ```
+
+The triangle is drawn for $`0 \lt x \lt 1`$, but the result holds for negative $`x`$ as well. The angle $`\theta = \sin^{-1} x`$ always lies between $`-\frac{\pi}{2}`$ and $`\frac{\pi}{2}`$, where the cosine is never negative, so $`\cos\theta = +\sqrt{1 - \sin^2\theta} = \sqrt{1 - x^2}`$, with the positive root in every case.
+
+The endpoints $`x = \pm 1`$ are excluded because the formula would divide by zero there. The sine curve has horizontal tangents at $`\pm\frac{\pi}{2}`$, so its reflection, the graph of the arc sine, has vertical tangents at its two ends (compare Example 4 of Section 4.3).
 
 Corresponding integral formula:
 
@@ -63,6 +71,10 @@ Restrict $`\cos x`$ to $`[0, \pi]`$. Then $`\cos^{-1} x`$ has domain $`[-1, 1]`$
 
 *(Since this is essentially the same integral as the arc sine formula, you only need to remember the arc sine one.)*
 
+Values of the arc cosine are angles between $`0`$ and $`\pi`$. For instance $`\cos^{-1}\!\left(-\tfrac{1}{2}\right) = \tfrac{2\pi}{3}`$, an angle in the second quadrant.
+
+The derivatives of the arc sine and the arc cosine are negatives of each other for a geometric reason. The two acute angles of a right triangle add up to $`\frac{\pi}{2}`$, and the sine of one is the cosine of the other, so $`\sin^{-1} x + \cos^{-1} x = \frac{\pi}{2}`$. (The worked examples below prove this by calculus.) As $`x`$ increases, whatever the one angle gains the other loses.
+
 ---
 
 ### The Arc Tangent ($`\tan^{-1} x = \arctan x`$)
@@ -79,6 +91,16 @@ Differentiating $`\tan(\tan^{-1} x) = x`$ gives $`\sec^2(\tan^{-1} x) \cdot \fra
 \int \frac{dx}{x^2 + 1} = \tan^{-1} x + C, \qquad x \in (-\infty, \infty)
 ```
 
+The arc tangent is the most useful of the six, for two reasons. It is defined for every real number, and its derivative $`\dfrac{1}{x^2 + 1}`$ contains no square root: here is a transcendental function whose derivative is a simple rational function. That is why arc tangents turn up whenever rational functions are integrated (Section 7.4).
+
+As $`x \to \infty`$ the angle $`\tan^{-1} x`$ approaches $`\frac{\pi}{2}`$ without ever reaching it, and as $`x \to -\infty`$ it approaches $`-\frac{\pi}{2}`$. These are the two horizontal asymptotes in the figure above. The integral formula gives at once
+
+```math
+\int_0^1 \frac{dx}{x^2 + 1} = \tan^{-1}(1) - \tan^{-1}(0) = \frac{\pi}{4}
+```
+
+so the area under this curve, which has no visible connection with circles, is a quarter of $`\pi`$.
+
 ---
 
 ### The Arc Cotangent ($`\cot^{-1} x = \operatorname{arccot} x`$)
@@ -88,6 +110,8 @@ Restrict $`\cot x`$ to $`(0, \pi)`$. Then $`\cot^{-1} x`$ has domain $`(-\infty,
 ```math
 \frac{d}{dx} \cot^{-1} x = -\frac{1}{x^2 + 1}, \qquad x \in (-\infty, \infty)
 ```
+
+As with the sine and cosine, the two angles are complementary: $`\tan^{-1} x + \cot^{-1} x = \frac{\pi}{2}`$ for every $`x`$, which accounts for the minus sign.
 
 ---
 
@@ -111,6 +135,8 @@ With $`\theta = \sec^{-1} x`$, $`\tan \theta = \pm\sqrt{x^2 - 1}`$. Because the 
 \int \frac{dx}{x\sqrt{x^2 - 1}} = \sec^{-1}|x| + C, \qquad |x| \gt 1
 ```
 
+The absolute value deserves a closer look. For $`x \gt 1`$ the angle $`\theta = \sec^{-1} x`$ lies in the first quadrant, where the tangent is positive, so $`x\tan\theta = x\sqrt{x^2 - 1}`$. For $`x \lt -1`$ the angle lies in the second quadrant, where the tangent is negative, and $`x\tan\theta = (-|x|)\big(-\sqrt{x^2 - 1}\big) = |x|\sqrt{x^2 - 1}`$. The two cases are covered together by writing $`|x|`$.
+
 ---
 
 ### The Arc Cosecant ($`\csc^{-1} x = \operatorname{arccsc} x`$)
@@ -120,6 +146,8 @@ Restrict $`\csc x`$ to $`\left[-\frac{\pi}{2}, 0\right) \cup \left(0, \frac{\pi}
 ```math
 \frac{d}{dx} \csc^{-1} x = -\frac{1}{|x|\sqrt{x^2 - 1}}, \qquad |x| \gt 1
 ```
+
+The six functions thus fall into three pairs, each function with its "co" partner, and the two derivatives within a pair differ only in sign.
 
 ---
 
@@ -135,6 +163,18 @@ For any differentiable function $`u = f(x)`$:
 | $`\cot^{-1} u`$ | $`-\dfrac{u'}{u^2 + 1}`$ | $`u \in (-\infty, \infty)`$ |
 | $`\sec^{-1} u`$ | $`\dfrac{u'}{\vert u\vert \sqrt{u^2 - 1}}`$ | $`\vert u\vert \gt 1`$ |
 | $`\csc^{-1} u`$ | $`-\dfrac{u'}{\vert u\vert \sqrt{u^2 - 1}}`$ | $`\vert u\vert \gt 1`$ |
+
+Only three of the six are needed for integration, since the other three give the same integrals with the opposite sign. With a constant $`a \gt 0`$ in place of $`1`$, the three integral formulas take the forms that occur most often in practice:
+
+```math
+\begin{aligned}
+\int \frac{dx}{\sqrt{a^2 - x^2}} &= \sin^{-1}\frac{x}{a} + C \\
+\int \frac{dx}{a^2 + x^2} &= \frac{1}{a}\tan^{-1}\frac{x}{a} + C \\
+\int \frac{dx}{x\sqrt{x^2 - a^2}} &= \frac{1}{a}\sec^{-1}\left|\frac{x}{a}\right| + C
+\end{aligned}
+```
+
+Notice the factor $`\frac{1}{a}`$ in the second and third formulas, and its absence from the first. Each formula is confirmed by differentiating its right-hand side with the table above.
 
 ---
 
@@ -212,3 +252,61 @@ Therefore $`\sin^{-1} x + \cos^{-1} x = C`$. Plugging in $`x = 0`$ gives $`C = 0
 ```
 
 *(Note: Since $`1/\sqrt{3} \lt 1`$, the lower limit lies outside the real domain of $`\sec^{-1} u`$; the real-valued definite integral requires the lower limit to be at least $`x = \pi/4`$, where $`u = 1`$.)*
+
+Examples 5 and 6 rest on one principle: *two functions with the same derivative on an interval differ by a constant there*, and the constant is found by evaluating both functions at a single convenient point. The words "on an interval" matter, as one of the examples below shows.
+
+### Example: A product
+
+```math
+\frac{d}{dx}\Big[x\sin^{-1} x + \sqrt{1 - x^2}\Big] = \sin^{-1} x + \frac{x}{\sqrt{1 - x^2}} - \frac{x}{\sqrt{1 - x^2}} = \sin^{-1} x
+```
+
+The first two terms come from the Product Rule and the third from the Chain Rule. The result says that $`x\sin^{-1} x + \sqrt{1 - x^2}`$ is an antiderivative of $`\sin^{-1} x`$. The systematic way of discovering antiderivatives like this one is integration by parts (Section 7.1).
+
+### Example: A zero derivative, and a function that is not constant
+
+Let $`g(x) = \tan^{-1} x + \tan^{-1}\dfrac{1}{x}`$ for $`x \ne 0`$. Then
+
+```math
+g'(x) = \frac{1}{x^2 + 1} + \frac{1}{\left(\frac{1}{x}\right)^2 + 1}\cdot\left(-\frac{1}{x^2}\right) = \frac{1}{x^2 + 1} - \frac{1}{1 + x^2} = 0
+```
+
+So $`g`$ is constant on the interval $`(0, \infty)`$, and the constant is $`g(1) = \frac{\pi}{4} + \frac{\pi}{4} = \frac{\pi}{2}`$. It is also constant on $`(-\infty, 0)`$, but there the constant is $`g(-1) = -\frac{\pi}{2}`$. The derivative is zero everywhere on the domain and yet the function takes two different values, because the domain consists of two separate intervals. On each interval alone the principle holds.
+
+### Example: Integrals that produce inverse trigonometric functions
+
+With $`a = 3`$ in the arc tangent formula:
+
+```math
+\int \frac{dx}{x^2 + 9} = \frac{1}{3}\tan^{-1}\frac{x}{3} + C
+```
+
+A definite integral with the arc sine:
+
+```math
+\int_0^{1/2} \frac{dx}{\sqrt{1 - x^2}} = \sin^{-1}\frac{1}{2} - \sin^{-1} 0 = \frac{\pi}{6}
+```
+
+When the denominator is a quadratic with no real roots, complete the square first. Since $`x^2 + 2x + 5 = (x + 1)^2 + 4`$, the substitution $`u = x + 1`$ gives
+
+```math
+\int \frac{dx}{x^2 + 2x + 5} = \int \frac{du}{u^2 + 4} = \frac{1}{2}\tan^{-1}\frac{x + 1}{2} + C
+```
+
+### Example: Tracking a rocket
+
+A camera stands $`100`$ meters from a launch pad and follows a rocket that rises straight up. How fast must the camera tilt at the moment when the rocket is $`100`$ meters high and climbing at $`50`$ meters per second?
+
+If $`h`$ is the height of the rocket and $`\theta`$ the angle of elevation of the camera, then $`\tan\theta = \dfrac{h}{100}`$, so $`\theta = \tan^{-1}\dfrac{h}{100}`$. Differentiating with respect to time,
+
+```math
+\frac{d\theta}{dt} = \frac{1}{\left(\frac{h}{100}\right)^2 + 1}\cdot\frac{1}{100}\cdot\frac{dh}{dt}
+```
+
+At the moment in question $`h = 100`$ and $`\dfrac{dh}{dt} = 50`$, so
+
+```math
+\frac{d\theta}{dt} = \frac{1}{2}\cdot\frac{1}{100}\cdot 50 = \frac{1}{4} \text{ radian per second}
+```
+
+or about $`14`$ degrees per second. The arc tangent turned a relation between a length and an angle into a formula for the angle, which could then be differentiated directly.
