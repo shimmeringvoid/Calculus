@@ -39,6 +39,16 @@ In base $`e`$ (where $`\ln e = 1`$), calculus becomes remarkably clean:
 
 *(Perhaps “$`e`$” really stands for “easy”!)*
 
+So $`y = e^x`$ is its own derivative: at every point of its graph, the slope equals the height. Where the graph is at height $`1`$ (at $`x = 0`$) its slope is $`1`$, and where it has climbed to height $`10`$ its slope is $`10`$. Apart from its constant multiples, no other function has this property (Section 6.3 shows why).
+
+The formulas also settle a piece of unfinished business. For any real exponent $`r`$ and $`x \gt 0`$, write $`x^r = e^{r\ln x}`$. Then
+
+```math
+\frac{d}{dx}x^r = e^{r\ln x}\cdot\frac{r}{x} = x^r\cdot\frac{r}{x} = r\,x^{r-1}
+```
+
+so the Power Rule holds for every real exponent, not only for the rational ones.
+
 ---
 
 ## 2. Chain Rule Generalizations & Relative Rate of Change
@@ -51,6 +61,8 @@ The quantity $`\frac{f'(x)}{f(x)}`$ is called the **relative rate of change** of
 
 > **Intuition:** Imagine Bill Gates won \$1,000,000 in a lottery. His absolute rate of change $`f'`$ equals \$1,000,000—the same as mine if I won. For Bill, $`\frac{f'}{f} \approx \frac{1{,}000{,}000}{50{,}000{,}000{,}000} = \frac{1}{50{,}000}`$ barely registers; for me, $`\frac{f'}{f} \approx \frac{1{,}000{,}000}{5{,}000} = 200`$ is life-changing. The derivative of $`\ln f`$ captures that relative impact.
 
+Relative rates are usually quoted as percentages: a population growing at 2% per year has $`\dfrac{P'}{P} = 0.02`$. For the exponential function $`f(t) = Ae^{rt}`$ the relative rate is $`\dfrac{f'(t)}{f(t)} = r`$, the same at every moment. Exponential functions are exactly the functions with a constant relative rate of change, which is why they model growth and decay (Section 6.3).
+
 ### Corresponding Integral Formulas
 
 ```math
@@ -58,6 +70,20 @@ The quantity $`\frac{f'(x)}{f(x)}`$ is called the **relative rate of change** of
 ```
 
 This fills the missing $`n = -1`$ gap in the integral power rule $`\int x^n\,dx = \frac{x^{n+1}}{n+1} + C`$.
+
+The absolute value in $`\ln|x|`$ extends the formula to negative $`x`$. For $`x \lt 0`$ we have $`|x| = -x`$, and the Chain Rule gives
+
+```math
+\frac{d}{dx}\ln(-x) = \frac{-1}{-x} = \frac{1}{x}
+```
+
+So $`\ln|x|`$ is an antiderivative of $`\dfrac{1}{x}`$ on each of the intervals $`(-\infty, 0)`$ and $`(0, \infty)`$. For example,
+
+```math
+\int_{-2}^{-1} \frac{dx}{x} = \ln|-1| - \ln|-2| = -\ln 2
+```
+
+which is negative, as it must be, since $`\dfrac{1}{x}`$ is negative on that interval. The formula may *not* be used across $`x = 0`$, where $`\dfrac{1}{x}`$ is undefined.
 
 ---
 
@@ -98,3 +124,37 @@ Using $`f(\pi/2) = -\frac{3^0}{\ln 3} + C = 0 \implies C = \frac{1}{\ln 3}`$, so
 &\implies f\!\left(\frac{\pi}{4}\right) = \frac{1 - 3^1}{\ln 3} = -\frac{2}{\ln 3}
 \end{aligned}
 ```
+
+In Example 4 the base $`7`$ was rewritten as a power of $`e`$ before differentiating. That is the standard move for any base: $`a^{u} = e^{u\ln a}`$, and $`\ln a`$ is only a constant. Examples 8 and 9 use the same idea in reverse, which is why a factor $`\dfrac{1}{\ln a}`$ appears whenever an exponential with base $`a`$ is integrated.
+
+### Example: A product, and its maximum
+
+Let $`f(x) = x^2 e^{-x}`$. By the Product Rule,
+
+```math
+f'(x) = 2x\,e^{-x} - x^2 e^{-x} = x(2 - x)\,e^{-x}
+```
+
+Since $`e^{-x}`$ is never zero, the critical points are $`x = 0`$ and $`x = 2`$. The derivative is positive between them and negative for $`x \gt 2`$, so for $`x \ge 0`$ the function rises from $`f(0) = 0`$ to its maximum $`f(2) = 4e^{-2} \approx 0.54`$ and then falls back toward $`0`$. This is the exponential beating the polynomial again: $`e^{-x}`$ shrinks faster than $`x^2`$ grows.
+
+### Example: The tangent line at $`x = 0`$
+
+Since $`e^0 = 1`$ and the slope there is also $`1`$, the tangent line to $`y = e^x`$ at $`x = 0`$ is $`y = 1 + x`$. For small $`x`$, therefore,
+
+```math
+e^x \approx 1 + x
+```
+
+For instance $`e^{0.1} \approx 1.1`$, against the true value $`1.10517\ldots`$ The tangent line lies below the curve, so the estimate is always a little low. A rate $`r`$ compounded continuously for one year multiplies a balance by $`e^r`$, which is slightly more than $`1 + r`$: at 5% the factor is $`1.05127`$.
+
+### Example: Definite integrals
+
+```math
+\int_0^2 e^{-x/2}\,dx = \Big[-2e^{-x/2}\Big]_0^2 = 2 - \frac{2}{e} \approx 1.264
+```
+
+```math
+\int_1^e \frac{dx}{x} = \ln e - \ln 1 = 1
+```
+
+The second result is worth remembering as a picture: $`e`$ is the number for which the area under $`y = \dfrac{1}{x}`$ from $`1`$ to $`e`$ is exactly $`1`$ (Section 6.4).

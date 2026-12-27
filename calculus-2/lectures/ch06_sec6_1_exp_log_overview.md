@@ -16,6 +16,25 @@ Polynomials raise a variable to a constant power (like $`x^8`$). Exponential fun
 
 * **Decreasing exponential ($`0 \lt a \lt 1`$):** For $`g(x) = 2^{-x} = \left(\frac{1}{2}\right)^x`$, each time $`x`$ increases by $`1`$, $`g(x)`$ decreases by half.
 
+Whatever the base, an exponential function obeys the **laws of exponents**:
+
+```math
+a^{x+y} = a^x a^y, \qquad (a^x)^y = a^{xy}, \qquad a^{-x} = \frac{1}{a^x}
+```
+
+The first of these says that *adding* to the input *multiplies* the output. That one property is the source of everything distinctive about exponential growth: equal steps in $`x`$ always multiply $`a^x`$ by the same factor. The base must be positive so that $`a^x`$ makes sense for every real $`x`$; a negative base would already fail at $`x = \tfrac{1}{2}`$.
+
+To see how decisively an exponential outruns a polynomial, compare $`2^x`$ with $`x^{10}`$:
+
+| $`x`$ | $`x^{10}`$ | $`2^x`$ |
+|---|---|---|
+| $`10`$ | $`10^{10}`$ | $`1024`$ |
+| $`50`$ | about $`9.8 \times 10^{16}`$ | about $`1.1 \times 10^{15}`$ |
+| $`59`$ | about $`5.1 \times 10^{17}`$ | about $`5.8 \times 10^{17}`$ |
+| $`100`$ | $`10^{20}`$ | about $`1.3 \times 10^{30}`$ |
+
+The polynomial has an enormous head start, but the exponential passes it just before $`x = 59`$ and is never caught again. By $`x = 100`$ it is ahead by a factor of more than ten billion.
+
 ### Core Applied Models
 
 * **Compound Interest ($`N`$ compoundings per year):**
@@ -34,6 +53,17 @@ A(t) = A_0 e^{rt}
 
 * **Radioactive Decay:** $`A(t) = A_0 e^{-rt}`$
 
+In each formula $`A_0`$ (or $`P_0`$) is the amount at time $`t = 0`$, and $`r`$ is the rate per unit of time, written as a decimal. To see what the number of compoundings does, put \$1,000 in an account at 6% for 10 years:
+
+| Compounded | $`N`$ | Amount after 10 years |
+|---|---|---|
+| yearly | $`1`$ | \$1,790.85 |
+| monthly | $`12`$ | \$1,819.40 |
+| daily | $`365`$ | \$1,822.03 |
+| continuously | $`\infty`$ | \$1,822.12 |
+
+Compounding more often helps, but less and less: the amounts close in on a ceiling, $`1000\,e^{0.6}`$. Where that ceiling comes from is the subject of the next part.
+
 ---
 
 ## 2. Supplement: What Is $`e`$?
@@ -49,6 +79,20 @@ It arises naturally when taking the limit of compound interest as the compoundin
 ```math
 e = \lim_{N \to \infty} \left(1 + \frac{1}{N}\right)^N
 ```
+
+The limit is approached slowly:
+
+| $`N`$ | $`1`$ | $`10`$ | $`100`$ | $`1000`$ | $`1{,}000{,}000`$ |
+|---|---|---|---|---|---|
+| $`\left(1 + \frac{1}{N}\right)^N`$ | $`2`$ | $`2.59374`$ | $`2.70481`$ | $`2.71692`$ | $`2.71828`$ |
+
+This is the compound interest formula with $`A_0 = 1`$, $`r = 1`$ and $`t = 1`$: one dollar at 100% interest for one year grows to two dollars if the interest is compounded once, and to $`e`$ dollars, about \$2.72, if it is compounded continuously. For a general rate $`r`$, write $`N = rM`$. Then
+
+```math
+\left(1 + \frac{r}{N}\right)^{Nt} = \left[\left(1 + \frac{1}{M}\right)^{M}\right]^{rt} \longrightarrow e^{rt} \qquad \text{as } M \to \infty
+```
+
+which is where the continuous compounding formula $`A(t) = A_0 e^{rt}`$ comes from.
 
 Three remarkable representations of $`e`$ and $`e^x`$ appear across mathematics:
 
@@ -70,6 +114,8 @@ e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}
 e^{i\pi} + 1 = 0
 ```
 
+Of the three, the series is the practical way to compute $`e`$. Its first six terms already give $`2.71667`$, and its first ten give $`2.7182815`$, correct to seven figures, where the compound interest limit needed a million compoundings for five decimal places. Series of this kind are the subject of Chapter 10.
+
 ---
 
 ## 3. Logarithmic Functions & Properties
@@ -83,6 +129,8 @@ By the inverse-function cancellation identities:
 ```
 
 Equivalently: $`a^b = c \iff \log_a c = b`$.
+
+In other words, *a logarithm is an exponent*: $`\log_a c`$ is the power to which $`a`$ must be raised to produce $`c`$. So $`\log_2 8 = 3`$ because $`2^3 = 8`$, $`\log_{10} 0.001 = -3`$ because $`10^{-3} = 0.001`$, and $`\log_5 \tfrac{1}{25} = -2`$ because $`5^{-2} = \tfrac{1}{25}`$. Two bases have keys of their own on a calculator: $`\log`$ means $`\log_{10}`$, and $`\ln`$ means $`\log_e`$, the **natural logarithm**.
 
 ### Essential Logarithm Rules
 
@@ -106,6 +154,22 @@ Equivalently: $`a^b = c \iff \log_a c = b`$.
 a^x = b^{x\log_b a} = e^{x\ln a}
 ```
 
+Each rule is a law of exponents read backwards. For the product rule, write $`b = a^m`$ and $`c = a^n`$, so that $`m = \log_a b`$ and $`n = \log_a c`$. Then $`bc = a^m a^n = a^{m+n}`$, which says precisely that $`\log_a(bc) = m + n`$. Logarithms turn multiplication into addition, and that is why they were invented, long before calculus, as an aid to computation.
+
+There is no rule for the logarithm of a sum: $`\log_a(b + c)`$ is *not* $`\log_a b + \log_a c`$.
+
+### Example: Solving for an exponent
+
+Solve $`5^x = 12`$.
+
+The unknown is in the exponent, and a logarithm brings it down. Taking the natural logarithm of both sides and using the power rule,
+
+```math
+x\ln 5 = \ln 12 \implies x = \frac{\ln 12}{\ln 5} \approx 1.544
+```
+
+This is the change of base formula at work: the answer is $`\log_5 12`$, computed with the $`\ln`$ key. As a check, $`5^{1.5} = 5\sqrt{5} \approx 11.18`$, a little under $`12`$, as it should be.
+
 ---
 
 ## 4. Now Add a Pinch of Calculus…
@@ -121,6 +185,14 @@ f'(x) &= \lim_{h \to 0} \frac{a^{x+h} - a^x}{h} \\
 ```
 
 where $`C = \lim_{h \to 0} \frac{a^h - 1}{h} = f'(0)`$ is a constant depending only on the base $`a`$. In words: **the rate of change of an exponential function is directly proportional to the function itself.**
+
+The constant can be estimated numerically by taking a small value of $`h`$, say $`h = 0.001`$:
+
+| Base $`a`$ | $`2`$ | $`2.5`$ | $`3`$ |
+|---|---|---|---|
+| $`\dfrac{a^h - 1}{h}`$ | $`0.6934`$ | $`0.9167`$ | $`1.0992`$ |
+
+For base $`2`$ the constant is less than $`1`$, and for base $`3`$ it is more than $`1`$. Somewhere between them there must be a base for which $`C`$ is exactly $`1`$, so that the function is its own derivative. That base turns out to be the number $`e`$.
 
 Applying the inverse function derivative rule to $`a^{\log_a x} = x`$:
 
