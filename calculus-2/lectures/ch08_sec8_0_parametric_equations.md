@@ -42,6 +42,18 @@ x = a + A\cos t, \qquad y = b + B\sin t \qquad (0 \le t \lt 2\pi)
 
 *Figure. A curve no single formula y = f(x) describes comfortably: the cycloid x = t − sin t, y = 1 − cos t, traced by a point on the rim of a rolling wheel.*
 
+A parametrization says more than the curve alone does: it says *when* the moving point is where. The equations $`x = \cos 2t,\ y = \sin 2t`$ trace the same unit circle as the first example, twice as fast. The equations $`x = \sin t,\ y = \cos t`$ trace it again, but starting from $`(0, 1)`$ and running clockwise. One curve has many parametrizations.
+
+To recover an ordinary equation, eliminate the parameter. For the circle, $`x^2 + y^2 = \cos^2 t + \sin^2 t = 1`$. For $`x = 2t + 1,\ y = t^2`$, solving the first equation for $`t = \dfrac{x - 1}{2}`$ and substituting into the second gives the parabola $`y = \dfrac{(x - 1)^2}{4}`$.
+
+The cycloid in the figure shows where parametric equations come from in practice. A wheel of radius $`1`$ rolls along the $`x`$-axis, and $`t`$ is the angle through which it has turned. Because the wheel does not slip, it has rolled a distance $`t`$, so its center is at $`(t, 1)`$. The point on the rim that started at the origin is displaced from the center by $`(-\sin t, -\cos t)`$. Adding the two,
+
+```math
+x = t - \sin t, \qquad y = 1 - \cos t
+```
+
+Each coordinate was found separately, by asking where the point is at time $`t`$. Eliminating $`t`$ here would be painful, and unnecessary.
+
 ---
 
 ## 2. Calculus with Parametric Equations: Slope, Speed & Curvature
@@ -69,6 +81,8 @@ For a smooth parametric curve $`\big(x(t), y(t)\big)`$, letting $`\dot{x} = \fra
 ```
 
 Lines have $`\kappa = 0`$, while "hairpin turns" are points of local maximum curvature. *(In computational vision and neuroscience, visual systems attend strongly to points of maximum curvature because visual information is concentrated there.)*
+
+The slope formula is the Chain Rule, $`\dfrac{dy}{dt} = \dfrac{dy}{dx}\cdot\dfrac{dx}{dt}`$, solved for $`\dfrac{dy}{dx}`$. The speed formula is the Pythagorean Theorem: in a short time $`dt`$ the point moves $`\dot{x}\,dt`$ horizontally and $`\dot{y}\,dt`$ vertically, and so a distance $`\sqrt{\dot{x}^2 + \dot{y}^2}\,dt`$ along the curve. Curvature measures how quickly the direction of motion turns per unit of distance traveled. For a circle of radius $`r`$ it equals $`\dfrac{1}{r}`$ (see the example below), so a small circle is sharply curved and a large one gently curved.
 
 ### Worked Examples
 
@@ -100,6 +114,35 @@ At $`t = 2`$: $`\dfrac{dy}{dx} = \dfrac{\sin 14 + 14\cos 14}{\cos 10 - 10\sin 10
 \left.\frac{dy}{dx}\right|_{t=1} = -\frac{4\cos 5}{\sin 1} \approx -1.34841, \qquad \kappa(1) = \frac{4\left|5\sin 1\sin 5 + \cos 1\cos 5\right|}{5\left(\sin^2 1 + 16\cos^2 5\right)^{3/2}} \approx 1.10150
 ```
 
+### Example: The cycloid
+
+For $`x = t - \sin t,\ y = 1 - \cos t`$ we have $`\dot{x} = 1 - \cos t`$ and $`\dot{y} = \sin t`$, so
+
+```math
+\frac{dy}{dx} = \frac{\sin t}{1 - \cos t}
+```
+
+and
+
+```math
+\text{speed} = \sqrt{(1 - \cos t)^2 + \sin^2 t} = \sqrt{2 - 2\cos t} = 2\left|\sin\frac{t}{2}\right|
+```
+
+At the top of the arch, $`t = \pi`$, the slope is $`0`$ and the speed is $`2`$: the top of a rolling wheel moves forward twice as fast as its center, which moves at speed $`1`$. At $`t = 0`$ and $`t = 2\pi`$ the speed is $`0`$: the point touching the road is momentarily at rest. There both $`\dot{x}`$ and $`\dot{y}`$ vanish, the slope formula gives $`\frac{0}{0}`$, and the curve has a sharp corner, a *cusp*, which can be seen in the figure.
+
+### Example: The curvature of a circle
+
+For $`x = r\cos t,\ y = r\sin t`$: $`\dot{x} = -r\sin t`$, $`\dot{y} = r\cos t`$, $`\ddot{x} = -r\cos t`$ and $`\ddot{y} = -r\sin t`$. Then
+
+```math
+\begin{aligned}
+\dot{x}\ddot{y} - \ddot{x}\dot{y} &= r^2\sin^2 t + r^2\cos^2 t = r^2 \\
+\kappa &= \frac{r^2}{\big(\dot{x}^2 + \dot{y}^2\big)^{3/2}} = \frac{r^2}{r^3} = \frac{1}{r}
+\end{aligned}
+```
+
+The curvature is the same at every point, as it should be, and it is the reciprocal of the radius. At any point of any curve, $`\dfrac{1}{\kappa}`$ is the radius of the circle that fits the curve best there.
+
 ---
 
 ## 3. Projectile Motion (Parametric Modeling)
@@ -109,6 +152,8 @@ For an object launched from $`(x_0, y_0)`$ at angle $`\alpha`$ with initial spee
 ```math
 x(t) = (v_0\cos\alpha)t + x_0, \qquad y(t) = -\frac{1}{2}gt^2 + (v_0\sin\alpha)t + y_0
 ```
+
+In detail: the acceleration is $`\ddot{x} = 0`$, $`\ddot{y} = -g`$. Integrating once gives the velocity, $`\dot{x} = v_0\cos\alpha`$ and $`\dot{y} = -gt + v_0\sin\alpha`$, where the constants of integration are the components of the initial velocity. Integrating again gives the position, with the starting point as the constants. The horizontal motion is at constant speed, and the vertical motion is that of a ball thrown straight up. The two do not affect each other.
 
 * **Time to Maximum Height ($`v_y = 0`$):** $`t_{\max} = \dfrac{v_0\sin\alpha}{g}`$, giving $`y_{\max} = y_0 + \dfrac{v_0^2\sin^2\alpha}{2g}`$.
 
@@ -122,6 +167,14 @@ x_{\max} = \frac{v_0^2\sin(2\alpha)}{g}
 
 which is maximized when $`\sin(2\alpha) = 1 \implies \alpha = \frac{\pi}{4}`$ ($`45^\circ`$), giving $`x_{\max} = \frac{v_0^2}{g}`$.
 
+With $`x_0 = y_0 = 0`$, solving $`x = (v_0\cos\alpha)t`$ for $`t`$ and substituting into $`y`$ eliminates the parameter:
+
+```math
+y = x\tan\alpha - \frac{g}{2v_0^2\cos^2\alpha}\,x^2
+```
+
+a parabola, as Galileo discovered. Since $`\sin 2\alpha = \sin(180^\circ - 2\alpha)`$, two launch angles that add up to $`90^\circ`$ give the same range, one with a low, fast flight and the other with a high, slow one.
+
 * **Example 10 (Building Launch):** Launched from $`y_0 = 100\text{ ft}`$ at $`60^\circ`$ with $`v_0 = 44\text{ ft/s}`$ ($`g = 32.2\text{ ft/s}^2`$):
 
 ```math
@@ -129,3 +182,17 @@ x(t) = 22t, \qquad y(t) = -16.1t^2 + 22\sqrt{3}\,t + 100
 ```
 
 Hits the ground at $`t \approx 3.942\text{ s}`$ at distance $`x \approx 86.73\text{ ft}`$, after reaching a peak height of $`y_{\max} \approx 122.55\text{ ft}`$ at $`t \approx 1.183\text{ s}`$.
+
+### Example: Two angles, one range
+
+A ball is hit from ground level at $`100\text{ ft/s}`$ (take $`g = 32.2\text{ ft/s}^2`$). At a launch angle of $`30^\circ`$,
+
+```math
+\begin{aligned}
+x_{\max} &= \frac{100^2\sin 60^\circ}{32.2} \approx 269.0\text{ ft} \\
+y_{\max} &= \frac{(100\sin 30^\circ)^2}{2(32.2)} \approx 38.8\text{ ft} \\
+t_H &= \frac{2(100\sin 30^\circ)}{32.2} \approx 3.11\text{ s}
+\end{aligned}
+```
+
+At $`60^\circ`$ the range is the same $`269.0\text{ ft}`$, because $`\sin 120^\circ = \sin 60^\circ`$, but the ball rises to $`116.5\text{ ft}`$ and stays in the air for $`5.38\text{ s}`$.

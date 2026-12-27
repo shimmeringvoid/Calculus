@@ -30,6 +30,24 @@ Revolving an infinitesimal arc element $`ds = \sqrt{dx^2 + dy^2}`$ at distance $
 
 * **About Other Horizontal/Vertical Lines:** Simply replace $`r`$ with the perpendicular distance from the curve to the axis (e.g., $`r = x`$ for the $`y`$-axis, or $`r = 4 - x(t)`$ for the vertical line $`x = 4`$).
 
+Notice that the band has width $`ds`$, measured along the curve, and not $`dx`$. For volumes the difference did not matter, because a slanted edge changes the volume of a thin disk by a negligible amount. For area it matters a great deal: a band on a steep part of the surface is much wider than its shadow on the axis.
+
+### Example: The sphere
+
+The sphere of radius $`R`$ is swept out by the semicircle $`y = \sqrt{R^2 - x^2}`$, $`-R \le x \le R`$. Here $`y' = \dfrac{-x}{\sqrt{R^2 - x^2}}`$, so
+
+```math
+ds = \sqrt{1 + \frac{x^2}{R^2 - x^2}}\,dx = \frac{R}{\sqrt{R^2 - x^2}}\,dx \qquad \text{and} \qquad y\,ds = R\,dx
+```
+
+The radical cancels completely, and
+
+```math
+\text{Area} = 2\pi\int_{-R}^{R} R\,dx = 4\pi R^2
+```
+
+The computation shows more. Between any two planes $`x = a`$ and $`x = b`$ the area of the sphere is $`2\pi R\,(b - a)`$, which depends only on the distance between the planes and not on where they cut. A slice of given thickness near the pole has the same area as one at the equator. Archimedes discovered this, and it is the principle behind an equal-area map of the globe.
+
 ---
 
 ## 2. Solvable Examples (Cartesian & Parametric)
@@ -87,6 +105,14 @@ Revolving an infinitesimal arc element $`ds = \sqrt{dx^2 + dy^2}`$ at distance $
 \text{Area} = \frac{2\pi^2\sqrt{1 + \pi^2}\,(e^2 + 1)}{4 + \pi^2}
 ```
 
+Two of these deserve a comment. In Example 4, $`\sinh(2\ln 2) = \tfrac{1}{2}\left(4 - \tfrac{1}{4}\right) = \tfrac{15}{8}`$, so the area of the catenoid is $`\pi\left(2\ln 2 + \tfrac{15}{8}\right) \approx 10.25`$. In Example 5, $`\dot{x} = 15\sin^2 t\cos t`$ and $`\dot{y} = -15\cos^2 t\sin t`$, so
+
+```math
+\dot{x}^2 + \dot{y}^2 = 225\sin^2 t\cos^2 t\,\big(\sin^2 t + \cos^2 t\big) = (15\sin t\cos t)^2
+```
+
+and $`ds = 15\sin t\cos t\,dt`$ on $`\left[0, \tfrac{\pi}{2}\right]`$, where the sine and the cosine are both positive.
+
 ---
 
 ## 3. Integral Setups Requiring Numerical Evaluation (with SciPy/Python Verification)
@@ -104,3 +130,19 @@ Most surface-area integrals have no elementary antiderivative. Setting them up a
 * **Example 11 ($`x = e^t\cos(t^2),\ y = e^t\sin(t^2)`$ on $`[0, \pi/2]`$ about $`y`$-axis):** $`\displaystyle 2\pi\int_0^{\pi/2} e^{2t}\cos(t^2)\sqrt{1 + 4t^2}\,dt \approx 37.164617`$
 
 * **Example 12 (Ellipse $`x = 2\cos t,\ y = 3\sin t`$ on $`[0, \pi/2]`$ about $`x = 4`$, $`r = 4 - 2\cos t`$):** $`\displaystyle 4\pi\int_0^{\pi/2} (2 - \cos t)\sqrt{4 + 5\cos^2 t}\,dt \approx 65.849061`$
+
+### Example: Gabriel's horn
+
+Revolve the curve $`y = \dfrac{1}{x}`$, for $`x \ge 1`$, about the $`x`$-axis. The solid has the volume
+
+```math
+V = \pi\int_1^\infty \frac{dx}{x^2} = \pi
+```
+
+which is finite. Its surface area out to $`x = b`$ is the integral of Example 7 with upper limit $`b`$, and since $`\sqrt{x^4 + 1} \gt x^2`$,
+
+```math
+2\pi\int_1^b \frac{\sqrt{x^4 + 1}}{x^3}\,dx \gt 2\pi\int_1^b \frac{dx}{x} = 2\pi\ln b
+```
+
+which grows without bound as $`b \to \infty`$. The horn has a finite volume and an infinite surface: it could be filled with $`\pi`$ cubic units of paint, and yet no amount of paint would cover it. This is the comparison test of Section 7.5 at work, and a warning about intuition where infinity is concerned.
