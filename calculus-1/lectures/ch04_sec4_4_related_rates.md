@@ -10,6 +10,10 @@ There are no new calculus concepts in **Related Rates**—it is simply **implici
 
 > **Strategy:** (1) Draw a diagram and label time-varying quantities. (2) Write an equation relating them. (3) Differentiate implicitly with respect to $`t`$. (4) **Only after differentiating**, plug in the instantaneous values and solve for the unknown rate.
 
+The fourth step of the strategy is the one that causes trouble. A quantity that is changing must stay a *variable* until after the differentiation. Substituting its momentary value too early turns it into a constant, and the derivative of a constant is zero. Only quantities that never change, like the $`60^\circ`$ angle of the sand pile below, may be built into the equation from the start.
+
+Every related rates problem has the same shape. Two or more quantities are tied together by an equation that holds at every moment. Because it holds at every moment, its two sides change at the same rate, and differentiating with respect to $`t`$ produces an equation that ties the *rates* together.
+
 ---
 
 ## Worked Examples (from Original Lecture Notes)
@@ -70,3 +74,35 @@ When $`V = 180`$, $`h = \left(\frac{1620}{\pi}\right)^{1/3} \approx 8.019\text{ 
 ```math
 \frac{dh}{dt} = \frac{18}{\pi h^2} \approx 0.0891\text{ m/s} \approx 8.91\text{ cm/s}
 ```
+
+A few remarks on these examples. In the second and third the answers have signs worth reading: the volume is increasing at that instant although the height is shrinking, because the growth of the radius matters more. In the fourth, the hypotenuse had to be computed from the Pythagorean theorem before its rate could be found; an auxiliary quantity of this kind is needed in most problems. In the fifth, the fixed angle was used *before* differentiating, to eliminate $`r`$ and leave a volume formula in the single variable $`h`$. That is legitimate precisely because the angle does not change.
+
+### Example: A sliding ladder
+
+A $`13`$-foot ladder leans against a wall. Its foot is pulled away from the wall at $`2`$ feet per second. How fast is the top sliding down when the foot is $`5`$ feet from the wall?
+
+Let $`x`$ be the distance of the foot from the wall and $`y`$ the height of the top. At every moment they are tied together by
+
+```math
+x^2 + y^2 = 169
+```
+
+Differentiating with respect to $`t`$:
+
+```math
+2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0, \qquad \text{so} \qquad \frac{dy}{dt} = -\frac{x}{y}\,\frac{dx}{dt}
+```
+
+Only now substitute. When $`x = 5`$ the height is $`y = \sqrt{169 - 25} = 12`$, and $`\dfrac{dx}{dt} = 2`$, so
+
+```math
+\frac{dy}{dt} = -\frac{5}{12}(2) = -\frac{5}{6} \text{ ft/s}
+```
+
+The negative sign says that $`y`$ is decreasing: the top is sliding down at $`\tfrac{5}{6}`$ of a foot per second. The formula also shows something that the single answer does not. As the ladder comes down, $`x`$ grows and $`y`$ shrinks, so the top moves faster and faster, even though the foot moves at a steady speed.
+
+### Example: An expanding ripple
+
+A stone dropped into a pond sends out a circular ripple whose radius grows at $`0.5`$ meters per second. How fast is the area enclosed by the ripple growing when the radius is $`4`$ meters?
+
+From $`A = \pi r^2`$, differentiating with respect to $`t`$ gives $`\dfrac{dA}{dt} = 2\pi r\,\dfrac{dr}{dt}`$. At $`r = 4`$ this is $`2\pi(4)(0.5) = 4\pi \approx 12.6`$ square meters per second. The radius grows at a constant rate, but the area does not: the same increase in radius adds a longer ring to a larger circle.
