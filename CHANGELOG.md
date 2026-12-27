@@ -54,6 +54,92 @@ of the homework exercises.
 Every number in the new examples was recomputed with a computer algebra
 system, along with the results of the original examples beside them.
 
+### Calculus II
+
+The 24 section files of Calculus II were the fullest of the three courses.
+As in Calculus I, the original text stays as it was, and explanation and
+worked examples were added around it. Three examples were corrected (see
+"Corrections" below).
+
+| | Before | Now |
+|---|---|---|
+| Length of the 24 section files | about 104 KB (some 7,400 words) | about 211 KB (some 19,800 words) |
+| Worked examples under their own heading | 13 | 80 |
+
+What was added, chapter by chapter:
+
+- **Inverse functions.** The derivative test for one-to-one, restricting a
+  domain, why the slope of an inverse is a reciprocal, and inverses
+  differentiated without a formula; principal values, the complementary
+  pairs of inverse trigonometric functions, the integral formulas with a
+  constant, and a related-rates problem.
+- **Logarithms, exponentials and hyperbolic functions.** The laws of
+  exponents, compounding more and more often, the number e in numbers,
+  where the rules of logarithms come from; why e is the natural base; why
+  the exponentials are the only solutions of y' = ry, doubling time and
+  half-life, cooling coffee and steady saving; the logarithm as an area,
+  logarithmic differentiation of x^x; the reason for the name
+  "hyperbolic", where the derivatives and the logarithmic forms of the
+  inverses come from, and a hanging cable.
+- **Integration techniques.** How to choose u and dv, why the table for
+  repeated integration by parts works, a reduction formula; the
+  trigonometric integrals with their identities written out, the
+  secant-cubed integral derived, why the orthogonality relations hold;
+  the three steps of a trigonometric substitution and the area of a
+  circle; how the constants of a partial fraction decomposition are found;
+  the second type of improper integral, where the table of p-integrals
+  comes from, L'Hôpital's Rule at work, and the factorial as an integral.
+- **Parametric curves, arc length, surface area, numerical integration.**
+  Where the weights of the Trapezoidal and Simpson's Rules come from, the
+  error bounds put to use, the rules in a few lines of Python; where the
+  equations of the cycloid come from, its slope and speed, the curvature
+  of a circle, the parabola of a projectile; the arc length formula
+  derived, one arch of the cycloid; the area of a sphere and Gabriel's
+  horn.
+- **Polar coordinates.** Why negative r is allowed, equations converted in
+  both directions; why a rose has n or 2n petals, the inner loop of a
+  limaçon, the polar equation of a conic derived and read; tangents at the
+  pole, the highest and leftmost points of the cardioid; three cautions
+  about polar area; the arc length formula derived.
+- **Sequences and series.** What convergence means, a recursive sequence
+  that must converge, the golden ratio; 0.999... = 1, a telescoping series,
+  why the harmonic series diverges and how slowly; why each convergence
+  test works, the Limit Comparison Test, an order of attack, a
+  rearrangement that changes a sum; the Ratio Test procedure for power
+  series, series summed by differentiating, a series for the arc tangent;
+  where the Taylor coefficients come from, the remainder used to compute e,
+  the binomial series, and Newton's kinetic energy as the first term of
+  Einstein's.
+
+As in Calculus I, the new examples are not numbered, none of them is one of
+the homework exercises, and every number in them was recomputed with a
+computer algebra system, along with the results of the original examples.
+
+### Corrections
+
+Recomputing the original examples turned up three in Calculus II whose
+printed answers did not match their integrals. Each was compared with the
+original lecture notes of 2009.
+
+- **Section 6.7, Example 7.** The integral is as in the original notes. Its
+  evaluation there uses the substitution u = e^(-x), which does not fit the
+  integrand, and arrives at sech^-1(1/2) - sech^-1(1/e), about -0.3405. With
+  u = 1 - e^(-x) the value is sech^-1(1 - 1/e) - sech^-1(1/2), about
+  -0.2846, which agrees with numerical integration. The evaluation was
+  corrected.
+- **Section 7.5, Example 10.** The integrand had been transcribed as
+  1/(sqrt(x) + e^x). The original has 1/sqrt(x + e^x), with the root over
+  the whole denominator, and that is the integral whose value is the 0.7061
+  quoted. The original integrand was restored.
+- **Section 8.3, Example 11.** The interval had been transcribed as
+  [0, pi/2]. The original has [0, sqrt(pi/2)], the interval for which the
+  quoted value 37.164617 is right. The original interval was restored.
+
+One further point was left as it is. In Section 4.4, Example 9, the lower
+limit of the integral lies outside the domain of the arc secant. That is so
+in the original notes as well, and the lecture already carries a note
+saying so.
+
 ### Calculus III
 
 The five chapter files of Calculus III were outlines: the definitions, the
@@ -88,7 +174,9 @@ A lecture can now mark its own boxes: a blockquote that begins with a bold
 label such as **Definition (Dot product).** becomes a box labelled
 "Definition · Dot product". And a full stop or comma that follows a formula
 is kept on the same line as the formula, and a colon there is set as
-punctuation.
+punctuation. A formula in the heading of a table is no longer set in
+capitals (the stylesheet for headings had been turning π into Π and p into
+P).
 
 ## The web edition
 
