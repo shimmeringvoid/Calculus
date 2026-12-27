@@ -9,6 +9,13 @@ BRANCH = 'main'
 AUTHOR = 'Rafael Espericueta'
 AUTHOR_LINE = 'Professor Emeritus Rafael Espericueta (Bakersfield College)'
 
+# Link previews. When the home page is shared on a social network or in a message, the service fetches the
+# page from outside and shows this picture with the page's title, so the addresses must be complete.
+SITE = 'https://shimmeringvoid.github.io/Calculus/'   # where GitHub Pages serves the site (keep the final slash)
+SOCIAL_CARD = 'assets/social-card.jpg'                # 1200 x 630 pixels, the shape that link previews use
+SOCIAL_CARD_ALT = ('The word CALCULUS and the line "Interactive Courses & Visualizations" beside glowing wireframe '
+                   'surfaces, a curve with its tangent line, an integral sign and a vector field, against a galaxy.')
+
 # ---------------------------------------------------------------------------
 # Chapters.  title: shown in full; accent: the words of the title set in blue.
 # hero: the figure that opens the page.  labs: notebooks shown on this page.

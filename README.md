@@ -62,6 +62,7 @@ assets/config.js                 site settings (the optional Desmos key lives he
 assets/graphs.js                 the live-graph versions of some figures
 assets/katex/                    KaTeX, which typesets the formulas on the pages
 assets/labs/                     what each lab's code printed and plotted
+assets/social-card.jpg           the picture a link preview shows when the home page is shared
 figures/*.svg                    the figures
 calculus-1/  calculus-2/  calculus-3/
     lectures/*.md                the notes
@@ -108,6 +109,17 @@ python3 tools/build_site.py      # rebuild index.html and the chapter pages
 | `tools/build_site.py` | Builds the web pages. `--check` builds in memory and reports broken links, missing figures or solutions, and formulas left unconverted. |
 | `tools/site_data.py` | Not a script: the chapter titles and introductions, which lab belongs to which chapter, and which statements are set off in boxes. |
 | `tools/extract_math.py` | Lists every formula in the Markdown files, for checking them with a TeX engine. |
+
+## The link preview
+
+When the home page is shared on a social network or in a message, the preview
+shows `assets/social-card.jpg` together with the page's title and description.
+To change the picture, replace that file with a JPEG of 1200 × 630 pixels and
+run `python3 tools/build_site.py`. The address of the site, which the preview
+tags have to give in full, is `SITE` in `tools/site_data.py`.
+
+Services keep a copy of the previews they have made, so an old picture can go
+on appearing for some days after a change.
 
 ## Live graphs (optional)
 
