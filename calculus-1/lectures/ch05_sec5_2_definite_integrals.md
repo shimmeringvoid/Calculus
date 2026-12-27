@@ -30,6 +30,22 @@ Partition $`[a, b]`$ into $`n`$ equal subintervals of width $`\Delta x = \dfrac{
 
 *Figure. A midpoint Riemann sum with n = 8: each rectangle takes its height from the curve at the middle of its base. As n grows, the total area of the rectangles converges to the integral.*
 
+### Example: A Riemann sum computed exactly
+
+For a simple function the limit can be carried out by hand. Take $`f(x) = x^2`$ on $`[0, 1]`$. Then $`\Delta x = \tfrac{1}{n}`$ and $`x_i = \tfrac{i}{n}`$, so the right-endpoint sum is
+
+```math
+\sum_{i=1}^{n} \left(\frac{i}{n}\right)^2 \frac{1}{n} = \frac{1}{n^3}\sum_{i=1}^{n} i^2 = \frac{1}{n^3}\cdot\frac{n(n + 1)(2n + 1)}{6} = \frac{(n + 1)(2n + 1)}{6n^2}
+```
+
+using the formula for the sum of the first $`n`$ squares. For $`n = 10`$ this is $`0.385`$, for $`n = 100`$ it is $`0.33835`$, and as $`n \to \infty`$ it tends to $`\tfrac{2}{6}`$:
+
+```math
+\int_0^1 x^2\,dx = \frac{1}{3}
+```
+
+The calculation works, but it needed a special summation formula, and for most functions no such formula exists. The Fundamental Theorem of Section 5.3 will produce the same answer in one line.
+
 ---
 
 ## 2. Signed Area & Core Properties
@@ -47,3 +63,25 @@ When $`f(x) \lt 0`$, $`f(x_i)\,\Delta x \lt 0`$, so the definite integral measur
 ![A cubic curve crossing the x-axis at 1, 4 and 5, with the region above the axis and the region below it shaded differently.](../../figures/c1-signed-area.svg)
 
 *Figure. The integral counts area above the axis as positive and area below as negative. For f(x) = x³ − 10x² + 29x − 20 the region over [1, 4] counts +, the one over [4, 5] counts −.*
+
+### Example: Integrals read off from areas
+
+When the region under a graph is a familiar shape, the integral can be found by geometry.
+
+* $`\displaystyle \int_0^3 2x\,dx = 9`$, the area of a triangle with base $`3`$ and height $`6`$.
+
+* $`\displaystyle \int_{-2}^{2} \sqrt{4 - x^2}\,dx = 2\pi`$, the area of the upper half of a disk of radius $`2`$.
+
+* $`\displaystyle \int_{-1}^{2} x\,dx = 2 - \tfrac{1}{2} = \tfrac{3}{2}`$: a triangle of area $`2`$ above the axis, less a triangle of area $`\tfrac{1}{2}`$ below it.
+
+### Further properties
+
+Two more properties follow from the definition, because sums and limits respect them. The integral is **linear**,
+
+```math
+\int_a^b \big[r\,f(x) + s\,g(x)\big]\,dx = r\int_a^b f(x)\,dx + s\int_a^b g(x)\,dx
+```
+
+and it respects inequalities: if $`f(x) \le g(x)`$ on $`[a, b]`$, then $`\int_a^b f(x)\,dx \le \int_a^b g(x)\,dx`$.
+
+The variable of integration is a dummy: $`\int_a^b f(x)\,dx`$ and $`\int_a^b f(t)\,dt`$ are the same number. A definite integral is a number, while an indefinite integral is a family of functions. The Fundamental Theorem is what connects the two.
