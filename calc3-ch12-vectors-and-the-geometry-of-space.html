@@ -49,16 +49,47 @@
 <div class="measure">
 <div class="sec-no">§ 12.1</div>
 <h2>Three-Dimensional Coordinate Systems <span class="amp">&amp;</span> Distance</h2>
-<p>In <span class="tex">\mathbb{R}^3</span>, three mutually perpendicular axes <span class="tex">(x, y, z)</span> meet at the origin <span class="tex">O(0, 0, 0)</span>.</p>
+<p>Calculus I and II took place on a line and in a plane. The world has three dimensions, and so do most of the problems worth solving: the path of a satellite, the flow of air over a wing, the temperature in a room. This chapter builds the geometry we need before any calculus can be done there.</p>
+<p>In <span class="nb"><span class="tex">\mathbb{R}^3</span>,</span> three mutually perpendicular axes <span class="nb"><span class="tex">(x, y, z)</span></span> meet at the origin <span class="nb"><span class="tex">O(0, 0, 0)</span>.</span></p>
+<h3 class="sub">Points, planes and octants</h3>
+<p>A point is located by three numbers, <span class="nb"><span class="tex">P(x, y, z)</span>:</span> go <span class="nb"><span class="tex">x</span></span> units along the first axis, <span class="nb"><span class="tex">y</span></span> units parallel to the second, and <span class="nb"><span class="tex">z</span></span> units up or down. The axes are always drawn <strong>right-handed</strong>: if the fingers of your right hand curl from the positive <span class="nb"><span class="tex">x</span></span>-axis toward the positive <span class="nb"><span class="tex">y</span></span>-axis, your thumb points along the positive <span class="nb"><span class="tex">z</span></span>-axis.</p>
+<p>The three <strong>coordinate planes</strong> are the <span class="nb"><span class="tex">xy</span></span>-plane (where <span class="nb"><span class="tex">z = 0</span>),</span> the <span class="nb"><span class="tex">xz</span></span>-plane (where <span class="nb"><span class="tex">y = 0</span>)</span> and the <span class="nb"><span class="tex">yz</span></span>-plane (where <span class="nb"><span class="tex">x = 0</span>).</span> They cut space into eight <strong>octants</strong>, and the one in which all three coordinates are positive is called the first octant.</p>
+<p>One habit from the plane has to be unlearned. In the plane, one equation in <span class="nb"><span class="tex">x</span></span> and <span class="nb"><span class="tex">y</span></span> describes a curve. In space, one equation describes a <strong>surface</strong>:</p>
 <ul>
 <li>
-<p><strong>Distance Formula:</strong> <span class="tex">d(P_1, P_2) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}</span></p>
+<p><span class="nb"><span class="tex">z = 3</span></span> is a horizontal plane, three units above the <span class="nb"><span class="tex">xy</span></span>-plane.</p>
 </li>
 <li>
-<p><strong>Sphere:</strong> <span class="tex">(x - h)^2 + (y - k)^2 + (z - l)^2 = r^2</span> (center <span class="tex">(h, k, l)</span>, radius <span class="tex">r</span>).</p>
+<p><span class="nb"><span class="tex">y = x</span></span> is a vertical plane, containing the <span class="nb"><span class="tex">z</span></span>-axis.</p>
+</li>
+<li>
+<p><span class="nb"><span class="tex">x^2 + y^2 = 1</span></span> is not a circle but a cylinder: the equation says nothing about <span class="nb"><span class="tex">z</span>,</span> so every point above or below the unit circle satisfies it.</p>
 </li>
 </ul>
+<p>It takes <em>two</em> equations to describe a curve in space, as the intersection of two surfaces.</p>
+<h3 class="sub">Distance and spheres</h3>
+<p>The distance between two points comes from using the Pythagorean theorem twice. The horizontal distance between the points, measured in the <span class="nb"><span class="tex">xy</span></span>-plane, is <span class="tex">\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.</span> That segment and the vertical change <span class="nb"><span class="tex">z_2 - z_1</span></span> are the legs of a second right triangle, whose hypotenuse joins the two points.</p>
+<div class="box thm"><span class="tag">Formula · Distance and spheres</span>
 
+<ul>
+<li><strong>Distance Formula:</strong>
+<div class="eq"><div class="tex display">d(P_1, P_2) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}</div></div>
+</li>
+<li><strong>Sphere:</strong> <span class="tex">(x - h)^2 + (y - k)^2 + (z - l)^2 = r^2</span> (center <span class="nb"><span class="tex">(h, k, l)</span>,</span> radius <span class="nb"><span class="tex">r</span>).</span></li></ul>
+</div>
+<p>The equation of the sphere is the distance formula read backwards: it says that the distance from <span class="nb"><span class="tex">(x, y, z)</span></span> to the center is exactly <span class="nb"><span class="tex">r</span>.</span> The midpoint of a segment is found, as in the plane, by averaging the coordinates of its ends.</p>
+<div class="ex"><h4><span class="n">Example 1</span>A distance and a midpoint</h4>
+<p>Find the distance between <span class="nb"><span class="tex">P(1, -2, 3)</span></span> and <span class="nb"><span class="tex">Q(4, 2, 15)</span>,</span> and the midpoint of the segment that joins them.</p>
+<p>The differences of the coordinates are <span class="nb"><span class="tex">3</span>,</span> <span class="nb"><span class="tex">4</span></span> and <span class="nb"><span class="tex">12</span>,</span> so</p>
+<div class="eq"><div class="tex display">d(P, Q) = \sqrt{3^2 + 4^2 + 12^2} = \sqrt{169} = 13</div></div>
+<p>The midpoint is <span class="tex">\left(\tfrac{1 + 4}{2},\ \tfrac{-2 + 2}{2},\ \tfrac{3 + 15}{2}\right) = \left(\tfrac{5}{2},\ 0,\ 9\right).</span></p>
+</div><div class="ex"><h4><span class="n">Example 2</span>Finding the center and radius of a sphere</h4>
+<p>Show that <span class="tex">x^2 + y^2 + z^2 - 4x + 6y - 2z = 2</span> is the equation of a sphere.</p>
+<p>Complete the square in each variable separately:</p>
+<div class="eq"><div class="tex display">(x^2 - 4x + 4) + (y^2 + 6y + 9) + (z^2 - 2z + 1) = 2 + 4 + 9 + 1</div></div>
+<div class="eq"><div class="tex display">(x - 2)^2 + (y + 3)^2 + (z - 1)^2 = 16</div></div>
+<p>This is a sphere with center <span class="nb"><span class="tex">(2, -3, 1)</span></span> and radius <span class="nb"><span class="tex">4</span>.</span> Its center is only one unit above the <span class="nb"><span class="tex">xy</span></span>-plane, so the sphere cuts through that plane. Setting <span class="nb"><span class="tex">z = 0</span></span> gives <span class="nb"><span class="tex">(x - 2)^2 + (y + 3)^2 = 15</span>,</span> a circle of radius <span class="nb"><span class="tex">\sqrt{15}</span>.</span></p>
+</div>
 </div>
 </section>
 
@@ -66,12 +97,33 @@
 <div class="measure">
 <div class="sec-no">§ 12.2</div>
 <h2>Vectors <span class="amp">&amp;</span> Unit Vectors</h2>
-<p>A vector <span class="tex">\mathbf{v} = \langle v_1, v_2, v_3 \rangle</span> has magnitude <span class="tex">|\mathbf{v}| = \sqrt{v_1^2 + v_2^2 + v_3^2}</span>. The <strong>unit vector</strong> in the direction of <span class="tex">\mathbf{v} \neq \mathbf{0}</span> is:</p>
+<p>Some quantities are described by a single number: mass, temperature, time. Others need a size <em>and</em> a direction: a displacement, a velocity, a force. Quantities of the second kind are <strong>vectors</strong>, and they are the natural language for geometry and physics in space.</p>
+<h3 class="sub">Components</h3>
+<p>A vector is drawn as an arrow. What matters about the arrow is its length and its direction, not where it starts: two arrows with the same length and direction are the same vector. The vector that carries the point <span class="nb"><span class="tex">P(x_1, y_1, z_1)</span></span> to the point <span class="nb"><span class="tex">Q(x_2, y_2, z_2)</span></span> is</p>
+<div class="eq"><div class="tex display">\overrightarrow{PQ} = \langle x_2 - x_1,\ y_2 - y_1,\ z_2 - z_1 \rangle</div></div>
+<p>and the three numbers are its <strong>components</strong>. The angle brackets distinguish a vector <span class="nb"><span class="tex">\langle 2, 3, -6 \rangle</span></span> from the point <span class="nb"><span class="tex">(2, 3, -6)</span>.</span> A vector drawn from the origin to a point has that point’s coordinates as its components, and is called the <strong>position vector</strong> of the point.</p>
+<p>Vectors are added, and multiplied by numbers (called <strong>scalars</strong>), one component at a time:</p>
+<div class="eq"><div class="tex display">\langle a_1, a_2, a_3 \rangle + \langle b_1, b_2, b_3 \rangle = \langle a_1 + b_1,\ a_2 + b_2,\ a_3 + b_3 \rangle, \qquad c\,\langle a_1, a_2, a_3 \rangle = \langle ca_1,\ ca_2,\ ca_3 \rangle</div></div>
+<p>Geometrically, <span class="nb"><span class="tex">\mathbf{A} + \mathbf{B}</span></span> is found by placing the tail of <span class="nb"><span class="tex">\mathbf{B}</span></span> at the tip of <span class="nb"><span class="tex">\mathbf{A}</span>:</span> follow one displacement, then the other. Multiplying by <span class="nb"><span class="tex">c</span></span> stretches the arrow by the factor <span class="nb"><span class="tex">|c|</span>,</span> and reverses it if <span class="nb"><span class="tex">c</span></span> is negative. For example, with <span class="nb"><span class="tex">\mathbf{A} = \langle 2, -1, 3 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle 1, 4, -2 \rangle</span>,</span></p>
+<div class="eq"><div class="tex display">2\mathbf{A} - 3\mathbf{B} = \langle 4, -2, 6 \rangle - \langle 3, 12, -6 \rangle = \langle 1, -14, 12 \rangle</div></div>
+<p>Every vector is a combination of the three <strong>standard basis vectors</strong> <span class="nb"><span class="tex">\mathbf{i} = \langle 1, 0, 0 \rangle</span>,</span> <span class="nb"><span class="tex">\mathbf{j} = \langle 0, 1, 0 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{k} = \langle 0, 0, 1 \rangle</span>,</span> so that <span class="nb"><span class="tex">\langle 2, 3, -6 \rangle</span></span> may also be written <span class="nb"><span class="tex">2\mathbf{i} + 3\mathbf{j} - 6\mathbf{k}</span>.</span> Both notations are in common use.</p>
+<h3 class="sub">Magnitude and direction</h3>
+<div class="box def"><span class="tag">Definition · Magnitude and unit vector</span>
+<p>A vector <span class="nb"><span class="tex">\mathbf{v} = \langle v_1, v_2, v_3 \rangle</span></span> has magnitude <span class="nb"><span class="tex">|\mathbf{v}| = \sqrt{v_1^2 + v_2^2 + v_3^2}</span>.</span> The <strong>unit vector</strong> in the direction of <span class="nb"><span class="tex">\mathbf{v} \neq \mathbf{0}</span></span> is:</p>
 <div class="eq"><div class="tex display">\mathbf{u} = \frac{\mathbf{v}}{|\mathbf{v}|}</div></div>
-<ul>
-<li><strong>Example:</strong> For <span class="tex">\mathbf{v} = \langle -5, 3 \rangle</span>, <span class="tex">|\mathbf{v}| = \sqrt{34}</span> and <span class="tex">\mathbf{u} = \left\langle -\dfrac{5}{\sqrt{34}},\ \dfrac{3}{\sqrt{34}} \right\rangle</span>.</li>
-</ul>
-
+</div>
+<p>The magnitude is the length of the arrow, by the distance formula. Dividing a vector by its own length leaves its direction alone and makes its length <span class="nb"><span class="tex">1</span>,</span> since <span class="nb"><span class="tex">|c\mathbf{v}| = |c|\,|\mathbf{v}|</span>.</span> So every nonzero vector factors into a size and a direction, <span class="nb"><span class="tex">\mathbf{v} = |\mathbf{v}|\,\mathbf{u}</span>,</span> and a unit vector is a pure direction.</p>
+<div class="ex"><h4><span class="n">Example 3</span>A unit vector in the plane</h4>
+<p>For <span class="nb"><span class="tex">\mathbf{v} = \langle -5, 3 \rangle</span>,</span> <span class="nb"><span class="tex">|\mathbf{v}| = \sqrt{(-5)^2 + 3^2} = \sqrt{34}</span></span> and</p>
+<div class="eq"><div class="tex display">\mathbf{u} = \left\langle -\frac{5}{\sqrt{34}},\ \frac{3}{\sqrt{34}} \right\rangle</div></div>
+<p>As a check, <span class="nb"><span class="tex">\tfrac{25}{34} + \tfrac{9}{34} = 1</span>.</span></p>
+</div><div class="ex"><h4><span class="n">Example 4</span>A vector with a given length and direction</h4>
+<p>Find the vector from <span class="nb"><span class="tex">P(1, -2, 3)</span></span> to <span class="nb"><span class="tex">Q(3, 1, -3)</span>,</span> the unit vector in its direction, and the vector of length <span class="nb"><span class="tex">21</span></span> that points the opposite way.</p>
+<p>The vector is <span class="tex">\overrightarrow{PQ} = \langle 3 - 1,\ 1 + 2,\ -3 - 3 \rangle = \langle 2, 3, -6 \rangle,</span> and its magnitude is <span class="nb"><span class="tex">\sqrt{4 + 9 + 36} = 7</span>.</span> The unit vector in its direction is therefore</p>
+<div class="eq"><div class="tex display">\mathbf{u} = \left\langle \frac{2}{7},\ \frac{3}{7},\ -\frac{6}{7} \right\rangle</div></div>
+<p>To get a vector of length <span class="nb"><span class="tex">21</span></span> in the opposite direction, multiply the direction <span class="nb"><span class="tex">\mathbf{u}</span></span> by the size <span class="nb"><span class="tex">21</span></span> and reverse it: <span class="nb"><span class="tex">-21\,\mathbf{u} = \langle -6, -9, 18 \rangle</span>.</span></p>
+<p>This is how vectors are built in applications. A wind of <span class="nb"><span class="tex">30</span></span> miles per hour from a known direction, or a force of <span class="nb"><span class="tex">50</span></span> newtons along a known cable, is <em>magnitude times unit vector</em>.</p>
+</div>
 </div>
 </section>
 
@@ -79,19 +131,53 @@
 <div class="measure">
 <div class="sec-no">§ 12.3</div>
 <h2>Dot Product, Angles <span class="amp">&amp;</span> Projections</h2>
+<p>Adding vectors and stretching them is not enough to do geometry. We also need to measure angles, and the tool for that is a product of two vectors whose value is a number.</p>
+<div class="box def"><span class="tag">Definition · Dot product</span>
+
 <div class="eq"><div class="tex display">\mathbf{A} \cdot \mathbf{B} = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\mathbf{A}|\,|\mathbf{B}|\cos\theta</div></div>
 <ul>
-<li>
-<p><strong>Orthogonality:</strong> <span class="tex">\mathbf{A} \perp \mathbf{B} \iff \mathbf{A} \cdot \mathbf{B} = 0</span>.</p>
-</li>
-<li>
-<p><strong>Vector Projection of <span class="tex">\mathbf{A}</span> onto <span class="tex">\mathbf{B}</span>:</strong></p>
-
+<li><strong>Orthogonality:</strong> <span class="nb"><span class="tex">\mathbf{A} \perp \mathbf{B} \iff \mathbf{A} \cdot \mathbf{B} = 0</span>.</span></li>
+</ul>
+</div>
+<p>Here <span class="nb"><span class="tex">\theta</span></span> is the angle between the two vectors when they are drawn from the same point, <span class="nb"><span class="tex">0 \le \theta \le \pi</span>.</span></p>
+<h3 class="sub">Two formulas for one product</h3>
+<p>The first formula is how the dot product is computed: multiply matching components and add. The result is a scalar, which is why the dot product is also called the <em>scalar product</em>. It obeys the rules one would hope for, <span class="nb"><span class="tex">\mathbf{A} \cdot \mathbf{B} = \mathbf{B} \cdot \mathbf{A}</span></span> and <span class="nb"><span class="tex">\mathbf{A} \cdot (\mathbf{B} + \mathbf{C}) = \mathbf{A} \cdot \mathbf{B} + \mathbf{A} \cdot \mathbf{C}</span>,</span> and the dot product of a vector with itself is the square of its length: <span class="nb"><span class="tex">\mathbf{A} \cdot \mathbf{A} = |\mathbf{A}|^2</span>.</span></p>
+<p>The second formula is what the dot product means. To see that the two agree, apply the law of cosines to the triangle with sides <span class="nb"><span class="tex">\mathbf{A}</span>,</span> <span class="nb"><span class="tex">\mathbf{B}</span></span> and <span class="nb"><span class="tex">\mathbf{A} - \mathbf{B}</span>:</span></p>
+<div class="eq"><div class="tex display">|\mathbf{A} - \mathbf{B}|^2 = |\mathbf{A}|^2 + |\mathbf{B}|^2 - 2\,|\mathbf{A}|\,|\mathbf{B}|\cos\theta</div></div>
+<p>On the other hand, expanding with the rules of the dot product,</p>
+<div class="eq"><div class="tex display">|\mathbf{A} - \mathbf{B}|^2 = (\mathbf{A} - \mathbf{B}) \cdot (\mathbf{A} - \mathbf{B}) = |\mathbf{A}|^2 - 2\,\mathbf{A} \cdot \mathbf{B} + |\mathbf{B}|^2</div></div>
+<p>Comparing the two right-hand sides gives <span class="nb"><span class="tex">\mathbf{A} \cdot \mathbf{B} = |\mathbf{A}|\,|\mathbf{B}|\cos\theta</span>.</span></p>
+<h3 class="sub">Angles and orthogonality</h3>
+<p>Solving for the angle,</p>
+<div class="eq"><div class="tex display">\cos\theta = \frac{\mathbf{A} \cdot \mathbf{B}}{|\mathbf{A}|\,|\mathbf{B}|}</div></div>
+<p>The sign of the dot product already says a good deal. It is positive when the angle is acute, negative when the angle is obtuse, and zero exactly when the vectors are perpendicular. That last case is the orthogonality test in the box above, and it is used constantly: to check that two vectors are perpendicular, no angle has to be found, only one sum of products.</p>
+<div class="ex"><h4><span class="n">Example 5</span>The angle between two vectors</h4>
+<p>Find the angle between <span class="nb"><span class="tex">\mathbf{A} = \langle 1, 2, 2 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle 2, -1, 2 \rangle</span>.</span></p>
+<p>The dot product is <span class="tex">\mathbf{A} \cdot \mathbf{B} = (1)(2) + (2)(-1) + (2)(2) = 4,</span> and both vectors have length <span class="nb"><span class="tex">\sqrt{9} = 3</span>.</span> So</p>
+<div class="eq"><div class="tex display">\cos\theta = \frac{4}{(3)(3)} = \frac{4}{9}, \qquad \theta = \cos^{-1}\!\left(\frac{4}{9}\right) \approx 63.6^\circ</div></div>
+<p>By contrast, <span class="nb"><span class="tex">\langle 2, 1, -1 \rangle</span></span> and <span class="nb"><span class="tex">\langle 1, 1, 3 \rangle</span></span> are perpendicular, because <span class="nb"><span class="tex">2 + 1 - 3 = 0</span>.</span></p>
+</div><h3 class="sub">Projections</h3>
+<p>Often we need to know how much of one vector lies along another: how much of a force acts in the direction of motion, or how much of the wind is a headwind. The answer is the <strong>projection</strong>, the shadow that <span class="nb"><span class="tex">\mathbf{A}</span></span> casts on the line of <span class="nb"><span class="tex">\mathbf{B}</span>.</span></p>
+<p>The length of the shadow, with a sign, is the <strong>scalar component</strong> of <span class="nb"><span class="tex">\mathbf{A}</span></span> along <span class="nb"><span class="tex">\mathbf{B}</span>,</span> namely <span class="nb"><span class="tex">|\mathbf{A}|\cos\theta = \dfrac{\mathbf{A} \cdot \mathbf{B}}{|\mathbf{B}|}</span>.</span> Multiplying that number by the unit vector <span class="nb"><span class="tex">\mathbf{B}/|\mathbf{B}|</span></span> turns it into a vector.</p>
+<div class="box thm"><span class="tag">Formula · Vector projection</span>
+<p>The vector projection of <span class="nb"><span class="tex">\mathbf{A}</span></span> onto <span class="nb"><span class="tex">\mathbf{B}</span></span> is</p>
 <div class="eq"><div class="tex display">\operatorname{proj}_{\mathbf{B}}(\mathbf{A}) = \left(\frac{\mathbf{A} \cdot \mathbf{B}}{|\mathbf{B}|^2}\right)\mathbf{B}</div></div>
-</li>
-<li><strong>Example:</strong> For <span class="tex">\mathbf{A} = \langle 7, 2 \rangle</span> and <span class="tex">\mathbf{B} = \langle -2, -3 \rangle</span>, <span class="tex">\mathbf{A}\cdot\mathbf{B} = -20</span> and <span class="tex">|\mathbf{B}|^2 = 13</span>, so <span class="tex">\operatorname{proj}_{\mathbf{B}}(\mathbf{A}) = \left\langle \dfrac{40}{13},\ \dfrac{60}{13} \right\rangle</span>.</li></ul>
+</div>
 <figure data-live="c3-projection"><div class="board plot wide" data-fig="c3-projection"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 370" role="img" class="cfig" data-fig="c3-projection"><title>Two vectors A and B from a common point, with the projection of A onto B and the perpendicular dropped from the tip of A.</title><defs><marker id="ah-c3-projection-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#2A3FA6"/></marker><marker id="ah-c3-projection-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#8F5212"/></marker><marker id="ah-c3-projection-k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#121318"/></marker><marker id="ah-c3-projection-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#7983C2"/></marker><marker id="ah-c3-projection-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#5A5D66"/></marker><clipPath id="cl-c3-projection"><rect x="28" y="8" width="522" height="338"/></clipPath></defs><rect class="bg" width="560" height="370" rx="4"/><g clip-path="url(#cl-c3-projection)"></g><g clip-path="url(#cl-c3-projection)"><path class="c4 thin dash" d="M299.4,62.6 L334.1,236.0"/><path class="c4 thin" d="M316.4,239.5 L312.9,221.8 L330.5,218.3"/><path class="c4" d="M91.3,284.5 L479.7,206.8" marker-end="url(#ah-c3-projection-k)"/><path class="c2 thick" d="M91.3,284.5 L334.1,236.0" marker-end="url(#ah-c3-projection-a)"/><path class="c1" d="M91.3,284.5 L299.4,62.6" marker-end="url(#ah-c3-projection-b)"/><path class="c4 thin" d="M149.1,272.9 L148.9,272.1 L148.7,271.2 L148.5,270.3 L148.3,269.4 L148.1,268.5 L147.8,267.6 L147.5,266.8 L147.3,265.9 L147.0,265.0 L146.7,264.2 L146.3,263.3 L146.0,262.5 L145.6,261.6 L145.3,260.8 L144.9,259.9 L144.5,259.1 L144.1,258.3 L143.7,257.5 L143.3,256.7 L142.8,255.9 L142.4,255.1 L141.9,254.3 L141.5,253.5 L141.0,252.7 L140.5,252.0 L140.0,251.2 L139.4,250.4 L138.9,249.7 L138.4,249.0 L137.8,248.2 L137.2,247.5 L136.7,246.8 L136.1,246.1 L135.5,245.4 L134.9,244.8 L134.2,244.1 L133.6,243.4 L133.0,242.8 L132.3,242.1 L131.6,241.5"/></g><text class="lb b halo" x="307.4" y="58.6" text-anchor="start">A</text><text class="lb  halo" x="488.7" y="212.8" text-anchor="start">B</text><text class="lb a halo" x="212.7" y="286.2" text-anchor="middle">proj</text><text class="lb s halo" x="166.7" y="241.5" text-anchor="start">θ</text></svg></div><figcaption>The projection of A onto B is the shadow A casts on the line of B. Its length is |A| cos θ = (A·B)/|B|, and what is left over is perpendicular to B.</figcaption></figure>
 
+<div class="ex"><h4><span class="n">Example 6</span>A projection in the plane</h4>
+<p>For <span class="nb"><span class="tex">\mathbf{A} = \langle 7, 2 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle -2, -3 \rangle</span>,</span> <span class="nb"><span class="tex">\mathbf{A}\cdot\mathbf{B} = -14 - 6 = -20</span></span> and <span class="nb"><span class="tex">|\mathbf{B}|^2 = 4 + 9 = 13</span>,</span> so</p>
+<div class="eq"><div class="tex display">\operatorname{proj}_{\mathbf{B}}(\mathbf{A}) = -\frac{20}{13}\,\langle -2, -3 \rangle = \left\langle \frac{40}{13},\ \frac{60}{13} \right\rangle</div></div>
+<p>The multiplier <span class="nb"><span class="tex">-\tfrac{20}{13}</span></span> is negative, so the projection points in the direction opposite to <span class="nb"><span class="tex">\mathbf{B}</span>.</span> That is what a negative dot product means: the angle between the two vectors is obtuse.</p>
+</div><div class="ex"><h4><span class="n">Example 7</span>Splitting a vector into parallel and perpendicular parts</h4>
+<p>Write <span class="nb"><span class="tex">\mathbf{A} = \langle 4, 1, 6 \rangle</span></span> as the sum of a vector parallel to <span class="nb"><span class="tex">\mathbf{B} = \langle 1, 2, 2 \rangle</span></span> and a vector perpendicular to it.</p>
+<p>The parallel part is the projection. Here <span class="nb"><span class="tex">\mathbf{A} \cdot \mathbf{B} = 4 + 2 + 12 = 18</span></span> and <span class="nb"><span class="tex">|\mathbf{B}|^2 = 9</span>,</span> so</p>
+<div class="eq"><div class="tex display">\operatorname{proj}_{\mathbf{B}}(\mathbf{A}) = \frac{18}{9}\,\langle 1, 2, 2 \rangle = \langle 2, 4, 4 \rangle</div></div>
+<p>The perpendicular part is whatever is left: <span class="tex">\mathbf{A} - \langle 2, 4, 4 \rangle = \langle 2, -3, 2 \rangle.</span> It really is perpendicular to <span class="nb"><span class="tex">\mathbf{B}</span>,</span> since <span class="tex">(2)(1) + (-3)(2) + (2)(2) = 0.</span> So</p>
+<div class="eq"><div class="tex display">\langle 4, 1, 6 \rangle = \underbrace{\langle 2, 4, 4 \rangle}_{\text{parallel to } \mathbf{B}} + \underbrace{\langle 2, -3, 2 \rangle}_{\text{perpendicular to } \mathbf{B}}</div></div>
+</div><h3 class="sub">Work</h3>
+<p>In physics, the work done by a constant force <span class="nb"><span class="tex">\mathbf{F}</span></span> on an object that moves through the displacement <span class="nb"><span class="tex">\mathbf{D}</span></span> is the component of the force along the motion, times the distance moved. That is exactly a dot product: <span class="nb"><span class="tex">W = \mathbf{F} \cdot \mathbf{D}</span>.</span></p>
+<p>For instance, if the force <span class="nb"><span class="tex">\mathbf{F} = \langle 3, 4, 2 \rangle</span></span> (in newtons) moves an object from <span class="nb"><span class="tex">(1, 0, 2)</span></span> to <span class="nb"><span class="tex">(5, 3, 2)</span></span> (in meters), the displacement is <span class="nb"><span class="tex">\mathbf{D} = \langle 4, 3, 0 \rangle</span></span> and the work is <span class="nb"><span class="tex">W = 12 + 12 + 0 = 24</span></span> joules. The vertical part of the force does no work, because nothing moved vertically. Chapter 16 extends this idea to forces that vary along curved paths.</p>
 
 </div>
 </section>
@@ -100,21 +186,63 @@
 <div class="measure">
 <div class="sec-no">§ 12.4</div>
 <h2>Cross Product, Areas <span class="amp">&amp;</span> Volumes</h2>
+<p>The dot product of two vectors is a number. In three dimensions there is a second product whose value is a <em>vector</em>, perpendicular to both factors. It is the tool for finding normals to planes, areas, volumes, and later the rotation of a fluid.</p>
+<div class="box def"><span class="tag">Definition · Cross product</span>
+
 <div class="eq"><div class="tex display">\mathbf{A} \times \mathbf{B} = \begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ a_1 &amp; a_2 &amp; a_3 \\ b_1 &amp; b_2 &amp; b_3 \end{vmatrix} = \langle a_2 b_3 - a_3 b_2,\ a_3 b_1 - a_1 b_3,\ a_1 b_2 - a_2 b_1 \rangle</div></div>
+</div>
+<p>The determinant is only a memory aid, expanded along its first row: each component is a <span class="nb"><span class="tex">2 \times 2</span></span> determinant made from the other two columns, and the middle one carries a minus sign.</p>
+<div class="ex"><h4><span class="n">Example 8</span>Computing a cross product</h4>
+<p>Find <span class="nb"><span class="tex">\mathbf{A} \times \mathbf{B}</span></span> for <span class="nb"><span class="tex">\mathbf{A} = \langle 2, 1, -1 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle 1, 3, 2 \rangle</span>.</span></p>
+<div class="eq"><div class="tex display">\mathbf{A} \times \mathbf{B} = \begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ 2 &amp; 1 &amp; -1 \\ 1 &amp; 3 &amp; 2 \end{vmatrix} = \mathbf{i}\,\big((1)(2) - (-1)(3)\big) - \mathbf{j}\,\big((2)(2) - (-1)(1)\big) + \mathbf{k}\,\big((2)(3) - (1)(1)\big)</div></div>
+<div class="eq"><div class="tex display">\mathbf{A} \times \mathbf{B} = 5\,\mathbf{i} - 5\,\mathbf{j} + 5\,\mathbf{k} = \langle 5, -5, 5 \rangle</div></div>
+<p>Always check a cross product with two dot products, which should both be zero: <span class="tex">\langle 5, -5, 5 \rangle \cdot \langle 2, 1, -1 \rangle = 10 - 5 - 5 = 0</span> and <span class="tex">\langle 5, -5, 5 \rangle \cdot \langle 1, 3, 2 \rangle = 5 - 15 + 10 = 0.</span></p>
+</div><h3 class="sub">What the cross product means</h3>
+<p>Three facts describe <span class="nb"><span class="tex">\mathbf{A} \times \mathbf{B}</span></span> completely.</p>
 <ul>
 <li>
-<p><strong>Parallelogram Area:</strong> <span class="tex">|\mathbf{A} \times \mathbf{B}| = |\mathbf{A}|\,|\mathbf{B}|\sin\theta</span>.</p>
+<p><strong>Its direction is perpendicular to both <span class="nb"><span class="tex">\mathbf{A}</span></span> and <span class="nb"><span class="tex">\mathbf{B}</span>.</span></strong> The check in Example 8 works in general: the dot products of the component formula with <span class="nb"><span class="tex">\mathbf{A}</span></span> and with <span class="nb"><span class="tex">\mathbf{B}</span></span> cancel to zero.</p>
 </li>
 <li>
-<p><strong>Parallelepiped Volume (Box Product):</strong> <span class="tex">V = \big|\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})\big|</span> (tetrahedron volume <span class="tex">= \frac{1}{6}V</span>).</p>
+<p><strong>Of the two perpendicular directions, it takes the one given by the right-hand rule.</strong> Curl the fingers of your right hand from <span class="nb"><span class="tex">\mathbf{A}</span></span> toward <span class="nb"><span class="tex">\mathbf{B}</span>;</span> your thumb points along <span class="nb"><span class="tex">\mathbf{A} \times \mathbf{B}</span>.</span> So <span class="nb"><span class="tex">\mathbf{i} \times \mathbf{j} = \mathbf{k}</span>,</span> <span class="nb"><span class="tex">\mathbf{j} \times \mathbf{k} = \mathbf{i}</span></span> and <span class="nb"><span class="tex">\mathbf{k} \times \mathbf{i} = \mathbf{j}</span>.</span></p>
 </li>
 <li>
-<p><strong>Example:</strong> For <span class="tex">\mathbf{A} = \langle -6, 0, 3 \rangle</span> and <span class="tex">\mathbf{B} = \langle 2, 2, 4 \rangle</span>, <span class="tex">\mathbf{A} \times \mathbf{B} = \langle -6, 30, -12 \rangle</span> and <span class="tex">\text{Area} = \sqrt{1080} = 6\sqrt{30}</span>.</p>
+<p><strong>Its length is <span class="nb"><span class="tex">|\mathbf{A}|\,|\mathbf{B}|\sin\theta</span></span></strong>, the area of the parallelogram with sides <span class="nb"><span class="tex">\mathbf{A}</span></span> and <span class="nb"><span class="tex">\mathbf{B}</span>.</span></p>
 </li>
 </ul>
+<p>The order of the factors matters. Reversing it reverses the thumb: <span class="nb"><span class="tex">\mathbf{B} \times \mathbf{A} = -(\mathbf{A} \times \mathbf{B})</span>.</span> In particular <span class="nb"><span class="tex">\mathbf{A} \times \mathbf{A} = \mathbf{0}</span>,</span> and more generally <strong>the cross product of parallel vectors is the zero vector</strong>, because the parallelogram they span has no area. The cross product is distributive over addition, but it is not associative: <span class="nb"><span class="tex">(\mathbf{A} \times \mathbf{B}) \times \mathbf{C}</span></span> and <span class="nb"><span class="tex">\mathbf{A} \times (\mathbf{B} \times \mathbf{C})</span></span> are usually different.</p>
+<h3 class="sub">Areas</h3>
+<div class="box thm"><span class="tag">Formula · Areas and volumes</span>
+
+<ul>
+<li>
+<p><strong>Parallelogram Area:</strong> <span class="nb"><span class="tex">|\mathbf{A} \times \mathbf{B}| = |\mathbf{A}|\,|\mathbf{B}|\sin\theta</span>.</span></p>
+</li>
+<li>
+<p><strong>Parallelepiped Volume (Box Product):</strong> <span class="nb"><span class="tex">V = \big|\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})\big|</span></span> (tetrahedron volume <span class="nb"><span class="tex">= \frac{1}{6}V</span>).</span></p>
+</li>
+</ul>
+</div>
 <figure data-live="c3-cross-area"><div class="board plot wide" data-fig="c3-cross-area"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" role="img" class="cfig" data-fig="c3-cross-area"><title>A parallelogram spanned by vectors A and B, with its height drawn in.</title><defs><marker id="ah-c3-cross-area-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#2A3FA6"/></marker><marker id="ah-c3-cross-area-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#8F5212"/></marker><marker id="ah-c3-cross-area-k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#121318"/></marker><marker id="ah-c3-cross-area-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#7983C2"/></marker><marker id="ah-c3-cross-area-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#5A5D66"/></marker><clipPath id="cl-c3-cross-area"><rect x="28" y="8" width="522" height="298"/></clipPath></defs><rect class="bg" width="560" height="330" rx="4"/><g clip-path="url(#cl-c3-cross-area)"><path class="f1" d="M88.1,245.5 L387.7,245.5 L489.9,68.5 L190.3,68.5 Z"/></g><g clip-path="url(#cl-c3-cross-area)"><path class="c3 thin dash" d="M387.7,245.5 L489.9,68.5 L190.3,68.5"/><path class="c2 dash" d="M190.3,245.5 L190.3,68.5"/><path class="c4 thin" d="M205.2,245.5 L205.2,230.5 L190.3,230.5"/><path class="c1" d="M88.1,245.5 L387.7,245.5" marker-end="url(#ah-c3-cross-area-b)"/><path class="c1" d="M88.1,245.5 L190.3,68.5" marker-end="url(#ah-c3-cross-area-b)"/><path class="c4 thin" d="M135.8,245.5 L135.8,244.3 L135.7,243.0 L135.6,241.8 L135.5,240.5 L135.4,239.3 L135.2,238.1 L135.0,236.8 L134.7,235.6 L134.5,234.4 L134.2,233.2 L133.8,232.0 L133.5,230.8 L133.0,229.6 L132.6,228.4 L132.2,227.3 L131.7,226.1 L131.1,225.0 L130.6,223.9 L130.0,222.8 L129.4,221.7 L128.8,220.6 L128.1,219.6 L127.4,218.5 L126.7,217.5 L125.9,216.5 L125.2,215.5 L124.4,214.6 L123.5,213.6 L122.7,212.7 L121.8,211.8 L120.9,210.9 L120.0,210.1 L119.1,209.3 L118.1,208.5 L117.1,207.7 L116.1,207.0 L115.1,206.2 L114.1,205.5 L113.0,204.9 L111.9,204.2"/></g><text class="lb b halo" x="395.7" y="251.5" text-anchor="start">A</text><text class="lb b halo" x="182.3" y="62.5" text-anchor="end">B</text><text class="lb a s halo" x="198.3" y="157.0" text-anchor="start">|B| sin θ</text><text class="lb s halo" x="147.0" y="225.1" text-anchor="start">θ</text><text class="lb b halo" x="319.6" y="140.0" text-anchor="middle">area = |A × B|</text></svg></div><figcaption>The length of A × B is the area of the parallelogram on A and B: base |A| times height |B| sin θ. The vector itself points straight out of the page.</figcaption></figure>
 
-
+<p>A triangle with two sides <span class="nb"><span class="tex">\mathbf{A}</span></span> and <span class="nb"><span class="tex">\mathbf{B}</span></span> is half of the parallelogram, so its area is <span class="nb"><span class="tex">\tfrac{1}{2}|\mathbf{A} \times \mathbf{B}|</span>.</span></p>
+<div class="ex"><h4><span class="n">Example 9</span>The area of a parallelogram</h4>
+<p>For <span class="nb"><span class="tex">\mathbf{A} = \langle -6, 0, 3 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle 2, 2, 4 \rangle</span>,</span> the three components of the cross product are <span class="nb"><span class="tex">(0)(4) - (3)(2) = -6</span>,</span> then <span class="tex">(3)(2) - (-6)(4) = 30,</span> then <span class="tex">(-6)(2) - (0)(2) = -12.</span> So <span class="nb"><span class="tex">\mathbf{A} \times \mathbf{B} = \langle -6, 30, -12 \rangle</span></span> and</p>
+<div class="eq"><div class="tex display">\text{Area} = \sqrt{36 + 900 + 144} = \sqrt{1080} = 6\sqrt{30}</div></div>
+</div><div class="ex"><h4><span class="n">Example 10</span>The area of a triangle in space</h4>
+<p>Find the area of the triangle with vertices <span class="nb"><span class="tex">P(1, 0, 0)</span>,</span> <span class="nb"><span class="tex">Q(0, 2, 0)</span></span> and <span class="nb"><span class="tex">R(0, 0, 3)</span>.</span></p>
+<p>Two sides of the triangle are <span class="nb"><span class="tex">\overrightarrow{PQ} = \langle -1, 2, 0 \rangle</span></span> and <span class="nb"><span class="tex">\overrightarrow{PR} = \langle -1, 0, 3 \rangle</span>.</span> Their cross product is</p>
+<div class="eq"><div class="tex display">\overrightarrow{PQ} \times \overrightarrow{PR} = \begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ -1 &amp; 2 &amp; 0 \\ -1 &amp; 0 &amp; 3 \end{vmatrix} = \langle 6, 3, 2 \rangle</div></div>
+<p>with length <span class="nb"><span class="tex">\sqrt{36 + 9 + 4} = 7</span>.</span> The area of the triangle is <span class="nb"><span class="tex">\tfrac{7}{2}</span>.</span> The vector <span class="nb"><span class="tex">\langle 6, 3, 2 \rangle</span></span> will be useful again in Section 12.5: it is perpendicular to the plane of the triangle.</p>
+</div><h3 class="sub">Volumes and the box product</h3>
+<p>Three vectors <span class="nb"><span class="tex">\mathbf{u}</span>,</span> <span class="nb"><span class="tex">\mathbf{v}</span>,</span> <span class="nb"><span class="tex">\mathbf{w}</span></span> drawn from one point span a slanted box, a <strong>parallelepiped</strong>. Its base is the parallelogram on <span class="nb"><span class="tex">\mathbf{v}</span></span> and <span class="nb"><span class="tex">\mathbf{w}</span>,</span> with area <span class="nb"><span class="tex">|\mathbf{v} \times \mathbf{w}|</span>,</span> and its height is the component of <span class="nb"><span class="tex">\mathbf{u}</span></span> along the perpendicular direction <span class="nb"><span class="tex">\mathbf{v} \times \mathbf{w}</span>.</span> Base times height is the absolute value of the <strong>box product</strong> (or <em>scalar triple product</em>) <span class="nb"><span class="tex">\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})</span>.</span> It can be computed in one step as the determinant whose rows are the three vectors.</p>
+<div class="ex"><h4><span class="n">Example 11</span>The volume of a parallelepiped</h4>
+<p>Find the volume of the parallelepiped spanned by <span class="nb"><span class="tex">\mathbf{u} = \langle 1, 2, 0 \rangle</span>,</span> <span class="nb"><span class="tex">\mathbf{v} = \langle 0, 1, 3 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{w} = \langle 2, 0, 1 \rangle</span>.</span></p>
+<div class="eq"><div class="tex display">\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w}) = \begin{vmatrix} 1 &amp; 2 &amp; 0 \\ 0 &amp; 1 &amp; 3 \\ 2 &amp; 0 &amp; 1 \end{vmatrix} = 1\,(1 - 0) - 2\,(0 - 6) + 0 = 13</div></div>
+<p>The volume is <span class="nb"><span class="tex">13</span>.</span> The tetrahedron with the same three edges has one sixth of that volume, <span class="nb"><span class="tex">\tfrac{13}{6}</span>.</span></p>
+<p>The box product also gives a test: three vectors lie in one plane exactly when the box they span is flat, that is, when their box product is zero. The vectors <span class="nb"><span class="tex">\langle 1, 2, 3 \rangle</span>,</span> <span class="nb"><span class="tex">\langle 4, 5, 6 \rangle</span></span> and <span class="nb"><span class="tex">\langle 7, 8, 9 \rangle</span></span> are an example, since</p>
+<div class="eq"><div class="tex display">\begin{vmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 7 &amp; 8 &amp; 9 \end{vmatrix} = 1\,(45 - 48) - 2\,(36 - 42) + 3\,(32 - 35) = -3 + 12 - 9 = 0</div></div>
+</div>
 </div>
 </section>
 
@@ -122,23 +250,125 @@
 <div class="measure">
 <div class="sec-no">§ 12.5</div>
 <h2>Lines, Planes <span class="amp">&amp;</span> Quadric Surfaces</h2>
+<p>With the two products in hand we can write equations for the basic objects of space. A line is fixed by a point and a direction. A plane is fixed by a point and a <em>perpendicular</em> direction.</p>
+<div class="box thm"><span class="tag">Formula · Lines and planes</span>
+
 <ul>
 <li>
-<p><strong>Line</strong> through <span class="tex">\mathbf{r}_0</span> parallel to <span class="tex">\mathbf{v} = \langle a, b, c \rangle</span>: <span class="tex">\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{v}</span>.</p>
+<p><strong>Line</strong> through <span class="nb"><span class="tex">\mathbf{r}_0</span></span> parallel to <span class="nb"><span class="tex">\mathbf{v} = \langle a, b, c \rangle</span>:</span> <span class="nb"><span class="tex">\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{v}</span>.</span></p>
 </li>
 <li>
-<p><strong>Plane</strong> through <span class="tex">(x_0, y_0, z_0)</span> with normal <span class="tex">\mathbf{n} = \langle a, b, c \rangle</span>:</p>
-
+<p><strong>Plane</strong> through <span class="nb"><span class="tex">(x_0, y_0, z_0)</span></span> with normal <span class="nb"><span class="tex">\mathbf{n} = \langle a, b, c \rangle</span>:</span></p>
+</li>
+</ul>
 <div class="eq"><div class="tex display">a(x - x_0) + b(y - y_0) + c(z - z_0) = 0</div></div>
+</div>
+<h3 class="sub">Lines</h3>
+<p>To reach any point of a line, start at a known point of it, with position vector <span class="nb"><span class="tex">\mathbf{r}_0 = \langle x_0, y_0, z_0 \rangle</span>,</span> and travel some multiple <span class="nb"><span class="tex">t</span></span> of the direction vector <span class="nb"><span class="tex">\mathbf{v}</span>.</span> Written one component at a time, the vector equation <span class="nb"><span class="tex">\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{v}</span></span> becomes the <strong>parametric equations</strong> of the line:</p>
+<div class="eq"><div class="tex display">x = x_0 + at, \qquad y = y_0 + bt, \qquad z = z_0 + ct</div></div>
+<p>If <span class="nb"><span class="tex">t</span></span> is thought of as time, these describe a point moving along the line at constant velocity <span class="nb"><span class="tex">\mathbf{v}</span>.</span> The same line has many such descriptions, because any point on it may serve as <span class="nb"><span class="tex">\mathbf{r}_0</span></span> and any nonzero multiple of <span class="nb"><span class="tex">\mathbf{v}</span></span> as the direction.</p>
+<div class="ex"><h4><span class="n">Example 12</span>The line through two points</h4>
+<p>Find the line through <span class="nb"><span class="tex">P(1, -2, 4)</span></span> and <span class="nb"><span class="tex">Q(3, 1, 2)</span>,</span> and the point where it crosses the <span class="nb"><span class="tex">xy</span></span>-plane.</p>
+<p>A direction vector is <span class="nb"><span class="tex">\overrightarrow{PQ} = \langle 2, 3, -2 \rangle</span>,</span> so starting from <span class="nb"><span class="tex">P</span>,</span></p>
+<div class="eq"><div class="tex display">\mathbf{r}(t) = \langle 1 + 2t,\ -2 + 3t,\ 4 - 2t \rangle</div></div>
+<p>At <span class="nb"><span class="tex">t = 0</span></span> the point is <span class="nb"><span class="tex">P</span></span> and at <span class="nb"><span class="tex">t = 1</span></span> it is <span class="nb"><span class="tex">Q</span>.</span> The line meets the <span class="nb"><span class="tex">xy</span></span>-plane where <span class="nb"><span class="tex">z = 0</span>,</span> that is, where <span class="nb"><span class="tex">4 - 2t = 0</span>,</span> so <span class="nb"><span class="tex">t = 2</span></span> and the point is <span class="nb"><span class="tex">(5, 4, 0)</span>.</span></p>
+<p>Two lines in the plane either meet or are parallel. In space there is a third possibility: they can be <strong>skew</strong>, neither parallel nor meeting, like a road and the overpass that crosses it. The line <span class="nb"><span class="tex">\langle s,\ 1 + s,\ 3s \rangle</span></span> is skew to the line of Example 12. Their directions <span class="nb"><span class="tex">\langle 1, 1, 3 \rangle</span></span> and <span class="nb"><span class="tex">\langle 2, 3, -2 \rangle</span></span> are not parallel; and matching the first two coordinates, <span class="nb"><span class="tex">1 + 2t = s</span></span> and <span class="nb"><span class="tex">-2 + 3t = 1 + s</span>,</span> forces <span class="nb"><span class="tex">t = 4</span></span> and <span class="nb"><span class="tex">s = 9</span>,</span> where the third coordinates are <span class="nb"><span class="tex">-4</span></span> and <span class="nb"><span class="tex">27</span>.</span> The lines pass each other without touching.</p>
+</div><h3 class="sub">Planes</h3>
+<p>A plane has many directions in it, but only one direction perpendicular to it. A vector <span class="nb"><span class="tex">\mathbf{n}</span></span> in that direction is a <strong>normal vector</strong> of the plane. A point <span class="nb"><span class="tex">(x, y, z)</span></span> lies in the plane exactly when the vector from the known point <span class="nb"><span class="tex">(x_0, y_0, z_0)</span></span> to it is perpendicular to <span class="nb"><span class="tex">\mathbf{n}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{n} \cdot \langle x - x_0,\ y - y_0,\ z - z_0 \rangle = 0</div></div>
+<p>which is the equation in the box. Multiplied out it takes the form <span class="nb"><span class="tex">ax + by + cz = d</span>,</span> and the lesson is worth remembering in that form too: <strong>the coefficients of <span class="nb"><span class="tex">x</span>,</span> <span class="nb"><span class="tex">y</span>,</span> <span class="nb"><span class="tex">z</span></span> in the equation of a plane are the components of a normal vector.</strong></p>
+<div class="ex"><h4><span class="n">Example 13</span>The plane through three points</h4>
+<p>Find the plane through <span class="nb"><span class="tex">P(1, 0, 0)</span>,</span> <span class="nb"><span class="tex">Q(0, 2, 0)</span></span> and <span class="nb"><span class="tex">R(0, 0, 3)</span>.</span></p>
+<p>The vectors <span class="nb"><span class="tex">\overrightarrow{PQ}</span></span> and <span class="nb"><span class="tex">\overrightarrow{PR}</span></span> lie in the plane, so their cross product is normal to it. Example 10 found <span class="nb"><span class="tex">\overrightarrow{PQ} \times \overrightarrow{PR} = \langle 6, 3, 2 \rangle</span>.</span> Using the point <span class="nb"><span class="tex">P</span>,</span></p>
+<div class="eq"><div class="tex display">6(x - 1) + 3(y - 0) + 2(z - 0) = 0, \qquad \text{that is,} \qquad 6x + 3y + 2z = 6</div></div>
+<p>All three points satisfy the equation, as they should: each gives <span class="nb"><span class="tex">6 = 6</span>.</span></p>
+</div><h3 class="sub">Distances and angles</h3>
+<div class="box thm"><span class="tag">Formula · Distance and angle</span>
+
+<ul>
+<li>
+<p><strong>Point-to-Plane Distance:</strong> <span class="tex">D = \dfrac{|a x_1 + b y_1 + c z_1 + d|}{\sqrt{a^2 + b^2 + c^2}}</span> for <span class="nb"><span class="tex">ax + by + cz + d = 0</span>.</span></p>
 </li>
 <li>
-<p><strong>Point-to-Plane Distance:</strong> <span class="tex">D = \dfrac{|a x_1 + b y_1 + c z_1 + d|}{\sqrt{a^2 + b^2 + c^2}}</span> for <span class="tex">ax + by + cz + d = 0</span>.</p>
-</li><li>
-<p><strong>Angle Between Planes:</strong> <span class="tex">\cos\theta = \dfrac{|\mathbf{n}_1 \cdot \mathbf{n}_2|}{|\mathbf{n}_1|\,|\mathbf{n}_2|}</span>.</p>
-</li><li>
-<p><strong>Quadric Surfaces:</strong> Ellipsoids, elliptic/hyperbolic paraboloids, cones, and hyperboloids of one or two sheets are identified by inspecting their coordinate-plane <strong>traces</strong> (e.g., setting <span class="tex">z = 0</span> in <span class="tex">3x^2 + 3y^2 - 7z^2 = 7</span> yields the circle <span class="tex">x^2 + y^2 = \frac{7}{3}</span>).</p>
-</li></ul>
-
+<p><strong>Angle Between Planes:</strong> <span class="tex">\cos\theta = \dfrac{|\mathbf{n}_1 \cdot \mathbf{n}_2|}{|\mathbf{n}_1|\,|\mathbf{n}_2|}.</span></p>
+</li>
+</ul>
+</div>
+<p>The distance formula is a projection in disguise. Take any point <span class="nb"><span class="tex">P_0</span></span> in the plane. The distance from <span class="nb"><span class="tex">P_1</span></span> to the plane is the length of the shadow that <span class="nb"><span class="tex">\overrightarrow{P_0P_1}</span></span> casts on the normal direction, <span class="nb"><span class="tex">|\mathbf{n} \cdot \overrightarrow{P_0P_1}|/|\mathbf{n}|</span>,</span> and since <span class="nb"><span class="tex">P_0</span></span> satisfies the equation of the plane, the numerator simplifies to <span class="nb"><span class="tex">|ax_1 + by_1 + cz_1 + d|</span>.</span></p>
+<p>The angle between two planes is the angle between their normals. Two planes are parallel when their normals are parallel, and perpendicular when their normals are: <span class="nb"><span class="tex">\mathbf{n}_1 \cdot \mathbf{n}_2 = 0</span>.</span></p>
+<div class="ex"><h4><span class="n">Example 14</span>The distance from a point to a plane</h4>
+<p>Find the distance from <span class="nb"><span class="tex">(3, 1, -2)</span></span> to the plane <span class="nb"><span class="tex">6x + 3y + 2z = 6</span></span> of Example 13.</p>
+<p>Write the plane as <span class="nb"><span class="tex">6x + 3y + 2z - 6 = 0</span>.</span> Then</p>
+<div class="eq"><div class="tex display">D = \frac{|(6)(3) + (3)(1) + (2)(-2) - 6|}{\sqrt{36 + 9 + 4}} = \frac{11}{7}</div></div>
+</div><div class="ex"><h4><span class="n">Example 15</span>Two planes, their angle and their line of intersection</h4>
+<p>Find the angle between the planes <span class="nb"><span class="tex">x + y + z = 1</span></span> and <span class="nb"><span class="tex">x - 2y + 3z = 1</span>,</span> and the line in which they meet.</p>
+<p>The normals are <span class="nb"><span class="tex">\mathbf{n}_1 = \langle 1, 1, 1 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{n}_2 = \langle 1, -2, 3 \rangle</span>,</span> with <span class="nb"><span class="tex">\mathbf{n}_1 \cdot \mathbf{n}_2 = 1 - 2 + 3 = 2</span>.</span> So</p>
+<div class="eq"><div class="tex display">\cos\theta = \frac{2}{\sqrt{3}\,\sqrt{14}} = \frac{2}{\sqrt{42}}, \qquad \theta \approx 72.0^\circ</div></div>
+<p>The line of intersection lies in both planes, so it is perpendicular to both normals. Its direction is therefore their cross product:</p>
+<div class="eq"><div class="tex display">\mathbf{n}_1 \times \mathbf{n}_2 = \begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ 1 &amp; 1 &amp; 1 \\ 1 &amp; -2 &amp; 3 \end{vmatrix} = \langle 5, -2, -3 \rangle</div></div>
+<p>For a point on the line, set <span class="nb"><span class="tex">z = 0</span></span> in both equations: <span class="nb"><span class="tex">x + y = 1</span></span> and <span class="nb"><span class="tex">x - 2y = 1</span></span> give <span class="nb"><span class="tex">y = 0</span>,</span> <span class="nb"><span class="tex">x = 1</span>.</span> The line is <span class="tex">\mathbf{r}(t) = \langle 1 + 5t,\ -2t,\ -3t \rangle.</span> Substituting into either plane confirms it; in the second, <span class="nb"><span class="tex">(1 + 5t) + 4t - 9t = 1</span></span> for every <span class="nb"><span class="tex">t</span>.</span></p>
+</div><h3 class="sub">Quadric surfaces</h3>
+<p>Planes are the surfaces with equations of the first degree. The surfaces with equations of the second degree are the <strong>quadric surfaces</strong>, the three-dimensional relatives of the ellipse, parabola and hyperbola.</p>
+<ul>
+<li><strong>Quadric Surfaces:</strong> Ellipsoids, elliptic/hyperbolic paraboloids, cones, and hyperboloids of one or two sheets are identified by inspecting their coordinate-plane <strong>traces</strong> (e.g., setting <span class="nb"><span class="tex">z = 0</span></span> in <span class="nb"><span class="tex">3x^2 + 3y^2 - 7z^2 = 7</span></span> yields the circle <span class="nb"><span class="tex">x^2 + y^2 = \frac{7}{3}</span>).</span></li>
+</ul>
+<p>A <strong>trace</strong> is the curve in which the surface meets a plane, usually a coordinate plane or a plane parallel to one. Each trace is a conic section, and a few of them are enough to see the whole surface. The six standard types, in their simplest positions, are these.</p>
+<div class="tablewrap"><table class="zoo">
+<thead>
+<tr>
+<th>Surface</th>
+<th>Equation</th>
+<th>Horizontal traces <span class="nb">(<span class="tex">z = k</span>)</span></th>
+<th>Vertical traces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ellipsoid</strong></td>
+<td><span class="nb"><span class="tex">\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2} = 1</span></span></td>
+<td>ellipses</td>
+<td>ellipses</td>
+</tr>
+<tr>
+<td><strong>Elliptic paraboloid</strong></td>
+<td><span class="nb"><span class="tex">z = \dfrac{x^2}{a^2} + \dfrac{y^2}{b^2}</span></span></td>
+<td>ellipses, for <span class="nb"><span class="tex">k \gt 0</span></span></td>
+<td>parabolas opening upward</td>
+</tr>
+<tr>
+<td><strong>Hyperbolic paraboloid</strong></td>
+<td><span class="nb"><span class="tex">z = \dfrac{x^2}{a^2} - \dfrac{y^2}{b^2}</span></span></td>
+<td>hyperbolas</td>
+<td>parabolas, opening up in one direction and down in the other</td>
+</tr>
+<tr>
+<td><strong>Cone</strong></td>
+<td><span class="nb"><span class="tex">z^2 = \dfrac{x^2}{a^2} + \dfrac{y^2}{b^2}</span></span></td>
+<td>ellipses</td>
+<td>pairs of lines through the origin, or hyperbolas</td>
+</tr>
+<tr>
+<td><strong>Hyperboloid of one sheet</strong></td>
+<td><span class="nb"><span class="tex">\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} - \dfrac{z^2}{c^2} = 1</span></span></td>
+<td>ellipses, for every <span class="nb"><span class="tex">k</span></span></td>
+<td>hyperbolas</td>
+</tr>
+<tr>
+<td><strong>Hyperboloid of two sheets</strong></td>
+<td><span class="nb"><span class="tex">\dfrac{z^2}{c^2} - \dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1</span></span></td>
+<td>ellipses, only for <span class="nb"><span class="tex">\vert k \vert \gt c</span></span></td>
+<td>hyperbolas</td>
+</tr>
+</tbody>
+</table></div>
+<p>The hyperbolic paraboloid is the saddle that will reappear in Chapter 14. The two hyperboloids differ in a way the traces make plain: the first has a horizontal trace at every height, so it is in one piece, while the second has none for <span class="nb"><span class="tex">\vert z \vert \lt c</span>,</span> so it is in two.</p>
+<div class="ex"><h4><span class="n">Example 16</span>Identifying two quadric surfaces</h4>
+<p><em>The surface <span class="nb"><span class="tex">3x^2 + 3y^2 - 7z^2 = 7</span>.</span></em> Its trace in the <span class="nb"><span class="tex">xy</span></span>-plane is the circle <span class="nb"><span class="tex">x^2 + y^2 = \tfrac{7}{3}</span>.</span> At any other height <span class="nb"><span class="tex">z = k</span></span> the trace is again a circle, <span class="nb"><span class="tex">x^2 + y^2 = \tfrac{7}{3}(1 + k^2)</span>,</span> and it grows as <span class="nb"><span class="tex">|k|</span></span> grows. In the plane <span class="nb"><span class="tex">x = 0</span></span> the trace is the hyperbola <span class="nb"><span class="tex">3y^2 - 7z^2 = 7</span>.</span> Circles at every height and hyperbolas in the vertical planes: this is a hyperboloid of one sheet, shaped like a cooling tower with the <span class="nb"><span class="tex">z</span></span>-axis as its axis.</p>
+<p><em>The surface <span class="nb"><span class="tex">x^2 + 4y^2 - 8y - z = 0</span>.</span></em> Solve for <span class="nb"><span class="tex">z</span></span> and complete the square in <span class="nb"><span class="tex">y</span>:</span></p>
+<div class="eq"><div class="tex display">z = x^2 + 4(y^2 - 2y) = x^2 + 4(y - 1)^2 - 4</div></div>
+<p>This is an elliptic paraboloid, a bowl opening upward, with its lowest point at <span class="nb"><span class="tex">(0, 1, -4)</span>.</span> Its horizontal traces <span class="nb"><span class="tex">x^2 + 4(y - 1)^2 = k + 4</span></span> are ellipses for <span class="nb"><span class="tex">k \gt -4</span>.</span></p>
+<p>A surface whose equation is missing one variable entirely, like <span class="nb"><span class="tex">x^2 + y^2 = 1</span></span> in Section 12.1 or <span class="nb"><span class="tex">z = y^2</span>,</span> is a <strong>cylinder</strong>: the curve in the plane of the two variables that do appear, moved along the direction of the third.</p>
+</div>
 </div>
 </section>
 
@@ -150,57 +380,57 @@
 <div class="solbar"><button type="button" aria-pressed="false">Show every solution</button></div>
 <div class="prob" id="ex1">
   <div class="prob-head"><span class="pn">Exercise 1</span></div>
-  <div class="prob-body"><p>Find the <span class="tex">x</span>-component of the unit vector in the direction of <span class="tex">\mathbf{v} = \langle -5, 3 \rangle</span>.</p>
+  <div class="prob-body"><p>Find the <span class="nb"><span class="tex">x</span></span>-component of the unit vector in the direction of <span class="nb"><span class="tex">\mathbf{v} = \langle -5, 3 \rangle</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">|\mathbf{v}| = \sqrt{34} \implies u_x = -\dfrac{5}{\sqrt{34}}</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">|\mathbf{v}| = \sqrt{34} \implies u_x = -\dfrac{5}{\sqrt{34}}</span>.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex2">
   <div class="prob-head"><span class="pn">Exercise 2</span></div>
-  <div class="prob-body"><p>Given <span class="tex">\mathbf{A} = \langle 7, 2 \rangle</span> and <span class="tex">\mathbf{B} = \langle -2, -3 \rangle</span>, find the <span class="tex">x</span>-component of <span class="tex">\operatorname{proj}_{\mathbf{B}}(\mathbf{A})</span>.</p>
+  <div class="prob-body"><p>Given <span class="nb"><span class="tex">\mathbf{A} = \langle 7, 2 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle -2, -3 \rangle</span>,</span> find the <span class="nb"><span class="tex">x</span></span>-component of <span class="nb"><span class="tex">\operatorname{proj}_{\mathbf{B}}(\mathbf{A})</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\operatorname{proj}_{\mathbf{B}}(\mathbf{A}) = \dfrac{-20}{13}\langle -2, -3 \rangle = \left\langle \dfrac{40}{13},\ \dfrac{60}{13} \right\rangle \implies x</span>-component is <span class="tex">\dfrac{40}{13}</span>.</p>
+    <div class="sol"><p><span class="tex">\operatorname{proj}_{\mathbf{B}}(\mathbf{A}) = \dfrac{-20}{13}\langle -2, -3 \rangle = \left\langle \dfrac{40}{13},\ \dfrac{60}{13} \right\rangle \implies x</span>-component is <span class="nb"><span class="tex">\dfrac{40}{13}</span>.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex3">
   <div class="prob-head"><span class="pn">Exercise 3</span></div>
-  <div class="prob-body"><p>Given <span class="tex">\mathbf{A} = \langle 1, -2, 5 \rangle</span> and <span class="tex">\mathbf{B} = \langle -3, 1, 2 \rangle</span>, find <span class="tex">\mathbf{B} \times \mathbf{A}</span> and <span class="tex">\cos\theta</span> (where <span class="tex">\theta</span> is the angle between <span class="tex">\mathbf{A}</span> and <span class="tex">\mathbf{B}</span>).</p>
+  <div class="prob-body"><p>Given <span class="nb"><span class="tex">\mathbf{A} = \langle 1, -2, 5 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle -3, 1, 2 \rangle</span>,</span> find <span class="nb"><span class="tex">\mathbf{B} \times \mathbf{A}</span></span> and <span class="nb"><span class="tex">\cos\theta</span></span> (where <span class="nb"><span class="tex">\theta</span></span> is the angle between <span class="nb"><span class="tex">\mathbf{A}</span></span> and <span class="nb"><span class="tex">\mathbf{B}</span>).</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{B} \times \mathbf{A} = \langle 9, 17, 5 \rangle</span> <em>(magnitude <span class="tex">\sqrt{395}</span>)</em>; <span class="tex">\mathbf{A}\cdot\mathbf{B} = 5</span>, <span class="tex">|\mathbf{A}|=\sqrt{30}</span>, <span class="tex">|\mathbf{B}|=\sqrt{14} \implies \cos\theta = \dfrac{5}{\sqrt{420}} = \dfrac{5}{2\sqrt{105}}</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">\mathbf{B} \times \mathbf{A} = \langle 9, 17, 5 \rangle</span></span> <em>(magnitude <span class="nb"><span class="tex">\sqrt{395}</span>)</span></em>; <span class="nb"><span class="tex">\mathbf{A}\cdot\mathbf{B} = 5</span>,</span> <span class="nb"><span class="tex">|\mathbf{A}|=\sqrt{30}</span>,</span> <span class="tex">|\mathbf{B}|=\sqrt{14} \implies \cos\theta = \dfrac{5}{\sqrt{420}} = \dfrac{5}{2\sqrt{105}}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex4">
   <div class="prob-head"><span class="pn">Exercise 4</span></div>
-  <div class="prob-body"><p>Find the area of the parallelogram spanned by <span class="tex">\mathbf{A} = \langle -6, 0, 3 \rangle</span> and <span class="tex">\mathbf{B} = \langle 2, 2, 4 \rangle</span>.</p>
+  <div class="prob-body"><p>Find the area of the parallelogram spanned by <span class="nb"><span class="tex">\mathbf{A} = \langle -6, 0, 3 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle 2, 2, 4 \rangle</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{A} \times \mathbf{B} = \langle -6, 30, -12 \rangle \implies \text{Area} = \sqrt{1080} = 6\sqrt{30}</span>.</p>
+    <div class="sol"><p><span class="tex">\mathbf{A} \times \mathbf{B} = \langle -6, 30, -12 \rangle \implies \text{Area} = \sqrt{1080} = 6\sqrt{30}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex5">
   <div class="prob-head"><span class="pn">Exercise 5</span></div>
-  <div class="prob-body"><p>Find the distance from <span class="tex">P(-2, 1, 5)</span> to the plane <span class="tex">2x + 3y - 2z = 6</span>.</p>
+  <div class="prob-body"><p>Find the distance from <span class="nb"><span class="tex">P(-2, 1, 5)</span></span> to the plane <span class="nb"><span class="tex">2x + 3y - 2z = 6</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">D = \dfrac{|2(-2) + 3(1) - 2(5) - 6|}{\sqrt{4 + 9 + 4}} = \dfrac{17}{\sqrt{17}} = \sqrt{17}</span>.</p>
+    <div class="sol"><p><span class="tex">D = \dfrac{|2(-2) + 3(1) - 2(5) - 6|}{\sqrt{4 + 9 + 4}} = \dfrac{17}{\sqrt{17}} = \sqrt{17}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex6">
   <div class="prob-head"><span class="pn">Exercise 6</span></div>
-  <div class="prob-body"><p>Determine the angle between the planes <span class="tex">x - 2y - 2z = 5</span> and <span class="tex">2x + 4y - 3z = 8</span>. Are they parallel, orthogonal, or neither?</p>
+  <div class="prob-body"><p>Determine the angle between the planes <span class="nb"><span class="tex">x - 2y - 2z = 5</span></span> and <span class="nb"><span class="tex">2x + 4y - 3z = 8</span>.</span> Are they parallel, orthogonal, or neither?</p>
 </div>
   <details><summary>Show solution</summary>
     <div class="sol"><p><span class="tex">\mathbf{n}_1 \cdot \mathbf{n}_2 = (1)(2) + (-2)(4) + (-2)(-3) = 0 \implies \theta = \frac{\pi}{2}</span> (<strong>orthogonal / perpendicular</strong>).</p>
@@ -210,40 +440,40 @@
 
 <div class="prob" id="ex7">
   <div class="prob-head"><span class="pn">Exercise 7</span></div>
-  <div class="prob-body"><p>Find the intersection point of the line <span class="tex">\mathbf{r}(t) = \langle 2 - t,\ 1 - t,\ 2 + 5t \rangle</span> with the plane <span class="tex">3x + y - 2z = 1</span>.</p>
+  <div class="prob-body"><p>Find the intersection point of the line <span class="tex">\mathbf{r}(t) = \langle 2 - t,\ 1 - t,\ 2 + 5t \rangle</span> with the plane <span class="nb"><span class="tex">3x + y - 2z = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">3(2 - t) + (1 - t) - 2(2 + 5t) = 1 \implies 3 - 14t = 1 \implies t = \dfrac{1}{7}</span>, giving <span class="tex">\left(\dfrac{13}{7},\ \dfrac{6}{7},\ \dfrac{19}{7}\right)</span>.</p>
+    <div class="sol"><p><span class="tex">3(2 - t) + (1 - t) - 2(2 + 5t) = 1 \implies 3 - 14t = 1 \implies t = \dfrac{1}{7},</span> giving <span class="nb"><span class="tex">\left(\dfrac{13}{7},\ \dfrac{6}{7},\ \dfrac{19}{7}\right)</span>.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex8">
   <div class="prob-head"><span class="pn">Exercise 8</span></div>
-  <div class="prob-body"><p>Find the equation of the plane through <span class="tex">(1, 2, 1)</span> perpendicular to the line <span class="tex">\mathbf{r}(t) = \langle 3 + 2t,\ -7 - t,\ 2 + 5t \rangle</span>.</p>
+  <div class="prob-body"><p>Find the equation of the plane through <span class="nb"><span class="tex">(1, 2, 1)</span></span> perpendicular to the line <span class="tex">\mathbf{r}(t) = \langle 3 + 2t,\ -7 - t,\ 2 + 5t \rangle.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Normal <span class="tex">\mathbf{n} = \langle 2, -1, 5 \rangle \implies 2(x - 1) - (y - 2) + 5(z - 1) = 0 \implies 2x - y + 5z = 5</span>.</p>
+    <div class="sol"><p>Normal <span class="tex">\mathbf{n} = \langle 2, -1, 5 \rangle \implies 2(x - 1) - (y - 2) + 5(z - 1) = 0 \implies 2x - y + 5z = 5.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex9">
   <div class="prob-head"><span class="pn">Exercise 9</span></div>
-  <div class="prob-body"><p>Find the equation of the plane through <span class="tex">(1, 1, -3)</span> parallel to <span class="tex">4x + 3y - 2z = 7</span>.</p>
+  <div class="prob-body"><p>Find the equation of the plane through <span class="nb"><span class="tex">(1, 1, -3)</span></span> parallel to <span class="nb"><span class="tex">4x + 3y - 2z = 7</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">4(x - 1) + 3(y - 1) - 2(z + 3) = 0 \implies 4x + 3y - 2z = 13</span>.</p>
+    <div class="sol"><p><span class="tex">4(x - 1) + 3(y - 1) - 2(z + 3) = 0 \implies 4x + 3y - 2z = 13.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex10">
   <div class="prob-head"><span class="pn">Exercise 10</span></div>
-  <div class="prob-body"><p>Find the volume of the tetrahedron with vertices <span class="tex">(0,0,0)</span>, <span class="tex">(5,-1,0)</span>, <span class="tex">(-2,1,1)</span>, and <span class="tex">(1,3,2)</span>.</p>
+  <div class="prob-body"><p>Find the volume of the tetrahedron with vertices <span class="nb"><span class="tex">(0,0,0)</span>,</span> <span class="nb"><span class="tex">(5,-1,0)</span>,</span> <span class="nb"><span class="tex">(-2,1,1)</span>,</span> and <span class="nb"><span class="tex">(1,3,2)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{u} = \langle 5,-1,0 \rangle,\ \mathbf{v} = \langle -2,1,1 \rangle,\ \mathbf{w} = \langle 1,3,2 \rangle \implies \mathbf{v}\times\mathbf{w} = \langle -1, 5, -7 \rangle \implies V = \dfrac{|-5 - 5 + 0|}{6} = \dfrac{5}{3}</span>.</p>
+    <div class="sol"><p><span class="tex">\mathbf{u} = \langle 5,-1,0 \rangle,\ \mathbf{v} = \langle -2,1,1 \rangle,\ \mathbf{w} = \langle 1,3,2 \rangle \implies \mathbf{v}\times\mathbf{w} = \langle -1, 5, -7 \rangle \implies V = \dfrac{|-5 - 5 + 0|}{6} = \dfrac{5}{3}.</span></p>
 </div>
   </details>
 </div>

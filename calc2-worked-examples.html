@@ -32,7 +32,7 @@
     <ul>
       <li><a href="#example1"><span class="n">1</span><span>Inverse Trig &amp; Exponential Derivatives</span></a></li>
       <li><a href="#example2"><span class="n">2</span><span>CSI Time-of-Death (Newton’s Law of Cooling)</span></a></li>
-      <li><a href="#example3"><span class="n">3</span><span>Substitution with <span class="tex">e^{x^3}</span></span></a></li>
+      <li><a href="#example3"><span class="n">3</span><span>Substitution with <span class="nb"><span class="tex">e^{x^3}</span></span></span></a></li>
       <li><a href="#example4"><span class="n">4</span><span>Alternating Series Error Bound</span></a></li>
       <li><a href="#example5"><span class="n">5</span><span>Polar Curve to Cartesian &amp; Tangent Slope Two Ways</span></a></li>
     </ul>
@@ -52,13 +52,13 @@
   <h3>Inverse Trig <span class="amp">&amp;</span> Exponential Derivatives</h3>
   <div class="prob-body"><ol>
 <li>
-<p>If <span class="tex">y = \sin^{-1}(5x^2)</span>, then <span class="tex">\dfrac{dy}{dx} = \dfrac{1}{\sqrt{1 - (5x^2)^2}} \cdot 10x = \boxed{\dfrac{10x}{\sqrt{1 - 25x^4}}}</span>.</p>
+<p>If <span class="nb"><span class="tex">y = \sin^{-1}(5x^2)</span>,</span> then <span class="tex">\dfrac{dy}{dx} = \dfrac{1}{\sqrt{1 - (5x^2)^2}} \cdot 10x = \boxed{\dfrac{10x}{\sqrt{1 - 25x^4}}}.</span></p>
 </li>
 <li>
-<p>If <span class="tex">f(x) = \tan^{-1}(1 + x^2)</span>, then <span class="tex">f'(x) = \dfrac{2x}{1 + (1 + x^2)^2} \implies f'(1) = \boxed{\dfrac{2}{5}}</span>.</p>
+<p>If <span class="nb"><span class="tex">f(x) = \tan^{-1}(1 + x^2)</span>,</span> then <span class="tex">f'(x) = \dfrac{2x}{1 + (1 + x^2)^2} \implies f'(1) = \boxed{\dfrac{2}{5}}.</span></p>
 </li>
 <li>
-<p><span class="tex">\dfrac{d}{dx}\,7^{\tan x} = \boxed{(\ln 7)\,7^{\tan x}\sec^2 x}</span>.</p>
+<p><span class="tex">\dfrac{d}{dx}\,7^{\tan x} = \boxed{(\ln 7)\,7^{\tan x}\sec^2 x}.</span></p>
 </li>
 </ol>
 </div>
@@ -67,16 +67,16 @@
 <div class="prob" id="example2">
   <div class="prob-head"><span class="pn">Example 2</span><span class="tier">6B Final Exam, #9</span></div>
   <h3>CSI Time-of-Death (Newton’s Law of Cooling)</h3>
-  <div class="prob-body"><p>CSI finds a body in a room with thermostat set to <span class="tex">68^\circ\text{F}</span>. At noon (<span class="tex">t = 0</span>), the body’s temperature is <span class="tex">70.5^\circ\text{F}</span>; half an hour later (<span class="tex">t = 0.5</span>), it has cooled to <span class="tex">69.3^\circ\text{F}</span>. Assuming normal body temperature at death was <span class="tex">98.6^\circ\text{F}</span>, find the time of death to the nearest minute.</p>
+  <div class="prob-body"><p>CSI finds a body in a room with thermostat set to <span class="nb"><span class="tex">68^\circ\text{F}</span>.</span> At noon <span class="nb">(<span class="tex">t = 0</span>),</span> the body’s temperature is <span class="nb"><span class="tex">70.5^\circ\text{F}</span>;</span> half an hour later <span class="nb">(<span class="tex">t = 0.5</span>),</span> it has cooled to <span class="nb"><span class="tex">69.3^\circ\text{F}</span>.</span> Assuming normal body temperature at death was <span class="nb"><span class="tex">98.6^\circ\text{F}</span>,</span> find the time of death to the nearest minute.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>By Newton’s Law of Cooling, <span class="tex">T(t) = T_{\text{env}} + (T_0 - T_{\text{env}})e^{kt} = 68 + 2.5e^{kt}</span>.</p>
+    <div class="sol"><p>By Newton’s Law of Cooling, <span class="tex">T(t) = T_{\text{env}} + (T_0 - T_{\text{env}})e^{kt} = 68 + 2.5e^{kt}.</span></p>
 <ol>
 <li>
-<p>At <span class="tex">t = 0.5</span>: <span class="tex">69.3 = 68 + 2.5e^{0.5k} \implies e^{0.5k} = \dfrac{1.3}{2.5} \implies k = 2\ln(0.52) \approx -1.3079\text{ hr}^{-1}</span>.</p>
+<p>At <span class="nb"><span class="tex">t = 0.5</span>:</span> <span class="tex">69.3 = 68 + 2.5e^{0.5k} \implies e^{0.5k} = \dfrac{1.3}{2.5} \implies k = 2\ln(0.52) \approx -1.3079\text{ hr}^{-1}.</span></p>
 </li>
 <li>
-<p>Setting <span class="tex">T(t_d) = 98.6</span>:</p>
+<p>Setting <span class="nb"><span class="tex">T(t_d) = 98.6</span>:</span></p>
 </li>
 </ol>
 <div class="eq"><div class="tex display">\begin{aligned}
@@ -92,11 +92,11 @@
 
 <div class="prob" id="example3">
   <div class="prob-head"><span class="pn">Example 3</span><span class="tier">6B Final Exam, #11</span></div>
-  <h3>Substitution with <span class="tex">e^{x^3}</span></h3>
-  <div class="prob-body"><p>Evaluate <span class="tex">\displaystyle \int_0^{\sqrt[3]{\ln 2}} \frac{x^2 e^{x^3}}{e^{x^3} + 1}\,dx</span>.</p>
+  <h3>Substitution with <span class="nb"><span class="tex">e^{x^3}</span></span></h3>
+  <div class="prob-body"><p>Evaluate <span class="tex">\displaystyle \int_0^{\sqrt[3]{\ln 2}} \frac{x^2 e^{x^3}}{e^{x^3} + 1}\,dx.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Let <span class="tex">u = e^{x^3} + 1</span>, so <span class="tex">du = 3x^2 e^{x^3}\,dx</span>. When <span class="tex">x = 0</span>, <span class="tex">u = 2</span>; when <span class="tex">x = \sqrt[3]{\ln 2}</span>, <span class="tex">u = 2 + 1 = 3</span>.</p>
+    <div class="sol"><p>Let <span class="nb"><span class="tex">u = e^{x^3} + 1</span>,</span> so <span class="nb"><span class="tex">du = 3x^2 e^{x^3}\,dx</span>.</span> When <span class="nb"><span class="tex">x = 0</span>,</span> <span class="nb"><span class="tex">u = 2</span>;</span> when <span class="nb"><span class="tex">x = \sqrt[3]{\ln 2}</span>,</span> <span class="nb"><span class="tex">u = 2 + 1 = 3</span>.</span></p>
 <div class="eq"><div class="tex display">\frac{1}{3}\int_2^3 \frac{du}{u} = \frac{1}{3}\big(\ln 3 - \ln 2\big) = \boxed{\frac{1}{3}\ln\!\left(\frac{3}{2}\right)}</div></div>
 </div>
   </details>
@@ -105,10 +105,10 @@
 <div class="prob" id="example4">
   <div class="prob-head"><span class="pn">Example 4</span><span class="tier">6B Midterm II, #11</span></div>
   <h3>Alternating Series Error Bound</h3>
-  <div class="prob-body"><p>For an alternating series <span class="tex">\sum_{n=1}^\infty (-1)^{n-1} a_n</span> with <span class="tex">a_n \downarrow 0</span>, the error <span class="tex">|S - S_n|</span> is bounded by the magnitude of the first neglected term <span class="tex">a_{n+1}</span>. Find the smallest <span class="tex">n</span> guaranteeing <span class="tex">|S - S_n| \lt 10^{-3}</span> for <span class="tex">\sum_{n=1}^\infty \dfrac{(-1)^{n-1}}{n^2}</span>.</p>
+  <div class="prob-body"><p>For an alternating series <span class="nb"><span class="tex">\sum_{n=1}^\infty (-1)^{n-1} a_n</span></span> with <span class="nb"><span class="tex">a_n \downarrow 0</span>,</span> the error <span class="nb"><span class="tex">|S - S_n|</span></span> is bounded by the magnitude of the first neglected term <span class="nb"><span class="tex">a_{n+1}</span>.</span> Find the smallest <span class="nb"><span class="tex">n</span></span> guaranteeing <span class="nb"><span class="tex">|S - S_n| \lt 10^{-3}</span></span> for <span class="nb"><span class="tex">\sum_{n=1}^\infty \dfrac{(-1)^{n-1}}{n^2}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Require <span class="tex">a_{n+1} = \dfrac{1}{(n + 1)^2} \lt \dfrac{1}{1000} \implies (n + 1)^2 \gt 1000 \implies n + 1 \gt 31.62 \implies \boxed{n = 31}</span>.</p>
+    <div class="sol"><p>Require <span class="tex">a_{n+1} = \dfrac{1}{(n + 1)^2} \lt \dfrac{1}{1000} \implies (n + 1)^2 \gt 1000 \implies n + 1 \gt 31.62 \implies \boxed{n = 31}.</span></p>
 </div>
   </details>
 </div>
@@ -116,15 +116,15 @@
 <div class="prob" id="example5">
   <div class="prob-head"><span class="pn">Example 5</span><span class="tier">6B Midterm II, #19 &amp; #20</span></div>
   <h3>Polar Curve to Cartesian <span class="amp">&amp;</span> Tangent Slope Two Ways</h3>
-  <div class="prob-body"><p>Convert the polar curve <span class="tex">r = 2\cos\theta</span> to Cartesian form and find <span class="tex">\dfrac{dy}{dx}</span> at <span class="tex">(1, 1)</span> (i.e., <span class="tex">\theta = \frac{\pi}{4}</span>).</p>
+  <div class="prob-body"><p>Convert the polar curve <span class="nb"><span class="tex">r = 2\cos\theta</span></span> to Cartesian form and find <span class="nb"><span class="tex">\dfrac{dy}{dx}</span></span> at <span class="nb"><span class="tex">(1, 1)</span></span> (i.e., <span class="nb"><span class="tex">\theta = \frac{\pi}{4}</span>).</span></p>
 </div>
   <details><summary>Show solution</summary>
     <div class="sol"><ul>
 <li>
-<p><strong>Cartesian form:</strong> Multiply by <span class="tex">r</span>: <span class="tex">r^2 = 2r\cos\theta \implies x^2 + y^2 = 2x \implies \boxed{(x - 1)^2 + y^2 = 1}</span> (a circle of radius <span class="tex">1</span> centered at <span class="tex">(1, 0)</span>).</p>
+<p><strong>Cartesian form:</strong> Multiply by <span class="nb"><span class="tex">r</span>:</span> <span class="tex">r^2 = 2r\cos\theta \implies x^2 + y^2 = 2x \implies \boxed{(x - 1)^2 + y^2 = 1}</span> (a circle of radius <span class="nb"><span class="tex">1</span></span> centered at <span class="nb"><span class="tex">(1, 0)</span>).</span></p>
 </li>
 <li>
-<p><strong>Tangent slope at <span class="tex">(1, 1)</span> (the quick way via implicit differentiation):</strong><br/>
+<p><strong>Tangent slope at <span class="nb"><span class="tex">(1, 1)</span></span> (the quick way via implicit differentiation):</strong><br/>
 <span class="tex">2(x - 1) + 2y\dfrac{dy}{dx} = 0 \implies \dfrac{dy}{dx}\Big|_{(1,1)} = \dfrac{-(1 - 1)}{1} = \boxed{0}</span> (horizontal tangent at the top of the circle).</p>
 </li>
 </ul>

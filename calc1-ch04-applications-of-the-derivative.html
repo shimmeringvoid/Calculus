@@ -51,19 +51,19 @@
 <div class="sec-no">§ 4.1</div>
 <h2>Linearization <span class="amp">&amp;</span> Tangent Lines</h2>
 
-<div class="box def"><span class="tag">Definition · linearization</span><p>The tangent line to a differentiable function <span class="tex">f</span> at <span class="tex">\big(a, f(a)\big)</span> has slope <span class="tex">m = f'(a)</span> and passes through <span class="tex">\big(a, f(a)\big)</span>. Writing it in point-slope form and isolating <span class="tex">y</span> defines the <strong>linearization of <span class="tex">f</span> at <span class="tex">a</span></strong>:</p>
+<div class="box def"><span class="tag">Definition · linearization</span><p>The tangent line to a differentiable function <span class="nb"><span class="tex">f</span></span> at <span class="nb"><span class="tex">\big(a, f(a)\big)</span></span> has slope <span class="nb"><span class="tex">m = f'(a)</span></span> and passes through <span class="nb"><span class="tex">\big(a, f(a)\big)</span>.</span> Writing it in point-slope form and isolating <span class="nb"><span class="tex">y</span></span> defines the <strong>linearization of <span class="nb"><span class="tex">f</span></span> at <span class="nb"><span class="tex">a</span></span></strong>:</p>
 <div class="eq"><div class="tex display">L(x) = f(a) + f'(a)(x - a)</div></div></div>
 <div class="box"><span class="tag">Intuition</span>
-<p>If you are a very tiny bug crawling on a smooth curve, the curve looks like a straight line—just as the Earth looks flat from the ground. Near <span class="tex">x = a</span>, <span class="tex">L(x)</span> is the best linear approximation to <span class="tex">f(x)</span>.</p>
+<p>If you are a very tiny bug crawling on a smooth curve, the curve looks like a straight line—just as the Earth looks flat from the ground. Near <span class="nb"><span class="tex">x = a</span>,</span> <span class="nb"><span class="tex">L(x)</span></span> is the best linear approximation to <span class="nb"><span class="tex">f(x)</span>.</span></p>
 </div>
 
 <h4 class="sub">Worked Examples</h4>
 <ol>
 <li>
-<p><strong>Polynomial Linearization (Example 1):</strong> Find the linearization of <span class="tex">f(x) = x^3 - 5x^2 + 3x - 1</span> at <span class="tex">a = 1</span>.</p>
+<p><strong>Polynomial Linearization (Example 1):</strong> Find the linearization of <span class="nb"><span class="tex">f(x) = x^3 - 5x^2 + 3x - 1</span></span> at <span class="nb"><span class="tex">a = 1</span>.</span></p>
 <ul>
 <li>
-<p><span class="tex">f(1) = 1 - 5 + 3 - 1 = -2</span></p>
+<p><span class="nb"><span class="tex">f(1) = 1 - 5 + 3 - 1 = -2</span></span></p>
 </li>
 <li>
 <p><span class="tex">f'(x) = 3x^2 - 10x + 3 \implies f'(1) = 3 - 10 + 3 = -4</span></p>
@@ -74,10 +74,10 @@
 </ul>
 </li>
 <li>
-<p><strong>Trigonometric Product (Example 2):</strong> Find the linearization of <span class="tex">g(x) = x^3\sin(\pi x)</span> at <span class="tex">a = 2</span>.</p>
+<p><strong>Trigonometric Product (Example 2):</strong> Find the linearization of <span class="nb"><span class="tex">g(x) = x^3\sin(\pi x)</span></span> at <span class="nb"><span class="tex">a = 2</span>.</span></p>
 <ul>
 <li>
-<p><span class="tex">g(2) = 8\sin(2\pi) = 0</span></p>
+<p><span class="nb"><span class="tex">g(2) = 8\sin(2\pi) = 0</span></span></p>
 </li>
 <li>
 <p><span class="tex">g'(x) = 3x^2\sin(\pi x) + \pi x^3\cos(\pi x) \implies g'(2) = 0 + 8\pi(1) = 8\pi</span></p>
@@ -88,7 +88,7 @@
 </ul>
 </li>
 <li>
-<p><strong>Approximation Error (Example 3):</strong> Approximate <span class="tex">f(1.01)</span> using <span class="tex">L(x) = -4x + 2</span> from Example 1:</p>
+<p><strong>Approximation Error (Example 3):</strong> Approximate <span class="nb"><span class="tex">f(1.01)</span></span> using <span class="nb"><span class="tex">L(x) = -4x + 2</span></span> from Example 1:</p>
 <ul>
 <li>
 <p><span class="tex">L(1.01) = -4(1.01) + 2 = -2.04</span></p>
@@ -113,34 +113,34 @@
 <div class="sec-no">§ 4.2</div>
 <h2>Newton’s Method</h2>
 
-<p><strong>Newton’s Method</strong> finds numerical roots of <span class="tex">f(x) = 0</span> when algebraic formulas do not exist. Starting from an initial guess <span class="tex">x_0</span>, follow the tangent line <span class="tex">L(x) = f(x_0) + f'(x_0)(x - x_0)</span> down to the <span class="tex">x</span>-axis (<span class="tex">L(x_1) = 0</span>) to get an improved guess <span class="tex">x_1</span>, and iterate:</p>
+<p><strong>Newton’s Method</strong> finds numerical roots of <span class="nb"><span class="tex">f(x) = 0</span></span> when algebraic formulas do not exist. Starting from an initial guess <span class="nb"><span class="tex">x_0</span>,</span> follow the tangent line <span class="tex">L(x) = f(x_0) + f'(x_0)(x - x_0)</span> down to the <span class="nb"><span class="tex">x</span></span>-axis <span class="nb">(<span class="tex">L(x_1) = 0</span>)</span> to get an improved guess <span class="nb"><span class="tex">x_1</span>,</span> and iterate:</p>
 <div class="eq"><div class="tex display">x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}</div></div>
 <p>Ordinarily, each iteration roughly <strong>doubles</strong> the number of correct digits (<strong>quadratic convergence</strong>).</p>
 <h4 class="sub" id="s4-2-1"><span class="n">1</span>The Newton Transform <span class="amp">&amp;</span> Fixed Points</h4><div class="box def"><span class="tag">Definition · the Newton transform</span>
-<p>Replacing <span class="tex">x_n</span> by <span class="tex">x</span> defines the <strong>Newton transform</strong> of <span class="tex">f</span>:</p>
+<p>Replacing <span class="nb"><span class="tex">x_n</span></span> by <span class="nb"><span class="tex">x</span></span> defines the <strong>Newton transform</strong> of <span class="nb"><span class="tex">f</span>:</span></p>
 <div class="eq"><div class="tex display">F(x) = x - \frac{f(x)}{f'(x)}</div></div></div>
-<p>Whenever <span class="tex">f(r) = 0</span> (and <span class="tex">f'(r) \neq 0</span>), we have <span class="tex">F(r) = r - \frac{0}{f'(r)} = r</span>. Thus, <strong>the roots of <span class="tex">f</span> are precisely the fixed points of its Newton transform <span class="tex">F</span>!</strong></p>
+<p>Whenever <span class="nb"><span class="tex">f(r) = 0</span></span> (and <span class="nb"><span class="tex">f'(r) \neq 0</span>),</span> we have <span class="nb"><span class="tex">F(r) = r - \frac{0}{f'(r)} = r</span>.</span> Thus, <strong>the roots of <span class="nb"><span class="tex">f</span></span> are precisely the fixed points of its Newton transform <span class="nb"><span class="tex">F</span>!</span></strong></p>
 <figure data-live="c1-newton"><div class="board plot wide" data-fig="c1-newton"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" class="cfig" data-fig="c1-newton"><title>The parabola y = x squared minus 2 with two Newton steps starting from x = 2, landing at 1.5 and then near 1.417.</title><defs><marker id="ah-c1-newton-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#2A3FA6"/></marker><marker id="ah-c1-newton-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#8F5212"/></marker><marker id="ah-c1-newton-k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#121318"/></marker><marker id="ah-c1-newton-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#7983C2"/></marker><marker id="ah-c1-newton-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#5A5D66"/></marker><clipPath id="cl-c1-newton"><rect x="28" y="8" width="522" height="328"/></clipPath></defs><rect class="bg" width="560" height="360" rx="4"/><g clip-path="url(#cl-c1-newton)"></g><path class="ax" d="M34.0,277.3 L544.0,277.3" marker-end="url(#ah-c1-newton-g)"/><path class="ax" d="M34.0,330.0 L34.0,14.0" marker-end="url(#ah-c1-newton-g)"/><path class="ax" d="M179.5,273.3 v8"/><text class="tl" x="179.5" y="296.3" text-anchor="middle">x₂</text><path class="ax" d="M220.3,273.3 v8"/><text class="tl" x="220.3" y="296.3" text-anchor="middle">x₁</text><path class="ax" d="M465.5,273.3 v8"/><text class="tl" x="465.5" y="296.3" text-anchor="middle">x₀</text><path class="ax" d="M30.0,172.0 h8"/><text class="tl" x="25.0" y="176.5" text-anchor="end">1</text><path class="ax" d="M30.0,66.7 h8"/><text class="tl" x="25.0" y="71.2" text-anchor="end">2</text><text class="lb s g" x="43.0" y="26.0">y</text><g clip-path="url(#cl-c1-newton)"><path class="c1 dr" d="M43.8,351.1 L45.0,350.5 L46.2,350.0 L47.3,349.4 L48.5,348.8 L49.7,348.2 L50.9,347.6 L52.0,347.0 L53.2,346.5 L54.4,345.9 L55.6,345.3 L56.8,344.7 L57.9,344.1 L59.1,343.5 L60.3,342.9 L61.5,342.3 L62.6,341.7 L63.8,341.1 L65.0,340.5 L66.2,339.9 L67.3,339.3 L68.5,338.7 L69.7,338.1 L70.9,337.5 L72.1,336.9 L73.2,336.3 L74.4,335.7 L75.6,335.1 L76.8,334.5 L77.9,333.9 L79.1,333.3 L80.3,332.7 L81.5,332.0 L82.6,331.4 L83.8,330.8 L85.0,330.2 L86.2,329.6 L87.4,329.0 L88.5,328.3 L89.7,327.7 L90.9,327.1 L92.1,326.5 L93.2,325.8 L94.4,325.2 L95.6,324.6 L96.8,323.9 L97.9,323.3 L99.1,322.7 L100.3,322.0 L101.5,321.4 L102.7,320.8 L103.8,320.1 L105.0,319.5 L106.2,318.9 L107.4,318.2 L108.5,317.6 L109.7,316.9 L110.9,316.3 L112.1,315.6 L113.2,315.0 L114.4,314.3 L115.6,313.7 L116.8,313.0 L118.0,312.4 L119.1,311.7 L120.3,311.1 L121.5,310.4 L122.7,309.8 L123.8,309.1 L125.0,308.4 L126.2,307.8 L127.4,307.1 L128.5,306.5 L129.7,305.8 L130.9,305.1 L132.1,304.5 L133.3,303.8 L134.4,303.1 L135.6,302.5 L136.8,301.8 L138.0,301.1 L139.1,300.4 L140.3,299.8 L141.5,299.1 L142.7,298.4 L143.8,297.7 L145.0,297.1 L146.2,296.4 L147.4,295.7 L148.6,295.0 L149.7,294.3 L150.9,293.6 L152.1,292.9 L153.3,292.3 L154.4,291.6 L155.6,290.9 L156.8,290.2 L158.0,289.5 L159.1,288.8 L160.3,288.1 L161.5,287.4 L162.7,286.7 L163.9,286.0 L165.0,285.3 L166.2,284.6 L167.4,283.9 L168.6,283.2 L169.7,282.5 L170.9,281.8 L172.1,281.1 L173.3,280.4 L174.4,279.7 L175.6,278.9 L176.8,278.2 L178.0,277.5 L179.2,276.8 L180.3,276.1 L181.5,275.4 L182.7,274.6 L183.9,273.9 L185.0,273.2 L186.2,272.5 L187.4,271.8 L188.6,271.0 L189.7,270.3 L190.9,269.6 L192.1,268.9 L193.3,268.1 L194.5,267.4 L195.6,266.7 L196.8,265.9 L198.0,265.2 L199.2,264.5 L200.3,263.7 L201.5,263.0 L202.7,262.2 L203.9,261.5 L205.0,260.8 L206.2,260.0 L207.4,259.3 L208.6,258.5 L209.8,257.8 L210.9,257.0 L212.1,256.3 L213.3,255.5 L214.5,254.8 L215.6,254.0 L216.8,253.3 L218.0,252.5 L219.2,251.8 L220.3,251.0 L221.5,250.2 L222.7,249.5 L223.9,248.7 L225.1,248.0 L226.2,247.2 L227.4,246.4 L228.6,245.7 L229.8,244.9 L230.9,244.1 L232.1,243.4 L233.3,242.6 L234.5,241.8 L235.6,241.0 L236.8,240.3 L238.0,239.5 L239.2,238.7 L240.4,237.9 L241.5,237.2 L242.7,236.4 L243.9,235.6 L245.1,234.8 L246.2,234.0 L247.4,233.2 L248.6,232.4 L249.8,231.7 L250.9,230.9 L252.1,230.1 L253.3,229.3 L254.5,228.5 L255.7,227.7 L256.8,226.9 L258.0,226.1 L259.2,225.3 L260.4,224.5 L261.5,223.7 L262.7,222.9 L263.9,222.1 L265.1,221.3 L266.2,220.5 L267.4,219.7 L268.6,218.9 L269.8,218.1 L271.0,217.3 L272.1,216.5 L273.3,215.6 L274.5,214.8 L275.7,214.0 L276.8,213.2 L278.0,212.4 L279.2,211.6 L280.4,210.7 L281.5,209.9 L282.7,209.1 L283.9,208.3 L285.1,207.5 L286.3,206.6 L287.4,205.8 L288.6,205.0 L289.8,204.1 L291.0,203.3 L292.1,202.5 L293.3,201.6 L294.5,200.8 L295.7,200.0 L296.8,199.1 L298.0,198.3 L299.2,197.5 L300.4,196.6 L301.6,195.8 L302.7,194.9 L303.9,194.1 L305.1,193.2 L306.3,192.4 L307.4,191.6 L308.6,190.7 L309.8,189.9 L311.0,189.0 L312.1,188.2 L313.3,187.3 L314.5,186.4 L315.7,185.6 L316.9,184.7 L318.0,183.9 L319.2,183.0 L320.4,182.2 L321.6,181.3 L322.7,180.4 L323.9,179.6 L325.1,178.7 L326.3,177.8 L327.4,177.0 L328.6,176.1 L329.8,175.2 L331.0,174.3 L332.2,173.5 L333.3,172.6 L334.5,171.7 L335.7,170.8 L336.9,170.0 L338.0,169.1 L339.2,168.2 L340.4,167.3 L341.6,166.4 L342.7,165.6 L343.9,164.7 L345.1,163.8 L346.3,162.9 L347.5,162.0 L348.6,161.1 L349.8,160.2 L351.0,159.3 L352.2,158.4 L353.3,157.6 L354.5,156.7 L355.7,155.8 L356.9,154.9 L358.0,154.0 L359.2,153.1 L360.4,152.2 L361.6,151.3 L362.8,150.4 L363.9,149.4 L365.1,148.5 L366.3,147.6 L367.5,146.7 L368.6,145.8 L369.8,144.9 L371.0,144.0 L372.2,143.1 L373.3,142.2 L374.5,141.2 L375.7,140.3 L376.9,139.4 L378.1,138.5 L379.2,137.6 L380.4,136.6 L381.6,135.7 L382.8,134.8 L383.9,133.9 L385.1,132.9 L386.3,132.0 L387.5,131.1 L388.6,130.1 L389.8,129.2 L391.0,128.3 L392.2,127.3 L393.4,126.4 L394.5,125.5 L395.7,124.5 L396.9,123.6 L398.1,122.6 L399.2,121.7 L400.4,120.8 L401.6,119.8 L402.8,118.9 L403.9,117.9 L405.1,117.0 L406.3,116.0 L407.5,115.1 L408.7,114.1 L409.8,113.2 L411.0,112.2 L412.2,111.3 L413.4,110.3 L414.5,109.3 L415.7,108.4 L416.9,107.4 L418.1,106.5 L419.2,105.5 L420.4,104.5 L421.6,103.6 L422.8,102.6 L424.0,101.6 L425.1,100.7 L426.3,99.7 L427.5,98.7 L428.7,97.8 L429.8,96.8 L431.0,95.8 L432.2,94.8 L433.4,93.9 L434.5,92.9 L435.7,91.9 L436.9,90.9 L438.1,89.9 L439.3,88.9 L440.4,88.0 L441.6,87.0 L442.8,86.0 L444.0,85.0 L445.1,84.0 L446.3,83.0 L447.5,82.0 L448.7,81.0 L449.8,80.0 L451.0,79.0 L452.2,78.0 L453.4,77.1 L454.6,76.1 L455.7,75.1 L456.9,74.0 L458.1,73.0 L459.3,72.0 L460.4,71.0 L461.6,70.0 L462.8,69.0 L464.0,68.0 L465.1,67.0 L466.3,66.0 L467.5,65.0 L468.7,64.0 L469.9,63.0 L471.0,61.9 L472.2,60.9 L473.4,59.9 L474.6,58.9 L475.7,57.9 L476.9,56.8 L478.1,55.8 L479.3,54.8 L480.4,53.8 L481.6,52.7 L482.8,51.7 L484.0,50.7 L485.2,49.6 L486.3,48.6 L487.5,47.6 L488.7,46.5 L489.9,45.5 L491.0,44.5 L492.2,43.4 L493.4,42.4 L494.6,41.4 L495.7,40.3 L496.9,39.3 L498.1,38.2 L499.3,37.2 L500.5,36.1 L501.6,35.1 L502.8,34.0 L504.0,33.0 L505.2,31.9 L506.3,30.9 L507.5,29.8 L508.7,28.8 L509.9,27.7 L511.0,26.7 L512.2,25.6 L513.4,24.5 L514.6,23.5"/><path class="c4 thin dot" d="M465.5,277.3 L465.5,66.7"/><path class="c4 thin dot" d="M220.3,277.3 L220.3,251.0"/><path class="c2" d="M465.5,66.7 L220.3,277.3"/><path class="c2" d="M220.3,251.0 L179.5,277.3"/></g><circle class="p1" cx="465.5" cy="66.7" r="4.2"/><circle class="p1" cx="220.3" cy="251.0" r="4.2"/><circle class="p2" cx="179.5" cy="277.3" r="3.6"/><circle class="p2" cx="220.3" cy="277.3" r="3.6"/><text class="lb a s halo" x="350.0" y="186.2" text-anchor="start">tangent at x₀</text><text class="lb b halo" x="404.5" y="103.7" text-anchor="end">y = x² − 2</text></svg></div><figcaption>Newton’s method: follow the tangent line down to the axis, go straight up to the curve, and repeat. Here f(x) = x² − 2, so the iterates home in on √2.</figcaption></figure>
 
 
 <h4 class="sub" id="s4-2-2"><span class="n">2</span>Worked Examples (Implemented in Calculus I, Lab 2)</h4>
 <ul>
-<li><strong>Example 3 (<span class="tex">\sqrt[5]{7}</span> via <span class="tex">g(x) = x^5 - 7</span>, <span class="tex">x_0 = 1</span>):</strong>
+<li><strong>Example 3 <span class="nb">(<span class="tex">\sqrt[5]{7}</span></span> via <span class="nb"><span class="tex">g(x) = x^5 - 7</span>,</span> <span class="nb"><span class="tex">x_0 = 1</span>):</span></strong>
 <div class="eq"><div class="tex display">x_{n+1} = x_n - \frac{x_n^5 - 7}{5x_n^4} = \frac{4x_n^5 + 7}{5x_n^4} \implies x_1 = \frac{11}{5} = 2.2</div></div>
 </li>
-<li><strong>Example 4 (<span class="tex">f(x) = x^3 - 5x^2 + 5x + 1</span>, <span class="tex">x_0 = 1</span>):</strong>
-With <span class="tex">f'(x) = 3x^2 - 10x + 5</span>:
+<li><strong>Example 4 <span class="nb">(<span class="tex">f(x) = x^3 - 5x^2 + 5x + 1</span>,</span> <span class="nb"><span class="tex">x_0 = 1</span>):</span></strong>
+With <span class="nb"><span class="tex">f'(x) = 3x^2 - 10x + 5</span>:</span>
 <div class="eq"><div class="tex display">x_1 = 1 - \frac{2}{-2} = 2, \qquad x_2 = 2 - \frac{-1}{-3} = \frac{5}{3} \approx 1.666667</div></div>
-</li><li><strong>Example 5 (<span class="tex">x^3 + 2 = \sin x</span>):</strong> Rewrite as <span class="tex">f(x) = x^3 - \sin x + 2 = 0</span>:</li></ul>
+</li><li><strong>Example 5 <span class="nb">(<span class="tex">x^3 + 2 = \sin x</span>):</span></strong> Rewrite as <span class="nb"><span class="tex">f(x) = x^3 - \sin x + 2 = 0</span>:</span></li></ul>
 <div class="eq"><div class="tex display">x_{n+1} = x_n - \frac{x_n^3 - \sin x_n + 2}{3x_n^2 - \cos x_n}</div></div>
 
 <h4 class="sub" id="s4-2-3"><span class="n">3</span>When Newton’s Method Fails</h4>
 <ol>
 <li>
-<p><strong>Horizontal tangent (<span class="tex">f'(x_n) = 0</span>):</strong> Division by zero; the tangent line is parallel to the <span class="tex">x</span>-axis and never intersects it.</p>
+<p><strong>Horizontal tangent <span class="nb">(<span class="tex">f'(x_n) = 0</span>):</span></strong> Division by zero; the tangent line is parallel to the <span class="nb"><span class="tex">x</span></span>-axis and never intersects it.</p>
 </li>
 <li>
-<p><strong>Oscillation:</strong> Iterates bounce forever in a 2-cycle (or <span class="tex">k</span>-cycle).</p>
+<p><strong>Oscillation:</strong> Iterates bounce forever in a 2-cycle (or <span class="nb"><span class="tex">k</span></span>-cycle).</p>
 </li>
 <li>
 <p><strong>Chaotic / Erratic behavior:</strong> Iterates wander without settling down. <em>(In the complex plane, the boundaries between basins of attraction of Newton’s Method form intricate fractals!)</em></p>
@@ -157,34 +157,34 @@ With <span class="tex">f'(x) = 3x^2 - 10x + 5</span>:
 
 <h4 class="sub" id="s4-3-1"><span class="n">1</span>Critical Points <span class="amp">&amp;</span> the Extreme Value Theorem</h4>
 <div class="box thm"><span class="tag">Extreme Value Theorem</span>
-<p>A continuous function <span class="tex">f</span> on a closed interval <span class="tex">[a, b]</span> attains both an <strong>absolute maximum</strong> and an <strong>absolute minimum</strong> on <span class="tex">[a, b]</span>.</p>
+<p>A continuous function <span class="nb"><span class="tex">f</span></span> on a closed interval <span class="nb"><span class="tex">[a, b]</span></span> attains both an <strong>absolute maximum</strong> and an <strong>absolute minimum</strong> on <span class="nb"><span class="tex">[a, b]</span>.</span></p>
 </div>
-<p>These extrema occur either at the <strong>endpoints</strong> <span class="tex">a, b</span> or at <strong>critical points</strong> <span class="tex">c \in (a, b)</span> where <span class="tex">f'(c) = 0</span> (horizontal tangent) or <span class="tex">f'(c)</span> is undefined (such as a <strong>cusp</strong>).</p>
+<p>These extrema occur either at the <strong>endpoints</strong> <span class="nb"><span class="tex">a, b</span></span> or at <strong>critical points</strong> <span class="nb"><span class="tex">c \in (a, b)</span></span> where <span class="nb"><span class="tex">f'(c) = 0</span></span> (horizontal tangent) or <span class="nb"><span class="tex">f'(c)</span></span> is undefined (such as a <strong>cusp</strong>).</p>
 <h4 class="sub" id="s4-3-2"><span class="n">2</span>The Second Derivative Test <span class="amp">&amp;</span> Inflection Points</h4>
-<p>Suppose <span class="tex">f'(c) = 0</span> and <span class="tex">f''(c)</span> exists:</p>
+<p>Suppose <span class="nb"><span class="tex">f'(c) = 0</span></span> and <span class="nb"><span class="tex">f''(c)</span></span> exists:</p>
 <ul>
 <li>
-<p>If <strong><span class="tex">f''(c) \gt 0</span></strong> (concave up — “happy face” <span class="tex">\smile</span>): <span class="tex">f(c)</span> is a <strong>relative minimum</strong>.</p>
+<p>If <strong><span class="nb"><span class="tex">f''(c) \gt 0</span></span></strong> (concave up — “happy face” <span class="nb"><span class="tex">\smile</span>):</span> <span class="nb"><span class="tex">f(c)</span></span> is a <strong>relative minimum</strong>.</p>
 </li>
 <li>
-<p>If <strong><span class="tex">f''(c) \lt 0</span></strong> (concave down — “frown” <span class="tex">\frown</span>): <span class="tex">f(c)</span> is a <strong>relative maximum</strong>.</p>
+<p>If <strong><span class="nb"><span class="tex">f''(c) \lt 0</span></span></strong> (concave down — “frown” <span class="nb"><span class="tex">\frown</span>):</span> <span class="nb"><span class="tex">f(c)</span></span> is a <strong>relative maximum</strong>.</p>
 </li>
 </ul>
-<p>Points where concavity switches from up to down (or vice versa, where <span class="tex">f''(x) = 0</span> and changes sign) are <strong>inflection points</strong>—the exact places where tangent slopes reach local extrema (e.g., for <span class="tex">f(x) = \sin x</span>, inflection points occur at <span class="tex">x = k\pi</span>, where slope is <span class="tex">\pm 1</span>).</p>
+<p>Points where concavity switches from up to down (or vice versa, where <span class="nb"><span class="tex">f''(x) = 0</span></span> and changes sign) are <strong>inflection points</strong>—the exact places where tangent slopes reach local extrema (e.g., for <span class="nb"><span class="tex">f(x) = \sin x</span>,</span> inflection points occur at <span class="nb"><span class="tex">x = k\pi</span>,</span> where slope is <span class="nb"><span class="tex">\pm 1</span>).</span></p>
 
 <h4 class="sub" id="s4-3-3"><span class="n">3</span>Classic Optimization Examples (from Original Notes)</h4>
 <ol>
-<li><strong>Shortest Distance from <span class="tex">(1, 2)</span> to <span class="tex">y = 3x - 5</span>:</strong>
-Minimize squared distance <span class="tex">D^2(x) = (x - 1)^2 + (3x - 7)^2</span>:</li>
+<li><strong>Shortest Distance from <span class="nb"><span class="tex">(1, 2)</span></span> to <span class="nb"><span class="tex">y = 3x - 5</span>:</span></strong>
+Minimize squared distance <span class="tex">D^2(x) = (x - 1)^2 + (3x - 7)^2:</span></li>
 </ol>
 <div class="eq"><div class="tex display">\frac{d(D^2)}{dx} = 2(x - 1) + 6(3x - 7) = 20x - 44 = 0 \implies x = \frac{11}{5}</div></div>
-<p>Minimum distance: <span class="tex">D = \dfrac{4}{\sqrt{10}} = \dfrac{2\sqrt{10}}{5} \approx 1.2649</span>.</p>
+<p>Minimum distance: <span class="tex">D = \dfrac{4}{\sqrt{10}} = \dfrac{2\sqrt{10}}{5} \approx 1.2649.</span></p>
 <ol start="2">
 <li><strong>Rectangular Fence with Fixed Budget ($2,400):</strong>
-Three sides cost <span class="tex">\$8/\text{ft}</span> and the fourth costs <span class="tex">\$12/\text{ft}</span>. Let <span class="tex">x</span> be the length of the <span class="tex">\$12</span> side (and its opposite <span class="tex">\$8</span> side), and <span class="tex">y</span> be the other two sides:</li>
+Three sides cost <span class="nb"><span class="tex">\$8/\text{ft}</span></span> and the fourth costs <span class="nb"><span class="tex">\$12/\text{ft}</span>.</span> Let <span class="nb"><span class="tex">x</span></span> be the length of the <span class="nb"><span class="tex">\$12</span></span> side (and its opposite <span class="nb"><span class="tex">\$8</span></span> side), and <span class="nb"><span class="tex">y</span></span> be the other two sides:</li>
 </ol>
 <div class="eq"><div class="tex display">\text{Cost} = (12 + 8)x + (8 + 8)y = 20x + 16y = 2400 \implies y = 150 - \frac{5}{4}x</div></div>
-<p>Maximize area <span class="tex">A(x) = xy = 150x - \frac{5}{4}x^2</span>:</p>
+<p>Maximize area <span class="nb"><span class="tex">A(x) = xy = 150x - \frac{5}{4}x^2</span>:</span></p>
 <div class="eq"><div class="tex display">A'(x) = 150 - \frac{5}{2}x = 0 \implies x = 60\text{ ft},\quad y = 75\text{ ft},\quad A_{\max} = 4{,}500\text{ ft}^2</div></div>
 <p class="aside"><em>(Explore constrained optimization and 1D Gradient Descent in Python using <strong>Calculus I, Lab 3</strong>.)</em></p>
 <figure data-live="c1-closest-point"><div class="board plot wide" data-fig="c1-closest-point"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" class="cfig" data-fig="c1-closest-point"><title>The line y = 3x, the point P = (1, 7), and the perpendicular segment from P to the nearest point Q on the line.</title><defs><marker id="ah-c1-closest-point-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#2A3FA6"/></marker><marker id="ah-c1-closest-point-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#8F5212"/></marker><marker id="ah-c1-closest-point-k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#121318"/></marker><marker id="ah-c1-closest-point-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#7983C2"/></marker><marker id="ah-c1-closest-point-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#5A5D66"/></marker><clipPath id="cl-c1-closest-point"><rect x="28" y="8" width="522" height="368"/></clipPath></defs><rect class="bg" width="560" height="400" rx="4"/><g clip-path="url(#cl-c1-closest-point)"></g><path class="ax" d="M34.0,346.8 L544.0,346.8" marker-end="url(#ah-c1-closest-point-g)"/><path class="ax" d="M207.7,370.0 L207.7,14.0" marker-end="url(#ah-c1-closest-point-g)"/><path class="ax" d="M246.4,342.8 v8"/><text class="tl" x="246.4" y="365.8" text-anchor="middle">1</text><path class="ax" d="M285.1,342.8 v8"/><text class="tl" x="285.1" y="365.8" text-anchor="middle">2</text><path class="ax" d="M323.8,342.8 v8"/><text class="tl" x="323.8" y="365.8" text-anchor="middle">3</text><path class="ax" d="M362.5,342.8 v8"/><text class="tl" x="362.5" y="365.8" text-anchor="middle">4</text><path class="ax" d="M401.2,342.8 v8"/><text class="tl" x="401.2" y="365.8" text-anchor="middle">5</text><path class="ax" d="M203.7,269.4 h8"/><text class="tl" x="198.7" y="273.9" text-anchor="end">2</text><path class="ax" d="M203.7,192.0 h8"/><text class="tl" x="198.7" y="196.5" text-anchor="end">4</text><path class="ax" d="M203.7,114.6 h8"/><text class="tl" x="198.7" y="119.1" text-anchor="end">6</text><path class="ax" d="M203.7,37.2 h8"/><text class="tl" x="198.7" y="41.7" text-anchor="end">8</text><text class="lb s g" x="540.0" y="337.8" text-anchor="end">x</text><text class="lb s g" x="216.7" y="26.0">y</text><g clip-path="url(#cl-c1-closest-point)"><path class="c1" d="M200.0,370.0 L318.8,14.0"/><path class="c2 dash" d="M246.4,75.9 L292.9,91.4"/><path class="c4 thin" d="M289.2,102.4 L278.2,98.7 L281.9,87.7"/></g><circle class="p2" cx="246.4" cy="75.9" r="4.2"/><circle class="p1" cx="292.9" cy="91.4" r="4.2"/><text class="lb a halo" x="236.4" y="69.9" text-anchor="end">P (1, 7)</text><text class="lb b halo" x="304.9" y="97.4" text-anchor="start">Q (11/5, 33/5)</text><text class="lb b halo" x="266.2" y="215.5" text-anchor="start">y = 3x</text></svg></div><figcaption>The closest point on a line: minimizing the squared distance from P = (1, 7) to the line y = 3x picks out the foot of the perpendicular, Q = (11/5, 33/5).</figcaption></figure>
@@ -198,21 +198,21 @@ Three sides cost <span class="tex">\$8/\text{ft}</span> and the fourth costs <sp
 <div class="sec-no">§ 4.4</div>
 <h2>Related Rates</h2>
 
-<p>There are no new calculus concepts in <strong>Related Rates</strong>—it is simply <strong>implicit differentiation with respect to time <span class="tex">t</span></strong> applied to geometric or physical equations linking two or more time-varying quantities.</p>
+<p>There are no new calculus concepts in <strong>Related Rates</strong>—it is simply <strong>implicit differentiation with respect to time <span class="nb"><span class="tex">t</span></span></strong> applied to geometric or physical equations linking two or more time-varying quantities.</p>
 <div class="box"><span class="tag">Strategy</span>
-<p>(1) Draw a diagram and label time-varying quantities. (2) Write an equation relating them. (3) Differentiate implicitly with respect to <span class="tex">t</span>. (4) <strong>Only after differentiating</strong>, plug in the instantaneous values and solve for the unknown rate.</p>
+<p>(1) Draw a diagram and label time-varying quantities. (2) Write an equation relating them. (3) Differentiate implicitly with respect to <span class="nb"><span class="tex">t</span>.</span> (4) <strong>Only after differentiating</strong>, plug in the instantaneous values and solve for the unknown rate.</p>
 </div>
 
 <h4 class="sub">Worked Examples (from Original Lecture Notes)</h4>
 <ol>
-<li><strong>Abstract Equation (Example 1):</strong> <span class="tex">A^2 = B^4 - C^3</span>. At an instant when <span class="tex">A = 2,\ B = 3,\ \frac{dB}{dt} = 5,\ C = -4,\ \frac{dC}{dt} = 7</span>:
+<li><strong>Abstract Equation (Example 1):</strong> <span class="nb"><span class="tex">A^2 = B^4 - C^3</span>.</span> At an instant when <span class="tex">A = 2,\ B = 3,\ \frac{dB}{dt} = 5,\ C = -4,\ \frac{dC}{dt} = 7:</span>
 <div class="eq"><div class="tex display">\begin{aligned}
 &amp; 2A\frac{dA}{dt} = 4B^3\frac{dB}{dt} - 3C^2\frac{dC}{dt} \\
 &amp;\implies 4\frac{dA}{dt} = 4(27)(5) - 3(16)(7) = 540 - 336 = 204 \\
 &amp;\implies \frac{dA}{dt} = 51
 \end{aligned}</div></div>
 </li>
-<li><strong>Expanding Cylinder Volume (Example 2):</strong> A right circular cylinder has <span class="tex">\frac{dr}{dt} = 5\text{ cm/s}</span> and <span class="tex">\frac{dh}{dt} = -8\text{ cm/s}</span>. When <span class="tex">r = 23\text{ cm}</span> and <span class="tex">h = 32\text{ cm}</span>:
+<li><strong>Expanding Cylinder Volume (Example 2):</strong> A right circular cylinder has <span class="nb"><span class="tex">\frac{dr}{dt} = 5\text{ cm/s}</span></span> and <span class="nb"><span class="tex">\frac{dh}{dt} = -8\text{ cm/s}</span>.</span> When <span class="nb"><span class="tex">r = 23\text{ cm}</span></span> and <span class="nb"><span class="tex">h = 32\text{ cm}</span>:</span>
 <div class="eq"><div class="tex display">\begin{aligned}
 &amp; V = \pi r^2 h \\
 &amp;\implies \frac{dV}{dt} = \pi\left(2rh\frac{dr}{dt} + r^2\frac{dh}{dt}\right) \\
@@ -220,14 +220,14 @@ Three sides cost <span class="tex">\$8/\text{ft}</span> and the fourth costs <sp
 &amp;\qquad = 3128\pi \\
 &amp;\qquad \approx 9{,}826.90\text{ cm}^3/\text{s}
 \end{aligned}</div></div>
-</li><li><strong>Expanding Cylinder Surface Area (Example 3):</strong> For the same cylinder (<span class="tex">A = 2\pi r^2 + 2\pi rh</span>):
+</li><li><strong>Expanding Cylinder Surface Area (Example 3):</strong> For the same cylinder <span class="nb">(<span class="tex">A = 2\pi r^2 + 2\pi rh</span>):</span>
 <div class="eq"><div class="tex display">\begin{aligned}
 \frac{dA}{dt} &amp;= 2\pi\left(2r\frac{dr}{dt} + h\frac{dr}{dt} + r\frac{dh}{dt}\right) \\
 &amp;= 2\pi\big(2(23)(5) + 32(5) + 23(-8)\big) \\
 &amp;= 412\pi \\
 &amp;\approx 1{,}294.34\text{ cm}^2/\text{s}
 \end{aligned}</div></div>
-</li><li><strong>Changing Right Triangle (Example 4):</strong> Legs <span class="tex">L, S</span> change at <span class="tex">\frac{dL}{dt} = 3\text{ m/s}</span> and <span class="tex">\frac{dS}{dt} = -2\text{ m/s}</span>. When <span class="tex">L = 10\text{ m}</span> and <span class="tex">S = 12\text{ m}</span> (<span class="tex">H = \sqrt{244}</span>):
+</li><li><strong>Changing Right Triangle (Example 4):</strong> Legs <span class="nb"><span class="tex">L, S</span></span> change at <span class="nb"><span class="tex">\frac{dL}{dt} = 3\text{ m/s}</span></span> and <span class="nb"><span class="tex">\frac{dS}{dt} = -2\text{ m/s}</span>.</span> When <span class="nb"><span class="tex">L = 10\text{ m}</span></span> and <span class="nb"><span class="tex">S = 12\text{ m}</span></span> <span class="nb">(<span class="tex">H = \sqrt{244}</span>):</span>
 <div class="eq"><div class="tex display">\begin{aligned}
 &amp; H^2 = L^2 + S^2 \\
 &amp;\implies \frac{dH}{dt} = \frac{L\frac{dL}{dt} + S\frac{dS}{dt}}{H} \\
@@ -235,9 +235,9 @@ Three sides cost <span class="tex">\$8/\text{ft}</span> and the fourth costs <sp
 &amp;\qquad = \frac{6}{\sqrt{244}} \\
 &amp;\qquad \approx 0.3841\text{ m/s}
 \end{aligned}</div></div>
-</li><li><strong>Conical Sand Pile (Example 5):</strong> Sand pours at <span class="tex">\frac{dV}{dt} = 6\text{ m}^3/\text{s}</span> into a cone whose side makes a <span class="tex">60^\circ</span> angle with the base (<span class="tex">\tan 60^\circ = \frac{h}{r} = \sqrt{3} \implies r = \frac{h}{\sqrt{3}}</span>). Find <span class="tex">\frac{dh}{dt}</span> when <span class="tex">V = 180\text{ m}^3</span>.</li></ol>
+</li><li><strong>Conical Sand Pile (Example 5):</strong> Sand pours at <span class="nb"><span class="tex">\frac{dV}{dt} = 6\text{ m}^3/\text{s}</span></span> into a cone whose side makes a <span class="nb"><span class="tex">60^\circ</span></span> angle with the base <span class="nb">(<span class="tex">\tan 60^\circ = \frac{h}{r} = \sqrt{3} \implies r = \frac{h}{\sqrt{3}}</span>).</span> Find <span class="nb"><span class="tex">\frac{dh}{dt}</span></span> when <span class="nb"><span class="tex">V = 180\text{ m}^3</span>.</span></li></ol>
 <div class="eq"><div class="tex display">V = \frac{1}{3}\pi r^2 h = \frac{\pi h^3}{9} \implies \frac{dV}{dt} = \frac{\pi h^2}{3}\frac{dh}{dt}</div></div>
-<p>When <span class="tex">V = 180</span>, <span class="tex">h = \left(\frac{1620}{\pi}\right)^{1/3} \approx 8.019\text{ m}</span>, giving:</p>
+<p>When <span class="nb"><span class="tex">V = 180</span>,</span> <span class="tex">h = \left(\frac{1620}{\pi}\right)^{1/3} \approx 8.019\text{ m},</span> giving:</p>
 <div class="eq"><div class="tex display">\frac{dh}{dt} = \frac{18}{\pi h^2} \approx 0.0891\text{ m/s} \approx 8.91\text{ cm/s}</div></div>
 
 </div>
@@ -255,7 +255,7 @@ Three sides cost <span class="tex">\$8/\text{ft}</span> and the fourth costs <sp
 <p>Compute symbolic derivatives and linearizations (tangent lines) using <code>SymPy</code>.</p>
 </li>
 <li>
-<p>Implement <strong>Newton’s Method</strong> <span class="tex">x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}</span> from scratch and visualize its tangent-line iterations.</p>
+<p>Implement <strong>Newton’s Method</strong> <span class="nb"><span class="tex">x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}</span></span> from scratch and visualize its tangent-line iterations.</p>
 </li>
 <li>
 <p>Perform implicit differentiation symbolically with <code>SymPy</code> on the Folium of Descartes.</p>
@@ -265,13 +265,13 @@ Three sides cost <span class="tex">\$8/\text{ft}</span> and the fourth costs <sp
 <details class="pylab">
 <summary><span class="badge">Optional · Python</span><span class="t">Exercise 1: Symbolic Differentiation &amp; Linearization</span></summary>
 <div class="pybody">
-<p>Given <span class="tex">f(x) = x^3 - 2x - 5</span>:</p>
+<p>Given <span class="nb"><span class="tex">f(x) = x^3 - 2x - 5</span>:</span></p>
 <ol>
 <li>
-<p>Compute <span class="tex">f'(x)</span> using <code>sp.diff</code>.</p>
+<p>Compute <span class="nb"><span class="tex">f'(x)</span></span> using <code>sp.diff</code>.</p>
 </li>
 <li>
-<p>Construct the linearization (tangent line) <span class="tex">L(x) = f(a) + f'(a)(x - a)</span> at <span class="tex">a = 2</span>.</p>
+<p>Construct the linearization (tangent line) <span class="tex">L(x) = f(a) + f'(a)(x - a)</span> at <span class="nb"><span class="tex">a = 2</span>.</span></p>
 </li>
 </ol>
 
@@ -303,10 +303,10 @@ L(x) at a=2: 10*x - 21</div>
 <div class="pybody">
 <ol>
 <li>
-<p>Implement <code>newtons_method(f, f_prime, x0, tol=1e-10, max_iter=20)</code> returning the list of iterates <code>[x0, x1, ...]</code>, and find the real root of <span class="tex">f(x) = x^3 - 2x - 5 = 0</span> starting from <span class="tex">x_0 = 3.0</span>.</p>
+<p>Implement <code>newtons_method(f, f_prime, x0, tol=1e-10, max_iter=20)</code> returning the list of iterates <code>[x0, x1, ...]</code>, and find the real root of <span class="nb"><span class="tex">f(x) = x^3 - 2x - 5 = 0</span></span> starting from <span class="nb"><span class="tex">x_0 = 3.0</span>.</span></p>
 </li>
 <li>
-<p>Plot <span class="tex">f(x)</span> on <span class="tex">[1, 3.5]</span> together with the first three Newton tangent lines showing rapid quadratic convergence.</p>
+<p>Plot <span class="nb"><span class="tex">f(x)</span></span> on <span class="nb"><span class="tex">[1, 3.5]</span></span> together with the first three Newton tangent lines showing rapid quadratic convergence.</p>
 </li>
 </ol>
 
@@ -366,7 +366,7 @@ Iter 6: x = 2.094551481542 | f(x) = -8.88e-16</div>
 <details class="pylab">
 <summary><span class="badge">Optional · Python</span><span class="t">Exercise 3: Implicit Differentiation (<code>sp.idiff</code>)</span></summary>
 <div class="pybody">
-<p>For the Folium of Descartes <span class="tex">x^3 + y^3 - 6xy = 0</span>, compute <span class="tex">\frac{dy}{dx}</span> symbolically using <code>sp.idiff</code> and evaluate the slope at the point <span class="tex">(3, 3)</span>.</p>
+<p>For the Folium of Descartes <span class="nb"><span class="tex">x^3 + y^3 - 6xy = 0</span>,</span> compute <span class="nb"><span class="tex">\frac{dy}{dx}</span></span> symbolically using <code>sp.idiff</code> and evaluate the slope at the point <span class="nb"><span class="tex">(3, 3)</span>.</span></p>
 
 <div class="code">
   <div class="code-bar"><span class="fname"><b>lab2</b> — exercise 3</span><button class="copy" type="button">Copy</button></div>
@@ -403,9 +403,9 @@ assert slope_at_3_3 == -1</code></pre><div class="out"><span class="lbl">Output<
 <details class="pylab">
 <summary><span class="badge">Optional · Python</span><span class="t">Exercise 1: Constrained Optimization (Open-Top Cylinder)</span></summary>
 <div class="pybody">
-<p>Find the radius <span class="tex">r</span> and height <span class="tex">h</span> of an open-top cylindrical can with fixed volume <span class="tex">V = \pi r^2 h = 1000\text{ cm}^3</span> that minimizes total surface area:</p>
+<p>Find the radius <span class="nb"><span class="tex">r</span></span> and height <span class="nb"><span class="tex">h</span></span> of an open-top cylindrical can with fixed volume <span class="nb"><span class="tex">V = \pi r^2 h = 1000\text{ cm}^3</span></span> that minimizes total surface area:</p>
 <div class="eq"><div class="tex display">A(r) = \pi r^2 + 2\pi r h = \pi r^2 + \frac{2000}{r}</div></div>
-<p>Solve symbolically with <code>SymPy</code>, verify numerically with <code>scipy.optimize.minimize_scalar</code>, and plot <span class="tex">A(r)</span>.</p>
+<p>Solve symbolically with <code>SymPy</code>, verify numerically with <code>scipy.optimize.minimize_scalar</code>, and plot <span class="nb"><span class="tex">A(r)</span>.</span></p>
 
 <div class="code">
   <div class="code-bar"><span class="fname"><b>lab3</b> — setup: run this first</span><button class="copy" type="button">Copy</button></div>
@@ -449,13 +449,13 @@ Optimal height h_opt = 6.827841 cm (Notice h_opt == r_opt!)</div>
 <details class="pylab">
 <summary><span class="badge">Optional · Python</span><span class="t">Exercise 2: Curve Sketching (Critical Points &amp; Inflection Points)</span></summary>
 <div class="pybody">
-<p>For <span class="tex">g(x) = x^4 - 4x^3 + 10</span>:</p>
+<p>For <span class="nb"><span class="tex">g(x) = x^4 - 4x^3 + 10</span>:</span></p>
 <ol>
 <li>
-<p>Find all critical points (<span class="tex">g'(x) = 0</span>) and inflection points (<span class="tex">g''(x) = 0</span>) using <code>SymPy</code>.</p>
+<p>Find all critical points <span class="nb">(<span class="tex">g'(x) = 0</span>)</span> and inflection points <span class="nb">(<span class="tex">g''(x) = 0</span>)</span> using <code>SymPy</code>.</p>
 </li>
 <li>
-<p>Plot <span class="tex">g(x)</span> on <span class="tex">[-1.5, 4.5]</span> and annotate the local minimum and inflection points.</p>
+<p>Plot <span class="nb"><span class="tex">g(x)</span></span> on <span class="nb"><span class="tex">[-1.5, 4.5]</span></span> and annotate the local minimum and inflection points.</p>
 </li>
 </ol>
 
@@ -486,7 +486,7 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Critical 
 <details class="pylab">
 <summary><span class="badge">Optional · Python</span><span class="t">Exercise 3: Calculus in Machine Learning — 1D Gradient Descent</span></summary>
 <div class="pybody">
-<p>Minimize the quadratic loss function <span class="tex">L(w) = (w - 3)^2 + 2</span> starting from <span class="tex">w_0 = 0</span> using gradient descent <span class="tex">w_{k+1} = w_k - \eta L'(w_k)</span> with learning rate <span class="tex">\eta = 0.1</span> for <span class="tex">40</span> steps.</p>
+<p>Minimize the quadratic loss function <span class="nb"><span class="tex">L(w) = (w - 3)^2 + 2</span></span> starting from <span class="nb"><span class="tex">w_0 = 0</span></span> using gradient descent <span class="nb"><span class="tex">w_{k+1} = w_k - \eta L'(w_k)</span></span> with learning rate <span class="nb"><span class="tex">\eta = 0.1</span></span> for <span class="nb"><span class="tex">40</span></span> steps.</p>
 
 <div class="code">
   <div class="code-bar"><span class="fname"><b>lab3</b> — exercise 3</span><button class="copy" type="button">Copy</button></div>
@@ -533,60 +533,60 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
 
 <div class="prob" id="ex1">
   <div class="prob-head"><span class="pn">Exercise 1</span></div>
-  <div class="prob-body"><p>Find the linearization of <span class="tex">f(x) = x^4 - 2x^3 + 5x + 3</span> at <span class="tex">a = 1</span>.</p>
+  <div class="prob-body"><p>Find the linearization of <span class="nb"><span class="tex">f(x) = x^4 - 2x^3 + 5x + 3</span></span> at <span class="nb"><span class="tex">a = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(1) = 7</span>, <span class="tex">f'(x) = 4x^3 - 6x^2 + 5 \implies f'(1) = 3</span>. Thus <span class="tex">L(x) = 7 + 3(x - 1) = 3x + 4</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">f(1) = 7</span>,</span> <span class="tex">f'(x) = 4x^3 - 6x^2 + 5 \implies f'(1) = 3.</span> Thus <span class="tex">L(x) = 7 + 3(x - 1) = 3x + 4.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex2">
   <div class="prob-head"><span class="pn">Exercise 2</span></div>
-  <div class="prob-body"><p><em>(Continuation of #1)</em> Find the absolute error <span class="tex">|f(1.1) - L(1.1)|</span>.</p>
+  <div class="prob-body"><p><em>(Continuation of #1)</em> Find the absolute error <span class="nb"><span class="tex">|f(1.1) - L(1.1)|</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">L(1.1) = 7.3</span>, <span class="tex">f(1.1) = 7.3021 \implies |f(1.1) - L(1.1)| = 0.0021</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">L(1.1) = 7.3</span>,</span> <span class="tex">f(1.1) = 7.3021 \implies |f(1.1) - L(1.1)| = 0.0021.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex3">
   <div class="prob-head"><span class="pn">Exercise 3</span></div>
-  <div class="prob-body"><p>Find the linearization of <span class="tex">g(x) = x^2\sin(\pi x/2)</span> at <span class="tex">a = 1</span>.</p>
+  <div class="prob-body"><p>Find the linearization of <span class="nb"><span class="tex">g(x) = x^2\sin(\pi x/2)</span></span> at <span class="nb"><span class="tex">a = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">g(1) = 1</span>, <span class="tex">g'(1) = 2(1)(1) + 1^2(\frac{\pi}{2})(0) = 2 \implies L(x) = 2x - 1</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">g(1) = 1</span>,</span> <span class="tex">g'(1) = 2(1)(1) + 1^2(\frac{\pi}{2})(0) = 2 \implies L(x) = 2x - 1.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex4">
   <div class="prob-head"><span class="pn">Exercise 4</span></div>
-  <div class="prob-body"><p>Find the linearization of <span class="tex">s(x) = \sin x</span> at <span class="tex">a = 0</span>.</p>
+  <div class="prob-body"><p>Find the linearization of <span class="nb"><span class="tex">s(x) = \sin x</span></span> at <span class="nb"><span class="tex">a = 0</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">s(0) = 0,\ s'(0) = 1 \implies L(x) = x</span>.</p>
+    <div class="sol"><p><span class="tex">s(0) = 0,\ s'(0) = 1 \implies L(x) = x.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex5">
   <div class="prob-head"><span class="pn">Exercise 5</span></div>
-  <div class="prob-body"><p>Find the linearization of <span class="tex">f(x) = \sin(\pi/x)</span> at <span class="tex">a = 1</span>.</p>
+  <div class="prob-body"><p>Find the linearization of <span class="nb"><span class="tex">f(x) = \sin(\pi/x)</span></span> at <span class="nb"><span class="tex">a = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(1) = 0,\ f'(x) = -\frac{\pi}{x^2}\cos(\pi/x) \implies f'(1) = \pi \implies L(x) = \pi(x - 1) = \pi x - \pi</span>.</p>
+    <div class="sol"><p><span class="tex">f(1) = 0,\ f'(x) = -\frac{\pi}{x^2}\cos(\pi/x) \implies f'(1) = \pi \implies L(x) = \pi(x - 1) = \pi x - \pi.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex6">
   <div class="prob-head"><span class="pn">Exercise 6</span></div>
-  <div class="prob-body"><p>Find the linearization of <span class="tex">h(x) = \tan(-4\pi/x^2)</span> at <span class="tex">a = 4</span>.</p>
+  <div class="prob-body"><p>Find the linearization of <span class="nb"><span class="tex">h(x) = \tan(-4\pi/x^2)</span></span> at <span class="nb"><span class="tex">a = 4</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">h(4) = \tan(-\pi/4) = -1</span>, <span class="tex">h'(x) = \sec^2(-4\pi/x^2)\cdot\frac{8\pi}{x^3} \implies h'(4) = 2\cdot\frac{\pi}{8} = \frac{\pi}{4}</span>. Thus <span class="tex">L(x) = -1 + \frac{\pi}{4}(x - 4)</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">h(4) = \tan(-\pi/4) = -1</span>,</span> <span class="tex">h'(x) = \sec^2(-4\pi/x^2)\cdot\frac{8\pi}{x^3} \implies h'(4) = 2\cdot\frac{\pi}{8} = \frac{\pi}{4}.</span> Thus <span class="nb"><span class="tex">L(x) = -1 + \frac{\pi}{4}(x - 4)</span>.</span></p>
 </div>
   </details>
 </div>
@@ -598,91 +598,91 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
 
 <div class="prob" id="ex7">
   <div class="prob-head"><span class="pn">Exercise 7</span></div>
-  <div class="prob-body"><p>For <span class="tex">f(x) = x^5 - 3x^2 + 1</span> with <span class="tex">x_0 = -1</span>, compute <span class="tex">x_1</span>.</p>
+  <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^5 - 3x^2 + 1</span></span> with <span class="nb"><span class="tex">x_0 = -1</span>,</span> compute <span class="nb"><span class="tex">x_1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(-1) = -3,\ f'(-1) = 11 \implies x_1 = -1 - \frac{-3}{11} = -\dfrac{8}{11}</span>.</p>
+    <div class="sol"><p><span class="tex">f(-1) = -3,\ f'(-1) = 11 \implies x_1 = -1 - \frac{-3}{11} = -\dfrac{8}{11}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex8">
   <div class="prob-head"><span class="pn">Exercise 8</span></div>
-  <div class="prob-body"><p>For <span class="tex">f(x) = x^7 - 2x + 1</span> with <span class="tex">x_0 = 0</span>, compute <span class="tex">x_1</span>.</p>
+  <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^7 - 2x + 1</span></span> with <span class="nb"><span class="tex">x_0 = 0</span>,</span> compute <span class="nb"><span class="tex">x_1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(0) = 1,\ f'(0) = -2 \implies x_1 = 0 - \frac{1}{-2} = \dfrac{1}{2}</span>.</p>
+    <div class="sol"><p><span class="tex">f(0) = 1,\ f'(0) = -2 \implies x_1 = 0 - \frac{1}{-2} = \dfrac{1}{2}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex9">
   <div class="prob-head"><span class="pn">Exercise 9</span></div>
-  <div class="prob-body"><p>For <span class="tex">f(x) = x^6 + 2x^2 - x - 1</span> with <span class="tex">x_0 = 1</span>, compute <span class="tex">x_1</span>.</p>
+  <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^6 + 2x^2 - x - 1</span></span> with <span class="nb"><span class="tex">x_0 = 1</span>,</span> compute <span class="nb"><span class="tex">x_1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(1) = 1,\ f'(1) = 9 \implies x_1 = 1 - \frac{1}{9} = \dfrac{8}{9}</span>.</p>
+    <div class="sol"><p><span class="tex">f(1) = 1,\ f'(1) = 9 \implies x_1 = 1 - \frac{1}{9} = \dfrac{8}{9}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex10">
   <div class="prob-head"><span class="pn">Exercise 10</span></div>
-  <div class="prob-body"><p>For <span class="tex">f(x) = x^7 - \sin(\pi x)</span> with <span class="tex">x_0 = 1</span>, compute <span class="tex">x_1</span> (exact).</p>
+  <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^7 - \sin(\pi x)</span></span> with <span class="nb"><span class="tex">x_0 = 1</span>,</span> compute <span class="nb"><span class="tex">x_1</span></span> (exact).</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(1) = 1,\ f'(1) = 7 + \pi \implies x_1 = 1 - \dfrac{1}{7 + \pi}</span>.</p>
+    <div class="sol"><p><span class="tex">f(1) = 1,\ f'(1) = 7 + \pi \implies x_1 = 1 - \dfrac{1}{7 + \pi}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex11">
   <div class="prob-head"><span class="pn">Exercise 11</span></div>
-  <div class="prob-body"><p>For <span class="tex">f(x) = \cos(\pi x) - 2x^3</span> with <span class="tex">x_0 = 1/2</span>, compute <span class="tex">x_1</span> (exact).</p>
+  <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = \cos(\pi x) - 2x^3</span></span> with <span class="nb"><span class="tex">x_0 = 1/2</span>,</span> compute <span class="nb"><span class="tex">x_1</span></span> (exact).</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(1/2) = -1/4,\ f'(1/2) = -\pi - 3/2 \implies x_1 = \dfrac{1}{2} - \dfrac{1}{4\pi + 6}</span>.</p>
+    <div class="sol"><p><span class="tex">f(1/2) = -1/4,\ f'(1/2) = -\pi - 3/2 \implies x_1 = \dfrac{1}{2} - \dfrac{1}{4\pi + 6}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex12">
   <div class="prob-head"><span class="pn">Exercise 12</span></div>
-  <div class="prob-body"><p>For <span class="tex">f(x) = x^3 - 10</span> with <span class="tex">x_0 = 2</span>, compute <span class="tex">x_2</span> and its distance from <span class="tex">\sqrt[3]{10}</span>.</p>
+  <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^3 - 10</span></span> with <span class="nb"><span class="tex">x_0 = 2</span>,</span> compute <span class="nb"><span class="tex">x_2</span></span> and its distance from <span class="nb"><span class="tex">\sqrt[3]{10}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">x_1 = 2 - \frac{-2}{12} = \frac{13}{6}</span>; <span class="tex">x_2 = \dfrac{3277}{1521} \approx 2.154504</span>. Error <span class="tex">|x_2 - 10^{1/3}| \approx 0.000069</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">x_1 = 2 - \frac{-2}{12} = \frac{13}{6}</span>;</span> <span class="nb"><span class="tex">x_2 = \dfrac{3277}{1521} \approx 2.154504</span>.</span> Error <span class="tex">|x_2 - 10^{1/3}| \approx 0.000069.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex13">
   <div class="prob-head"><span class="pn">Exercise 13</span></div>
-  <div class="prob-body"><p>For <span class="tex">f(x) = x^4 - 5</span> with <span class="tex">x_0 = 1</span>, compute <span class="tex">x_2</span> and its distance from <span class="tex">\sqrt[4]{5}</span>.</p>
+  <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^4 - 5</span></span> with <span class="nb"><span class="tex">x_0 = 1</span>,</span> compute <span class="nb"><span class="tex">x_2</span></span> and its distance from <span class="nb"><span class="tex">\sqrt[4]{5}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">x_1 = 2</span>; <span class="tex">x_2 = \dfrac{53}{32} = 1.65625</span>. Error <span class="tex">|x_2 - 5^{1/4}| \approx 0.1609</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">x_1 = 2</span>;</span> <span class="nb"><span class="tex">x_2 = \dfrac{53}{32} = 1.65625</span>.</span> Error <span class="nb"><span class="tex">|x_2 - 5^{1/4}| \approx 0.1609</span>.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex14">
   <div class="prob-head"><span class="pn">Exercise 14</span></div>
-  <div class="prob-body"><p>Let <span class="tex">F(x) = x - \dfrac{f(x)}{f'(x)}</span> be the Newton transform of <span class="tex">f</span>:</p>
+  <div class="prob-body"><p>Let <span class="nb"><span class="tex">F(x) = x - \dfrac{f(x)}{f'(x)}</span></span> be the Newton transform of <span class="nb"><span class="tex">f</span>:</span></p>
 <ul class="parts">
 <li>
-<p>(a) If <span class="tex">f(7) = 30</span> and <span class="tex">f'(7) = 6</span>, find <span class="tex">F(7)</span>.</p>
+<p>(a) If <span class="nb"><span class="tex">f(7) = 30</span></span> and <span class="nb"><span class="tex">f'(7) = 6</span>,</span> find <span class="nb"><span class="tex">F(7)</span>.</span></p>
 </li>
 <li>
-<p>(b) If <span class="tex">f(1) = -2</span> and <span class="tex">F(1) = 3</span>, find <span class="tex">f'(1)</span>.</p>
+<p>(b) If <span class="nb"><span class="tex">f(1) = -2</span></span> and <span class="nb"><span class="tex">F(1) = 3</span>,</span> find <span class="nb"><span class="tex">f'(1)</span>.</span></p>
 </li>
 <li>
-<p>(c) If <span class="tex">f'(-3) = 11</span> and <span class="tex">F(-3) = 20</span>, find <span class="tex">f(-3)</span>.</p>
+<p>(c) If <span class="nb"><span class="tex">f'(-3) = 11</span></span> and <span class="nb"><span class="tex">F(-3) = 20</span>,</span> find <span class="nb"><span class="tex">f(-3)</span>.</span></p>
 </li>
 </ul>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="tex">F(7) = 7 - \frac{30}{6} = 2</span>. (b) <span class="tex">3 = 1 - \frac{-2}{f'(1)} \implies f'(1) = 1</span>. (c) <span class="tex">20 = -3 - \frac{f(-3)}{11} \implies f(-3) = -253</span>.</p>
+    <div class="sol"><p>(a) <span class="nb"><span class="tex">F(7) = 7 - \frac{30}{6} = 2</span>.</span> (b) <span class="tex">3 = 1 - \frac{-2}{f'(1)} \implies f'(1) = 1.</span> (c) <span class="tex">20 = -3 - \frac{f(-3)}{11} \implies f(-3) = -253.</span></p>
 </div>
   </details>
 </div>
@@ -694,63 +694,63 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
 
 <div class="prob" id="ex15">
   <div class="prob-head"><span class="pn">Exercise 15</span></div>
-  <div class="prob-body"><p>For <span class="tex">f(x) = 2x^3 - 9x^2 - 60x + 1</span>:</p>
+  <div class="prob-body"><p>For <span class="tex">f(x) = 2x^3 - 9x^2 - 60x + 1:</span></p>
 <ul class="parts">
 <li>
 <p>(a) Find all relative maxima and minima.</p>
 </li>
 <li>
-<p>(b) Find the absolute maximum and minimum on <span class="tex">[-4, 9]</span>.</p>
+<p>(b) Find the absolute maximum and minimum on <span class="nb"><span class="tex">[-4, 9]</span>.</span></p>
 </li>
 <li>
-<p>(c) Find the inflection point and the minimum slope of any tangent line to <span class="tex">f</span>.</p>
+<p>(c) Find the inflection point and the minimum slope of any tangent line to <span class="nb"><span class="tex">f</span>.</span></p>
 </li>
 </ul>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="tex">f'(x) = 6(x+2)(x-5) = 0 \implies</span> rel. max at <span class="tex">x = -2</span> (<span class="tex">f''(-2) \lt 0</span>), rel. min at <span class="tex">x = 5</span> (<span class="tex">f''(5) \gt 0</span>).<br/>
-(b) <span class="tex">f(-4) = -31,\ f(-2) = 69,\ f(5) = -274,\ f(9) = 190 \implies</span> abs. max <span class="tex">190</span>, abs. min <span class="tex">-274</span>.<br/>
-(c) <span class="tex">f''(x) = 12x - 18 = 0 \implies x = \frac{3}{2}</span>; minimum slope <span class="tex">f'(3/2) = -\dfrac{147}{2}</span>.</p>
+    <div class="sol"><p>(a) <span class="tex">f'(x) = 6(x+2)(x-5) = 0 \implies</span> rel. max at <span class="nb"><span class="tex">x = -2</span></span> <span class="nb">(<span class="tex">f''(-2) \lt 0</span>),</span> rel. min at <span class="nb"><span class="tex">x = 5</span></span> <span class="nb">(<span class="tex">f''(5) \gt 0</span>).</span><br/>
+(b) <span class="tex">f(-4) = -31,\ f(-2) = 69,\ f(5) = -274,\ f(9) = 190 \implies</span> abs. max <span class="nb"><span class="tex">190</span>,</span> abs. min <span class="nb"><span class="tex">-274</span>.</span><br/>
+(c) <span class="tex">f''(x) = 12x - 18 = 0 \implies x = \frac{3}{2};</span> minimum slope <span class="nb"><span class="tex">f'(3/2) = -\dfrac{147}{2}</span>.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex16">
   <div class="prob-head"><span class="pn">Exercise 16</span></div>
-  <div class="prob-body"><p>Find the maximum area of a Quadrant I rectangle with sides on the coordinate axes and one corner on <span class="tex">g(x) = 3 - 2x^2</span>.</p>
+  <div class="prob-body"><p>Find the maximum area of a Quadrant I rectangle with sides on the coordinate axes and one corner on <span class="nb"><span class="tex">g(x) = 3 - 2x^2</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">A(x) = x(3 - 2x^2) = 3x - 2x^3 \implies A'(x) = 3 - 6x^2 = 0 \implies x = \frac{1}{\sqrt{2}}</span>, <span class="tex">A_{\max} = \sqrt{2}</span>.</p>
+    <div class="sol"><p><span class="tex">A(x) = x(3 - 2x^2) = 3x - 2x^3 \implies A'(x) = 3 - 6x^2 = 0 \implies x = \frac{1}{\sqrt{2}},</span> <span class="nb"><span class="tex">A_{\max} = \sqrt{2}</span>.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex17">
   <div class="prob-head"><span class="pn">Exercise 17</span></div>
-  <div class="prob-body"><p>Find the minimum perimeter of a Quadrant I rectangle with sides on the axes and one corner on <span class="tex">H(x) = 4x^2 - 4x + 1</span>.</p>
+  <div class="prob-body"><p>Find the minimum perimeter of a Quadrant I rectangle with sides on the axes and one corner on <span class="nb"><span class="tex">H(x) = 4x^2 - 4x + 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">P(x) = 2(x + 4x^2 - 4x + 1) = 8x^2 - 6x + 2 \implies x = \frac{3}{8}</span>, <span class="tex">P_{\min} = \dfrac{7}{8}</span>.</p>
+    <div class="sol"><p><span class="tex">P(x) = 2(x + 4x^2 - 4x + 1) = 8x^2 - 6x + 2 \implies x = \frac{3}{8},</span> <span class="nb"><span class="tex">P_{\min} = \dfrac{7}{8}</span>.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex18">
   <div class="prob-head"><span class="pn">Exercise 18</span></div>
-  <div class="prob-body"><p>The cubic <span class="tex">h(x) = Ax^3 + Bx^2 + Cx + D</span> has a relative minimum at <span class="tex">(0,0)</span> and a relative maximum at <span class="tex">(1,1)</span>. Find <span class="tex">A, B, C, D</span>.</p>
+  <div class="prob-body"><p>The cubic <span class="tex">h(x) = Ax^3 + Bx^2 + Cx + D</span> has a relative minimum at <span class="nb"><span class="tex">(0,0)</span></span> and a relative maximum at <span class="nb"><span class="tex">(1,1)</span>.</span> Find <span class="nb"><span class="tex">A, B, C, D</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">h(0) = 0 \implies D = 0</span>; <span class="tex">h'(0) = 0 \implies C = 0</span>; <span class="tex">h'(1) = 3A + 2B = 0</span> and <span class="tex">h(1) = A + B = 1 \implies A = -2,\ B = 3</span>, so <span class="tex">h(x) = -2x^3 + 3x^2</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">h(0) = 0 \implies D = 0</span>;</span> <span class="nb"><span class="tex">h'(0) = 0 \implies C = 0</span>;</span> <span class="nb"><span class="tex">h'(1) = 3A + 2B = 0</span></span> and <span class="tex">h(1) = A + B = 1 \implies A = -2,\ B = 3,</span> so <span class="nb"><span class="tex">h(x) = -2x^3 + 3x^2</span>.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex19">
   <div class="prob-head"><span class="pn">Exercise 19</span></div>
-  <div class="prob-body"><p>Enclose a <span class="tex">5{,}000\text{ ft}^2</span> rectangular area where the street side costs <span class="tex">\$30/\text{ft}</span> (brick) and the other three sides cost <span class="tex">\$10/\text{ft}</span> (wood). Find the dimensions minimizing total cost and the minimum cost.</p>
+  <div class="prob-body"><p>Enclose a <span class="nb"><span class="tex">5{,}000\text{ ft}^2</span></span> rectangular area where the street side costs <span class="nb"><span class="tex">\$30/\text{ft}</span></span> (brick) and the other three sides cost <span class="nb"><span class="tex">\$10/\text{ft}</span></span> (wood). Find the dimensions minimizing total cost and the minimum cost.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Cost <span class="tex">C(x) = 40x + 20(5000/x) = 40x + \frac{100{,}000}{x} \implies x = 50\text{ ft}</span> (brick side), <span class="tex">y = 100\text{ ft}</span>, <span class="tex">C_{\min} = \$4{,}000</span>.</p>
+    <div class="sol"><p>Cost <span class="tex">C(x) = 40x + 20(5000/x) = 40x + \frac{100{,}000}{x} \implies x = 50\text{ ft}</span> (brick side), <span class="nb"><span class="tex">y = 100\text{ ft}</span>,</span> <span class="nb"><span class="tex">C_{\min} = \$4{,}000</span>.</span></p>
 </div>
   </details>
 </div>
@@ -762,100 +762,100 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
 
 <div class="prob" id="ex20">
   <div class="prob-head"><span class="pn">Exercise 20</span></div>
-  <div class="prob-body"><p><span class="tex">A^4 = B^2 C^3</span>. Given <span class="tex">A = 1,\ B = -2,\ \frac{dB}{dt} = 3,\ C = -4,\ \frac{dC}{dt} = 5</span>, find <span class="tex">\frac{dA}{dt}</span>.</p>
+  <div class="prob-body"><p><span class="nb"><span class="tex">A^4 = B^2 C^3</span>.</span> Given <span class="tex">A = 1,\ B = -2,\ \frac{dB}{dt} = 3,\ C = -4,\ \frac{dC}{dt} = 5,</span> find <span class="nb"><span class="tex">\frac{dA}{dt}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">4A^3 A' = 2B B' C^3 + 3B^2 C^2 C' \implies 4A' = 768 + 960 = 1728 \implies \dfrac{dA}{dt} = 432</span>.</p>
+    <div class="sol"><p><span class="tex">4A^3 A' = 2B B' C^3 + 3B^2 C^2 C' \implies 4A' = 768 + 960 = 1728 \implies \dfrac{dA}{dt} = 432.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex21">
   <div class="prob-head"><span class="pn">Exercise 21</span></div>
-  <div class="prob-body"><p><span class="tex">Z^2 - XY = 1</span>. Given <span class="tex">Z = 2,\ Y = -1,\ \frac{dY}{dt} = -2,\ X = 3,\ \frac{dX}{dt} = 6</span>, find <span class="tex">\frac{dZ}{dt}</span>.</p>
+  <div class="prob-body"><p><span class="nb"><span class="tex">Z^2 - XY = 1</span>.</span> Given <span class="tex">Z = 2,\ Y = -1,\ \frac{dY}{dt} = -2,\ X = 3,\ \frac{dX}{dt} = 6,</span> find <span class="nb"><span class="tex">\frac{dZ}{dt}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">2Z Z' = X' Y + X Y' \implies 4Z' = -6 - 6 = -12 \implies \dfrac{dZ}{dt} = -3</span>.</p>
+    <div class="sol"><p><span class="tex">2Z Z' = X' Y + X Y' \implies 4Z' = -6 - 6 = -12 \implies \dfrac{dZ}{dt} = -3.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex22">
   <div class="prob-head"><span class="pn">Exercise 22</span></div>
-  <div class="prob-body"><p>A cylinder’s radius shrinks at <span class="tex">2\text{ cm/s}</span> while its height grows at <span class="tex">3\text{ cm/s}</span>. Find <span class="tex">\frac{dV}{dt}</span> when <span class="tex">r = 10\text{ cm},\ h = 18\text{ cm}</span>.</p>
+  <div class="prob-body"><p>A cylinder’s radius shrinks at <span class="nb"><span class="tex">2\text{ cm/s}</span></span> while its height grows at <span class="nb"><span class="tex">3\text{ cm/s}</span>.</span> Find <span class="nb"><span class="tex">\frac{dV}{dt}</span></span> when <span class="nb"><span class="tex">r = 10\text{ cm},\ h = 18\text{ cm}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">V' = \pi(2rh r' + r^2 h') = \pi(-720 + 300) = -420\pi \approx -1{,}319.47\text{ cm}^3/\text{s}</span>.</p>
+    <div class="sol"><p><span class="tex">V' = \pi(2rh r' + r^2 h') = \pi(-720 + 300) = -420\pi \approx -1{,}319.47\text{ cm}^3/\text{s}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex23">
   <div class="prob-head"><span class="pn">Exercise 23</span></div>
-  <div class="prob-body"><p>A cylinder’s radius shrinks at <span class="tex">3\text{ cm/s}</span> while its height grows at <span class="tex">6\text{ cm/s}</span>. Find <span class="tex">\frac{dA}{dt}</span> (total surface area) when <span class="tex">r = 12\text{ cm},\ h = 10\text{ cm}</span>.</p>
+  <div class="prob-body"><p>A cylinder’s radius shrinks at <span class="nb"><span class="tex">3\text{ cm/s}</span></span> while its height grows at <span class="nb"><span class="tex">6\text{ cm/s}</span>.</span> Find <span class="nb"><span class="tex">\frac{dA}{dt}</span></span> (total surface area) when <span class="nb"><span class="tex">r = 12\text{ cm},\ h = 10\text{ cm}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">A' = 2\pi(2rr' + hr' + rh') = 2\pi(-72 - 30 + 72) = -60\pi \approx -188.50\text{ cm}^2/\text{s}</span>.</p>
+    <div class="sol"><p><span class="tex">A' = 2\pi(2rr' + hr' + rh') = 2\pi(-72 - 30 + 72) = -60\pi \approx -188.50\text{ cm}^2/\text{s}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex24">
   <div class="prob-head"><span class="pn">Exercise 24</span></div>
-  <div class="prob-body"><p>A cone’s radius grows at <span class="tex">5\text{ cm/s}</span> while its height shrinks at <span class="tex">3\text{ cm/s}</span>. Find <span class="tex">\frac{dV}{dt}</span> when <span class="tex">r = 18\text{ cm},\ h = 30\text{ cm}</span>.</p>
+  <div class="prob-body"><p>A cone’s radius grows at <span class="nb"><span class="tex">5\text{ cm/s}</span></span> while its height shrinks at <span class="nb"><span class="tex">3\text{ cm/s}</span>.</span> Find <span class="nb"><span class="tex">\frac{dV}{dt}</span></span> when <span class="nb"><span class="tex">r = 18\text{ cm},\ h = 30\text{ cm}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">V' = \frac{\pi}{3}(2rh r' + r^2 h') = \frac{\pi}{3}(5400 - 972) = 1{,}476\pi \approx 4{,}636.99\text{ cm}^3/\text{s}</span>.</p>
+    <div class="sol"><p><span class="tex">V' = \frac{\pi}{3}(2rh r' + r^2 h') = \frac{\pi}{3}(5400 - 972) = 1{,}476\pi \approx 4{,}636.99\text{ cm}^3/\text{s}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex25">
   <div class="prob-head"><span class="pn">Exercise 25</span></div>
-  <div class="prob-body"><p>A right triangle’s legs change at <span class="tex">+5\text{ m/s}</span> and <span class="tex">-4\text{ m/s}</span>. Find how fast the hypotenuse is changing when the legs are <span class="tex">15\text{ m}</span> and <span class="tex">20\text{ m}</span>.</p>
+  <div class="prob-body"><p>A right triangle’s legs change at <span class="nb"><span class="tex">+5\text{ m/s}</span></span> and <span class="nb"><span class="tex">-4\text{ m/s}</span>.</span> Find how fast the hypotenuse is changing when the legs are <span class="nb"><span class="tex">15\text{ m}</span></span> and <span class="nb"><span class="tex">20\text{ m}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">H = 25</span>, <span class="tex">H' = \dfrac{15(5) + 20(-4)}{25} = -\dfrac{1}{5} = -0.2\text{ m/s}</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">H = 25</span>,</span> <span class="tex">H' = \dfrac{15(5) + 20(-4)}{25} = -\dfrac{1}{5} = -0.2\text{ m/s}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex26">
   <div class="prob-head"><span class="pn">Exercise 26</span></div>
-  <div class="prob-body"><p>Sand pours at <span class="tex">2\text{ m}^3/\text{s}</span> into a conical pile whose side makes a <span class="tex">60^\circ</span> angle with the base. Find <span class="tex">\frac{dh}{dt}</span> when <span class="tex">V = 200\text{ m}^3</span>.</p>
+  <div class="prob-body"><p>Sand pours at <span class="nb"><span class="tex">2\text{ m}^3/\text{s}</span></span> into a conical pile whose side makes a <span class="nb"><span class="tex">60^\circ</span></span> angle with the base. Find <span class="nb"><span class="tex">\frac{dh}{dt}</span></span> when <span class="nb"><span class="tex">V = 200\text{ m}^3</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">V = \frac{\pi h^3}{9} \implies h = (1800/\pi)^{1/3} \approx 8.306\text{ m}</span>, <span class="tex">\dfrac{dh}{dt} = \dfrac{6}{\pi h^2} \approx 0.0277\text{ m/s}</span>.</p>
+    <div class="sol"><p><span class="tex">V = \frac{\pi h^3}{9} \implies h = (1800/\pi)^{1/3} \approx 8.306\text{ m},</span> <span class="nb"><span class="tex">\dfrac{dh}{dt} = \dfrac{6}{\pi h^2} \approx 0.0277\text{ m/s}</span>.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex27">
   <div class="prob-head"><span class="pn">Exercise 27</span></div>
-  <div class="prob-body"><p>A cube’s edge grows as <span class="tex">s(t) = 1 + t + 2t^2</span> (meters, seconds). Find <span class="tex">\frac{dV}{dt}</span> at <span class="tex">t = 1</span>.</p>
+  <div class="prob-body"><p>A cube’s edge grows as <span class="nb"><span class="tex">s(t) = 1 + t + 2t^2</span></span> (meters, seconds). Find <span class="nb"><span class="tex">\frac{dV}{dt}</span></span> at <span class="nb"><span class="tex">t = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">s(1) = 4,\ s'(1) = 5 \implies V' = 3s^2 s' = 3(16)(5) = 240\text{ m}^3/\text{s}</span>.</p>
+    <div class="sol"><p><span class="tex">s(1) = 4,\ s'(1) = 5 \implies V' = 3s^2 s' = 3(16)(5) = 240\text{ m}^3/\text{s}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex28">
   <div class="prob-head"><span class="pn">Exercise 28</span></div>
-  <div class="prob-body"><p>Ideal Gas Law <span class="tex">PV = nRT</span> (<span class="tex">R = 0.08206</span>). When <span class="tex">P = 60\text{ atm},\ V = 100\text{ L},\ n = 30\text{ mol},\ T = 200\text{ K}</span> with <span class="tex">\frac{dP}{dt} = -3,\ \frac{dV}{dt} = 2,\ \frac{dn}{dt} = 4</span>, find <span class="tex">\frac{dT}{dt}</span>.</p>
+  <div class="prob-body"><p>Ideal Gas Law <span class="nb"><span class="tex">PV = nRT</span></span> <span class="nb">(<span class="tex">R = 0.08206</span>).</span> When <span class="tex">P = 60\text{ atm},\ V = 100\text{ L},\ n = 30\text{ mol},\ T = 200\text{ K}</span> with <span class="nb"><span class="tex">\frac{dP}{dt} = -3,\ \frac{dV}{dt} = 2,\ \frac{dn}{dt} = 4</span>,</span> find <span class="nb"><span class="tex">\frac{dT}{dt}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">P'V + PV' = n'RT + nR T' \implies -180 = 4(0.08206)(200) + 30(0.08206)T' \implies \dfrac{dT}{dt} \approx -99.78\text{ K/s}</span>.</p>
+    <div class="sol"><p><span class="tex">P'V + PV' = n'RT + nR T' \implies -180 = 4(0.08206)(200) + 30(0.08206)T' \implies \dfrac{dT}{dt} \approx -99.78\text{ K/s}.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex29">
   <div class="prob-head"><span class="pn">Exercise 29</span></div>
-  <div class="prob-body"><p>A <span class="tex">6\text{-ft}</span> tall person walks away from a <span class="tex">20\text{-ft}</span> lamppost at <span class="tex">3\text{ mph}</span>. How fast is the tip of their shadow moving along the ground when they are <span class="tex">15\text{ ft}</span> from the lamppost?</p>
+  <div class="prob-body"><p>A <span class="nb"><span class="tex">6\text{-ft}</span></span> tall person walks away from a <span class="nb"><span class="tex">20\text{-ft}</span></span> lamppost at <span class="nb"><span class="tex">3\text{ mph}</span>.</span> How fast is the tip of their shadow moving along the ground when they are <span class="nb"><span class="tex">15\text{ ft}</span></span> from the lamppost?</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>By similar triangles, <span class="tex">\frac{s}{6} = \frac{x + s}{20} \implies s = \frac{3}{7}x</span>. Tip position <span class="tex">D = x + s = \frac{10}{7}x \implies \dfrac{dD}{dt} = \dfrac{10}{7}(3) = \dfrac{30}{7} \approx 4.29\text{ mph}</span> (independent of the <span class="tex">15\text{ ft}</span> distance!).</p>
+    <div class="sol"><p>By similar triangles, <span class="nb"><span class="tex">\frac{s}{6} = \frac{x + s}{20} \implies s = \frac{3}{7}x</span>.</span> Tip position <span class="tex">D = x + s = \frac{10}{7}x \implies \dfrac{dD}{dt} = \dfrac{10}{7}(3) = \dfrac{30}{7} \approx 4.29\text{ mph}</span> (independent of the <span class="nb"><span class="tex">15\text{ ft}</span></span> distance!).</p>
 </div>
   </details>
 </div>

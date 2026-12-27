@@ -515,6 +515,9 @@ ul.parts > li{padding-left:2.1em;text-indent:-2.1em}
 ul.parts > li > *{text-indent:0}
 ul.parts > li > p:first-child{text-indent:-2.1em}
 .prob .sol .eq{margin:1.1em 0 1.2em}
+/* a short formula keeps the punctuation that touches it; a formula in a heading is not broken */
+.nb{white-space:nowrap}
+h1 .katex,h2 .katex,h3 .katex,h4 .katex,.toc .katex,summary .katex{white-space:nowrap}
 .prob h3{font-size:23px;margin:0 0 .7em;font-weight:600;line-height:1.2;max-width:30ch}
 .solbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 0;
   font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--ink-faint)}

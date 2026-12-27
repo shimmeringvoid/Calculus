@@ -113,7 +113,7 @@ COURSES = [
 # the box's label.  The kind of box is chosen by the first word that matches.
 # ---------------------------------------------------------------------------
 BOX_KINDS = [
-    ('thm', ('Theorem', 'Contrapositive', 'Lemma', 'Corollary')),
+    ('thm', ('Theorem', 'Contrapositive', 'Lemma', 'Corollary', 'Rule (', 'Formula', 'Test (')),
     ('amber', ('Warning', 'Caution', 'Crucial', 'Important')),
     ('def', ('Definition',)),
     ('', ('Strategy', 'Rule of Thumb', 'Intuition', 'Hierarchy', 'Note', 'Remark')),
@@ -148,11 +148,5 @@ BOXES = {
     ('ch07_sec7_1_integration_by_parts.md', '1. The Integration by Parts Formula'): ('thm', 'Integration by parts', 2),
     ('ch08_sec8_2_arc_length.md', '1. Arc Length Formulas'): ('thm', 'Arc length', 4),
     ('ch10_sec10_5_taylor_series.md', '1. Taylor Polynomials'): ('def', 'Definition · Taylor polynomial', 2),
-    # Calculus III
-    ('ch14_partial_derivatives_optimization.md', '§14.3'): ('thm', 'The second-derivative (Hessian) test', 2),
-    ('ch14_partial_derivatives_optimization.md', '§14.4'): ('', 'The method of Lagrange multipliers', 2),
-    ('ch15_multiple_integrals.md', '§15.1'): ('thm', 'Theorem · Fubini', 2),
-    ('ch15_multiple_integrals.md', '§15.3'): ('thm', 'Change of variables', 3),
-    ('ch16_vector_calculus_field_theory.md', '§16.2'): ('thm', 'Theorem · Green', 2),
-    ('ch16_vector_calculus_field_theory.md', '§16.4'): ('thm', 'The theorems of Stokes and Gauss', 4),
+    # Calculus III: the lectures mark their own boxes, as blockquotes
 }

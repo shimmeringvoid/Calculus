@@ -156,8 +156,11 @@ def polish(soup: BeautifulSoup, figures: bool = True) -> None:
         first = bq.find('p')
         lead = first.find('strong') if first else None
         if lead and significant(first) and significant(first)[0] is lead:
-            label = lead.get_text().strip().rstrip(':').strip()
+            label = lead.get_text().strip().rstrip(':.').strip()
             kind = box_kind(label)
+            named = re.match(r'^([^()]+?)\s*\((.+)\)$', label)        # "Theorem (Fubini)" -> "Theorem · Fubini"
+            if named:
+                label = f'{named.group(1)} · {named.group(2)}'
             lead.extract()
             if first.contents and isinstance(first.contents[0], NavigableString):
                 first.contents[0].replace_with(first.contents[0].lstrip(' :'))
@@ -672,11 +675,51 @@ def page(title: str, description: str, body: str, comment: str, home: bool = Fal
 <body{' class="home"' if home else ''}>
 
 <div class="wrap">
-{ampersands(body)}
+{glue(ampersands(body))}
 </div>
 {tail}</body>
 </html>
 '''
+
+
+ENV_RE = re.compile(r'\\begin\{([a-zA-Z]*matrix|array|cases|aligned)\}(.*?)\\end\{\1\}', re.S)
+
+
+def est_width(tex: str) -> float:
+    """A rough width of a formula, in characters."""
+    def env(m):
+        rows = [r.split('&') for r in m.group(2).split('\\\\') if r.strip()]
+        ncol = max((len(r) for r in rows), default=1)
+        widths = [max((est_width(r[c]) for r in rows if c < len(r)), default=0) for c in range(ncol)]
+        return 'M' * int(round(sum(widths) + 1.6 * ncol + 1))
+    s = ENV_RE.sub(env, tex)
+    for _ in range(4):      # fractions take the width of their longer part
+        s = re.sub(r'\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}', lambda m: max(m.group(1), m.group(2), key=len), s)
+    s = re.sub(r'\\(qquad)\b', 'MMMM', s)
+    s = re.sub(r'\\(quad|implies|iff|longrightarrow|xrightarrow)\b', 'MMM', s)
+    s = re.sub(r'\\(text|mathbf|mathrm|mathcal|mathbb|operatorname|boxed|hat|sqrt|left|right|big|Big|bigg|Bigg|dfrac|tfrac|frac|displaystyle)\b', '', s)
+    s = re.sub(r'\\[a-zA-Z]+', 'M', s)
+    s = re.sub(r'[{}^_\\ ]', '', s)
+    return float(len(s))
+
+
+GLUE_RE = re.compile(r'([(\[“‘]*)<span class="tex">([^<]+)</span>([.,;:!?)\]’”]*)')
+
+
+def glue(markup: str) -> str:
+    """Keep formulas and the punctuation around them together, so that a line never begins
+    with the full stop that ends a formula.  A short formula is not broken at all and holds
+    on to the brackets and stops that touch it; a longer one may still be broken at its
+    relation signs, and a stop that follows it is set as the last thing in the formula."""
+    def fix(m):
+        lead, tex, trail = m.group(1), m.group(2), m.group(3)
+        if est_width(html.unescape(tex)) <= 16:
+            return f'<span class="nb">{m.group(0)}</span>'
+        stop = re.match(r'[.,;:]+', trail)
+        if stop and not tex.rstrip().endswith(('.', ',', ';', ':')):
+            return f'{lead}<span class="tex">{tex}{stop.group(0)}</span>{trail[stop.end():]}'
+        return m.group(0)
+    return GLUE_RE.sub(fix, markup)
 
 
 AMP_RE = re.compile(r'(<h([1-4])\b[^>]*>)(.*?)(</h\2>)', re.S)

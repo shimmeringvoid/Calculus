@@ -34,7 +34,7 @@
     <ul>
       <li><a href="#s13-1"><span class="n">§13.1</span><span>Space Curves, Derivatives &amp; Integrals</span></a></li>
       <li><a href="#s13-2"><span class="n">§13.2</span><span>Arc Length &amp; Arc-Length Parametrization</span></a></li>
-      <li><a href="#s13-3"><span class="n">§13.3</span><span>The Frenet-Serret Moving Frame <span class="tex">(\mathbf{T}, \mathbf{N}, \mathbf{B})</span></span></a></li>
+      <li><a href="#s13-3"><span class="n">§13.3</span><span>The Frenet-Serret Moving Frame <span class="nb"><span class="tex">(\mathbf{T}, \mathbf{N}, \mathbf{B})</span></span></span></a></li>
       <li><a href="#s13-4"><span class="n">§13.4</span><span>Curvature, Torsion &amp; Acceleration Components</span></a></li>
       <li><a href="#lab"><span class="n">Lab</span><span>Vectors, 3D Geometry, Space Curves &amp; Curvature <span class="opt">optional</span></span></a></li>
       <li><a href="#exercises"><span class="n">Ex.</span><span>Exercises, with solutions</span></a></li>
@@ -49,10 +49,11 @@
 <div class="measure">
 <div class="sec-no">§ 13.1</div>
 <h2>Space Curves, Derivatives <span class="amp">&amp;</span> Integrals</h2>
-<p>A <strong>vector-valued function</strong> <span class="tex">\mathbf{r}(t) = \langle f(t), g(t), h(t) \rangle</span> traces a space curve in <span class="tex">\mathbb{R}^3</span>. Differentiation and integration operate component-wise:</p>
+<p>A point moving through space has three coordinates, each a function of time. Packaging the three functions into one vector lets us do calculus on the motion as a whole: one derivative gives the velocity, a second gives the acceleration, and Newton’s laws become statements about vectors.</p>
+<p>A <strong>vector-valued function</strong> <span class="tex">\mathbf{r}(t) = \langle f(t), g(t), h(t) \rangle</span> traces a space curve in <span class="nb"><span class="tex">\mathbb{R}^3</span>.</span> Differentiation and integration operate component-wise:</p>
 <ul>
 <li>
-<p><strong>Velocity:</strong> <span class="tex">\mathbf{v}(t) = \mathbf{r}'(t)</span> (speed <span class="tex">v(t) = |\mathbf{v}(t)|</span>)</p>
+<p><strong>Velocity:</strong> <span class="nb"><span class="tex">\mathbf{v}(t) = \mathbf{r}'(t)</span></span> (speed <span class="nb"><span class="tex">v(t) = |\mathbf{v}(t)|</span>)</span></p>
 </li>
 <li>
 <p><strong>Acceleration:</strong> <span class="tex">\mathbf{a}(t) = \mathbf{v}'(t) = \mathbf{r}''(t)</span></p>
@@ -61,7 +62,52 @@
 <p><strong>Jerk:</strong> <span class="tex">\mathbf{J}(t) = \mathbf{a}'(t) = \mathbf{r}'''(t)</span></p>
 </li>
 </ul>
-
+<h3 class="sub">Curves as paths</h3>
+<p>The vector <span class="nb"><span class="tex">\mathbf{r}(t)</span></span> is the position vector of the moving point, and the curve is the path its tip traces. Three curves will serve as standing examples.</p>
+<ul>
+<li>
+<p>The line <span class="nb"><span class="tex">\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{v}</span></span> of Chapter 12.</p>
+</li>
+<li>
+<p>The circle <span class="nb"><span class="tex">\mathbf{r}(t) = \langle \cos t,\ \sin t,\ 0 \rangle</span></span> in the <span class="nb"><span class="tex">xy</span></span>-plane.</p>
+</li>
+<li>
+<p>The <strong>helix</strong> <span class="nb"><span class="tex">\mathbf{r}(t) = \langle \cos t,\ \sin t,\ t \rangle</span>.</span> Its shadow on the <span class="nb"><span class="tex">xy</span></span>-plane goes round the unit circle while its height rises steadily, so it winds around a cylinder like the thread of a screw.</p>
+</li>
+</ul>
+<p>A curve and a parametrization of it are different things. The functions <span class="nb"><span class="tex">\langle \cos t, \sin t, 0 \rangle</span></span> and <span class="nb"><span class="tex">\langle \cos 2t, \sin 2t, 0 \rangle</span></span> trace the same circle, the second one twice as fast.</p>
+<h3 class="sub">The derivative is the velocity</h3>
+<p>The derivative of a vector function is defined by the same limit as in Calculus I,</p>
+<div class="eq"><div class="tex display">\mathbf{r}'(t) = \lim_{h \to 0} \frac{\mathbf{r}(t + h) - \mathbf{r}(t)}{h}</div></div>
+<p>The numerator is the displacement during a short time <span class="nb"><span class="tex">h</span>,</span> a vector along a chord of the curve. Dividing by <span class="nb"><span class="tex">h</span></span> gives the average velocity, and in the limit the chord turns into the tangent. So <span class="nb"><span class="tex">\mathbf{r}'(t)</span></span> is a vector <strong>tangent to the curve</strong>, pointing in the direction of motion, and its length is the speed. Because limits are taken one component at a time, so are derivatives:</p>
+<div class="eq"><div class="tex display">\mathbf{r}'(t) = \langle f'(t),\ g'(t),\ h'(t) \rangle</div></div>
+<p>Speed is a scalar and velocity is a vector. A car going round a circular track at a steady <span class="nb"><span class="tex">60</span></span> miles per hour has constant speed, but its velocity is changing all the time, and so it is accelerating.</p>
+<div class="ex"><h4><span class="n">Example 1</span>Velocity, speed and acceleration</h4>
+<p>For <span class="nb"><span class="tex">\mathbf{r}(t) = \langle t^2,\ t^3,\ 2t \rangle</span>,</span> find the velocity, speed and acceleration at <span class="nb"><span class="tex">t = 1</span>,</span> and the tangent line there.</p>
+<p>Differentiating each component,</p>
+<div class="eq"><div class="tex display">\mathbf{v}(t) = \langle 2t,\ 3t^2,\ 2 \rangle, \qquad \mathbf{a}(t) = \langle 2,\ 6t,\ 0 \rangle</div></div>
+<p>At <span class="nb"><span class="tex">t = 1</span></span> the point is <span class="nb"><span class="tex">(1, 1, 2)</span>,</span> the velocity is <span class="nb"><span class="tex">\mathbf{v}(1) = \langle 2, 3, 2 \rangle</span>,</span> the speed is <span class="nb"><span class="tex">\sqrt{4 + 9 + 4} = \sqrt{17}</span>,</span> and the acceleration is <span class="nb"><span class="tex">\mathbf{a}(1) = \langle 2, 6, 0 \rangle</span>.</span> The tangent line passes through the point in the direction of the velocity:</p>
+<div class="eq"><div class="tex display">\mathbf{L}(s) = \langle 1 + 2s,\ 1 + 3s,\ 2 + 2s \rangle</div></div>
+</div><h3 class="sub">Rules of differentiation</h3>
+<p>The familiar rules carry over, with one product rule for each kind of product:</p>
+<div class="eq"><div class="tex display">\big(f\,\mathbf{r}\big)' = f'\,\mathbf{r} + f\,\mathbf{r}', \qquad \big(\mathbf{r}_1 \cdot \mathbf{r}_2\big)' = \mathbf{r}_1' \cdot \mathbf{r}_2 + \mathbf{r}_1 \cdot \mathbf{r}_2', \qquad \big(\mathbf{r}_1 \times \mathbf{r}_2\big)' = \mathbf{r}_1' \times \mathbf{r}_2 + \mathbf{r}_1 \times \mathbf{r}_2'</div></div>
+<p>In the last rule the order of the factors must be kept, since the cross product is not commutative.</p>
+<p>One consequence of the dot-product rule is used again and again in this chapter.</p>
+<div class="box thm"><span class="tag">Theorem · Constant length</span>
+<p>If <span class="nb"><span class="tex">|\mathbf{r}(t)|</span></span> is constant, then <span class="nb"><span class="tex">\mathbf{r}'(t)</span></span> is perpendicular to <span class="nb"><span class="tex">\mathbf{r}(t)</span></span> at every <span class="nb"><span class="tex">t</span>.</span></p>
+</div>
+<p>The proof is one line. If <span class="nb"><span class="tex">\mathbf{r} \cdot \mathbf{r} = c^2</span>,</span> differentiating both sides gives <span class="nb"><span class="tex">2\,\mathbf{r} \cdot \mathbf{r}' = 0</span>.</span> The geometry is just as short: a point that stays at a fixed distance from the origin moves on a sphere, and motion on a sphere is always at right angles to the radius. The circle is the simplest case: <span class="tex">\langle \cos t, \sin t, 0 \rangle \cdot \langle -\sin t, \cos t, 0 \rangle = 0.</span></p>
+<h3 class="sub">Integrals and motion</h3>
+<p>Integrals are also taken component by component, and each component brings its own constant of integration, so the constant is a vector <span class="nb"><span class="tex">\mathbf{C}</span>.</span> This is how motion is recovered from forces. Newton’s second law gives the acceleration; one integration and the initial velocity give <span class="nb"><span class="tex">\mathbf{v}(t)</span>;</span> a second integration and the initial position give <span class="nb"><span class="tex">\mathbf{r}(t)</span>.</span></p>
+<div class="ex"><h4><span class="n">Example 2</span>The flight of a ball</h4>
+<p>A ball is thrown from the origin with initial velocity <span class="nb"><span class="tex">\mathbf{v}(0) = \langle 48, 64 \rangle</span></span> feet per second. Gravity gives it the constant acceleration <span class="nb"><span class="tex">\mathbf{a} = \langle 0, -32 \rangle</span>.</span> Find its path, how long it is in the air, how far it travels and how high it rises.</p>
+<p>Integrate the acceleration, and use <span class="nb"><span class="tex">\mathbf{v}(0)</span></span> to fix the constant:</p>
+<div class="eq"><div class="tex display">\mathbf{v}(t) = \langle 0, -32t \rangle + \mathbf{C} = \langle 48,\ 64 - 32t \rangle</div></div>
+<p>Integrate again, with <span class="nb"><span class="tex">\mathbf{r}(0) = \langle 0, 0 \rangle</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{r}(t) = \langle 48t,\ 64t - 16t^2 \rangle</div></div>
+<p>The ball is on the ground when <span class="tex">64t - 16t^2 = 16t(4 - t) = 0,</span> so it lands at <span class="nb"><span class="tex">t = 4</span></span> seconds, at a distance of <span class="nb"><span class="tex">48 \cdot 4 = 192</span></span> feet. It is highest when the vertical velocity <span class="nb"><span class="tex">64 - 32t</span></span> is zero, at <span class="nb"><span class="tex">t = 2</span>,</span> where its height is <span class="nb"><span class="tex">128 - 64 = 64</span></span> feet. It lands with velocity <span class="nb"><span class="tex">\langle 48, -64 \rangle</span></span> and speed <span class="nb"><span class="tex">\sqrt{48^2 + 64^2} = 80</span></span> feet per second, the speed with which it was thrown.</p>
+<p>The horizontal and vertical motions never interact: the first is uniform and the second is free fall. Treating them together as one vector is what makes the calculation short.</p>
+</div>
 </div>
 </section>
 
@@ -69,7 +115,31 @@
 <div class="measure">
 <div class="sec-no">§ 13.2</div>
 <h2>Arc Length <span class="amp">&amp;</span> Arc-Length Parametrization</h2>
+<p>How long is a curve? A car’s odometer answers by adding up speed times time over the trip, and that is exactly the definition.</p>
+<div class="box thm"><span class="tag">Formula · Arc length</span>
+
 <div class="eq"><div class="tex display">L = \int_a^b |\mathbf{r}'(t)|\,dt, \qquad s(t) = \int_a^t |\mathbf{r}'(u)|\,du \implies \frac{ds}{dt} = |\mathbf{v}(t)|</div></div>
+</div>
+<p>During a short time <span class="nb"><span class="tex">dt</span></span> the point moves approximately along its tangent, through a distance <span class="nb"><span class="tex">|\mathbf{r}'(t)|\,dt</span>.</span> Adding those distances from <span class="nb"><span class="tex">t = a</span></span> to <span class="nb"><span class="tex">t = b</span></span> gives the length. In components the integrand is <span class="tex">\sqrt{f'(t)^2 + g'(t)^2 + h'(t)^2},</span> the arc-length formula of Calculus II with one more term under the root.</p>
+<p>The length belongs to the curve and not to the way it is traced. Going along the same path faster raises the speed and shortens the time by the same factor, so the integral does not change.</p>
+<div class="ex"><h4><span class="n">Example 3</span>One turn of a helix</h4>
+<p>Find the length of one turn of the helix <span class="tex">\mathbf{r}(t) = \langle 3\cos t,\ 3\sin t,\ 4t \rangle,</span> <span class="nb"><span class="tex">0 \le t \le 2\pi</span>.</span></p>
+<p>The velocity is <span class="tex">\mathbf{r}'(t) = \langle -3\sin t,\ 3\cos t,\ 4 \rangle,</span> and its length is</p>
+<div class="eq"><div class="tex display">|\mathbf{r}'(t)| = \sqrt{9\sin^2 t + 9\cos^2 t + 16} = \sqrt{25} = 5</div></div>
+<p>The speed is constant, so <span class="nb"><span class="tex">L = \int_0^{2\pi} 5\,dt = 10\pi</span>.</span></p>
+<p>There is a pleasant check. Cut the cylinder on which the helix lies along a vertical line and unroll it flat. One turn of the helix becomes the hypotenuse of a right triangle whose legs are the circumference <span class="nb"><span class="tex">6\pi</span></span> and the rise <span class="nb"><span class="tex">8\pi</span>,</span> and <span class="nb"><span class="tex">\sqrt{(6\pi)^2 + (8\pi)^2} = 10\pi</span>.</span></p>
+</div><div class="ex"><h4><span class="n">Example 4</span>A curve whose speed is a perfect square</h4>
+<p>Find the length of <span class="tex">\mathbf{r}(t) = \langle e^t,\ e^{-t},\ \sqrt{2}\,t \rangle</span> for <span class="nb"><span class="tex">0 \le t \le 1</span>.</span></p>
+<p>Here <span class="tex">\mathbf{r}'(t) = \langle e^t,\ -e^{-t},\ \sqrt{2} \rangle,</span> and</p>
+<div class="eq"><div class="tex display">|\mathbf{r}'(t)|^2 = e^{2t} + e^{-2t} + 2 = \big(e^t + e^{-t}\big)^2</div></div>
+<p>The square root comes out exactly, and</p>
+<div class="eq"><div class="tex display">L = \int_0^1 \big(e^t + e^{-t}\big)\,dt = \Big[e^t - e^{-t}\Big]_0^1 = e - \frac{1}{e} \approx 2.35</div></div>
+<p>Most arc-length integrals cannot be evaluated in closed form, and must be done numerically. Examples in textbooks are chosen, like this one, so that the quantity under the root is a perfect square.</p>
+</div><h3 class="sub">The arc-length parameter</h3>
+<p>The function <span class="nb"><span class="tex">s(t)</span></span> in the box measures the distance travelled along the curve since time <span class="nb"><span class="tex">a</span>.</span> By the Fundamental Theorem of Calculus its derivative is the integrand, <span class="nb"><span class="tex">ds/dt = |\mathbf{v}(t)|</span>:</span> the rate at which distance accumulates is the speed.</p>
+<p>Distance along the curve can itself be used as the parameter, in place of time. A curve described that way is <strong>parametrized by arc length</strong>, and it is traced at unit speed. For the helix of Example 3, <span class="nb"><span class="tex">s = 5t</span>,</span> so <span class="nb"><span class="tex">t = s/5</span></span> and</p>
+<div class="eq"><div class="tex display">\mathbf{r}(s) = \left\langle 3\cos\frac{s}{5},\ 3\sin\frac{s}{5},\ \frac{4s}{5} \right\rangle, \qquad \left|\frac{d\mathbf{r}}{ds}\right| = \sqrt{\frac{9}{25} + \frac{16}{25}} = 1</div></div>
+<p>Solving for <span class="nb"><span class="tex">t</span></span> in terms of <span class="nb"><span class="tex">s</span></span> is rarely possible in practice. The arc-length parameter matters for a different reason: it describes the curve’s shape with the speed of travel taken out. The two measures of shape in Section 13.4, curvature and torsion, are defined as rates of change <em>with respect to</em> <span class="nb"><span class="tex">s</span>,</span> and then converted to formulas in <span class="nb"><span class="tex">t</span></span> by the chain rule, using <span class="nb"><span class="tex">ds/dt = |\mathbf{v}|</span>.</span></p>
 
 </div>
 </section>
@@ -77,7 +147,8 @@
 <section class="section" id="s13-3">
 <div class="measure">
 <div class="sec-no">§ 13.3</div>
-<h2>The Frenet-Serret Moving Frame <span class="tex">(\mathbf{T}, \mathbf{N}, \mathbf{B})</span></h2>
+<h2>The Frenet-Serret Moving Frame <span class="nb"><span class="tex">(\mathbf{T}, \mathbf{N}, \mathbf{B})</span></span></h2>
+<p>The fixed directions <span class="nb"><span class="tex">\mathbf{i}</span>,</span> <span class="nb"><span class="tex">\mathbf{j}</span>,</span> <span class="nb"><span class="tex">\mathbf{k}</span></span> know nothing about a particular curve. A pilot thinks instead in directions that travel with the aircraft: straight ahead, toward the inside of the turn, and perpendicular to both. Those three directions form the <strong>Frenet–Serret frame</strong>.</p>
 <p>At any regular point along a smooth curve, three mutually orthogonal unit vectors form an orthonormal frame that travels with the particle:</p>
 <ol>
 <li>
@@ -87,11 +158,36 @@
 <p><strong>Principal Unit Normal:</strong> <span class="tex">\mathbf{N}(t) = \dfrac{\mathbf{T}'(t)}{|\mathbf{T}'(t)|}</span> <em>(points toward the center of curvature)</em></p>
 </li>
 <li>
-<p><strong>Unit Binormal:</strong> <span class="tex">\mathbf{B}(t) = \mathbf{T}(t) \times \mathbf{N}(t)</span> <em>(orthogonal to the osculating plane)</em></p>
+<p><strong>Unit Binormal:</strong> <span class="nb"><span class="tex">\mathbf{B}(t) = \mathbf{T}(t) \times \mathbf{N}(t)</span></span> <em>(orthogonal to the osculating plane)</em></p>
 </li>
 </ol>
+<p>A point is <em>regular</em> when <span class="nb"><span class="tex">\mathbf{r}'(t) \neq \mathbf{0}</span>,</span> so that the direction of motion is defined.</p>
+<h3 class="sub">Why the three vectors are perpendicular</h3>
+<p>The unit tangent <span class="nb"><span class="tex">\mathbf{T}</span></span> is the velocity with its length removed: the direction of motion.</p>
+<p>Since <span class="nb"><span class="tex">\mathbf{T}</span></span> has constant length <span class="nb"><span class="tex">1</span>,</span> the theorem of Section 13.1 says that <span class="nb"><span class="tex">\mathbf{T}'</span></span> is perpendicular to <span class="nb"><span class="tex">\mathbf{T}</span>.</span> A unit vector cannot change by getting longer or shorter, only by turning, and <span class="nb"><span class="tex">\mathbf{T}'</span></span> points in the direction toward which it turns. Dividing by its length gives the principal normal <span class="nb"><span class="tex">\mathbf{N}</span>,</span> which therefore points to the inside of the curve. (On a straight line <span class="nb"><span class="tex">\mathbf{T}</span></span> never turns, <span class="nb"><span class="tex">\mathbf{T}' = \mathbf{0}</span>,</span> and no normal is singled out.)</p>
+<p>The binormal <span class="nb"><span class="tex">\mathbf{B} = \mathbf{T} \times \mathbf{N}</span></span> is perpendicular to the other two by the nature of the cross product, and it has length <span class="nb"><span class="tex">|\mathbf{T}|\,|\mathbf{N}|\sin 90^\circ = 1</span>.</span> So <span class="nb"><span class="tex">\mathbf{T}</span>,</span> <span class="nb"><span class="tex">\mathbf{N}</span>,</span> <span class="nb"><span class="tex">\mathbf{B}</span></span> are three perpendicular unit vectors, in right-handed order like <span class="nb"><span class="tex">\mathbf{i}</span>,</span> <span class="nb"><span class="tex">\mathbf{j}</span>,</span> <span class="nb"><span class="tex">\mathbf{k}</span>.</span></p>
 <figure data-live="c3-helix"><div class="board plot wide" data-fig="c3-helix"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" class="cfig" data-fig="c3-helix"><title>A helix winding around a vertical axis, with the unit tangent and unit normal vectors drawn at one point.</title><defs><marker id="ah-c3-helix-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#2A3FA6"/></marker><marker id="ah-c3-helix-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#8F5212"/></marker><marker id="ah-c3-helix-k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#121318"/></marker><marker id="ah-c3-helix-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#7983C2"/></marker><marker id="ah-c3-helix-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#5A5D66"/></marker><clipPath id="cl-c3-helix"><rect x="8" y="8" width="504" height="404"/></clipPath></defs><rect class="bg" width="520" height="420" rx="4"/><g clip-path="url(#cl-c3-helix)"></g><g clip-path="url(#cl-c3-helix)"><path class="ax" d="M242.4,339.9 L157.3,400.7" marker-end="url(#ah-c3-helix-g)"/><path class="ax" d="M242.4,339.9 L396.5,339.9" marker-end="url(#ah-c3-helix-g)"/><path class="ax" d="M242.4,339.9 L242.4,27.2" marker-end="url(#ah-c3-helix-g)"/><path class="c1 dr" d="M205.4,366.4 L208.2,365.9 L211.0,365.4 L213.8,364.8 L216.7,364.3 L219.6,363.7 L222.5,363.1 L225.5,362.4 L228.5,361.8 L231.4,361.1 L234.4,360.4 L237.4,359.6 L240.4,358.9 L243.4,358.1 L246.4,357.3 L249.4,356.4 L252.4,355.6 L255.4,354.7 L258.3,353.8 L261.3,352.9 L264.2,351.9 L267.1,350.9 L270.0,349.9 L272.9,348.9 L275.7,347.9 L278.5,346.9 L281.3,345.8 L284.0,344.7 L286.7,343.6 L289.3,342.5 L291.9,341.4 L294.4,340.2 L296.9,339.0 L299.4,337.9 L301.8,336.7 L304.1,335.5 L306.3,334.2 L308.5,333.0 L310.7,331.8 L312.7,330.5 L314.7,329.3 L316.7,328.0 L318.5,326.7 L320.3,325.5 L322.0,324.2 L323.6,322.9 L325.1,321.6 L326.6,320.3 L328.0,319.0 L329.3,317.7 L330.5,316.4 L331.6,315.1 L332.6,313.8 L333.6,312.5 L334.4,311.2 L335.2,309.9 L335.8,308.6 L336.4,307.4 L336.9,306.1 L337.3,304.8 L337.6,303.5 L337.8,302.3 L337.9,301.0 L337.9,299.8 L337.8,298.6 L337.7,297.4 L337.4,296.2 L337.0,295.0 L336.6,293.8 L336.0,292.6 L335.4,291.5 L334.7,290.3 L333.8,289.2 L332.9,288.1 L331.9,287.0 L330.8,286.0 L329.7,284.9 L328.4,283.9 L327.0,282.9 L325.6,281.9 L324.1,280.9 L322.5,280.0 L320.8,279.0 L319.1,278.1 L317.2,277.3 L315.3,276.4 L313.4,275.6 L311.3,274.7 L309.2,274.0 L307.0,273.2 L304.8,272.5 L302.5,271.7 L300.1,271.1 L297.7,270.4 L295.2,269.8 L292.7,269.1 L290.1,268.5 L287.5,268.0 L284.8,267.5 L282.1,266.9 L279.4,266.5 L276.6,266.0 L273.8,265.6 L270.9,265.2 L268.0,264.8 L265.1,264.4 L262.2,264.1 L259.3,263.8 L256.3,263.5 L253.3,263.3 L250.3,263.0 L247.4,262.8 L244.4,262.7 L241.4,262.5 L238.4,262.4 L235.4,262.3 L232.4,262.2 L229.4,262.1 L226.4,262.1 L223.5,262.1 L220.5,262.1 L217.6,262.1 L214.7,262.2 L211.9,262.2 L209.1,262.3 L206.3,262.4 L203.5,262.6 L200.8,262.7 L198.1,262.9 L195.5,263.0 L192.9,263.2 L190.3,263.4 L187.8,263.7 L185.4,263.9 L183.0,264.2 L180.7,264.4 L178.4,264.7 L176.2,265.0 L174.1,265.3 L172.0,265.6 L170.0,265.9 L168.1,266.2 L166.3,266.6 L164.5,266.9 L162.8,267.2 L161.2,267.6 L159.6,267.9 L158.2,268.3 L156.8,268.6 L155.5,269.0 L154.3,269.4 L153.2,269.7 L152.1,270.1 L151.2,270.4 L150.3,270.8 L149.6,271.1 L148.9,271.5 L148.3,271.8 L147.9,272.2 L147.5,272.5 L147.2,272.8 L147.0,273.1 L146.9,273.4 L146.8,273.7 L146.9,274.0 L147.1,274.3 L147.4,274.6 L147.7,274.8 L148.2,275.1 L148.7,275.3 L149.4,275.5 L150.1,275.7 L150.9,275.9 L151.8,276.0 L152.8,276.2 L153.9,276.3 L155.1,276.4 L156.4,276.5 L157.7,276.6 L159.2,276.6 L160.7,276.6 L162.3,276.6 L163.9,276.6 L165.7,276.6 L167.5,276.5 L169.4,276.4 L171.4,276.3 L173.4,276.2 L175.6,276.1 L177.7,275.9 L180.0,275.7 L182.3,275.5 L184.6,275.2 L187.1,274.9 L189.5,274.6 L192.1,274.3 L194.6,273.9 L197.3,273.6 L199.9,273.2 L202.6,272.7 L205.4,272.3 L208.2,271.8 L211.0,271.3 L213.8,270.7 L216.7,270.2 L219.6,269.6 L222.5,269.0 L225.5,268.3 L228.5,267.7 L231.4,267.0 L234.4,266.3 L237.4,265.5 L240.4,264.8 L243.4,264.0 L246.4,263.2 L249.4,262.3 L252.4,261.5 L255.4,260.6 L258.3,259.7 L261.3,258.8 L264.2,257.8 L267.1,256.8 L270.0,255.9 L272.9,254.8 L275.7,253.8 L278.5,252.8 L281.3,251.7 L284.0,250.6 L286.7,249.5 L289.3,248.4 L291.9,247.3 L294.4,246.1 L296.9,244.9 L299.4,243.8 L301.8,242.6 L304.1,241.4 L306.3,240.2 L308.5,238.9 L310.7,237.7 L312.7,236.4 L314.7,235.2 L316.7,233.9 L318.5,232.7 L320.3,231.4 L322.0,230.1 L323.6,228.8 L325.1,227.5 L326.6,226.2 L328.0,224.9 L329.3,223.6 L330.5,222.3 L331.6,221.0 L332.6,219.7 L333.6,218.4 L334.4,217.1 L335.2,215.8 L335.8,214.5 L336.4,213.3 L336.9,212.0 L337.3,210.7 L337.6,209.4 L337.8,208.2 L337.9,206.9 L337.9,205.7 L337.8,204.5 L337.7,203.3 L337.4,202.1 L337.0,200.9 L336.6,199.7 L336.0,198.5 L335.4,197.4 L334.7,196.2 L333.8,195.1 L332.9,194.0 L331.9,192.9 L330.8,191.9 L329.7,190.8 L328.4,189.8 L327.0,188.8 L325.6,187.8 L324.1,186.8 L322.5,185.9 L320.8,184.9 L319.1,184.0 L317.2,183.2 L315.3,182.3 L313.4,181.5 L311.3,180.7 L309.2,179.9 L307.0,179.1 L304.8,178.4 L302.5,177.7 L300.1,177.0 L297.7,176.3 L295.2,175.7 L292.7,175.0 L290.1,174.5 L287.5,173.9 L284.8,173.4 L282.1,172.9 L279.4,172.4 L276.6,171.9 L273.8,171.5 L270.9,171.1 L268.0,170.7 L265.1,170.3 L262.2,170.0 L259.3,169.7 L256.3,169.4 L253.3,169.2 L250.3,169.0 L247.4,168.8 L244.4,168.6 L241.4,168.4 L238.4,168.3 L235.4,168.2 L232.4,168.1 L229.4,168.0 L226.4,168.0 L223.5,168.0 L220.5,168.0 L217.6,168.0 L214.7,168.1 L211.9,168.2 L209.1,168.2 L206.3,168.3 L203.5,168.5 L200.8,168.6 L198.1,168.8 L195.5,169.0 L192.9,169.1 L190.3,169.4 L187.8,169.6 L185.4,169.8 L183.0,170.1 L180.7,170.3 L178.4,170.6 L176.2,170.9 L174.1,171.2 L172.0,171.5 L170.0,171.8 L168.1,172.1 L166.3,172.5 L164.5,172.8 L162.8,173.1 L161.2,173.5 L159.6,173.8 L158.2,174.2 L156.8,174.6 L155.5,174.9 L154.3,175.3 L153.2,175.6 L152.1,176.0 L151.2,176.3 L150.3,176.7 L149.6,177.1 L148.9,177.4 L148.3,177.7 L147.9,178.1 L147.5,178.4 L147.2,178.7 L147.0,179.0 L146.9,179.4 L146.8,179.7 L146.9,179.9 L147.1,180.2 L147.4,180.5 L147.7,180.7 L148.2,181.0 L148.7,181.2 L149.4,181.4 L150.1,181.6 L150.9,181.8 L151.8,181.9 L152.8,182.1 L153.9,182.2 L155.1,182.3 L156.4,182.4 L157.7,182.5 L159.2,182.5 L160.7,182.5 L162.3,182.5 L163.9,182.5 L165.7,182.5 L167.5,182.4 L169.4,182.4 L171.4,182.2 L173.4,182.1 L175.6,182.0 L177.7,181.8 L180.0,181.6 L182.3,181.4 L184.6,181.1 L187.1,180.8 L189.5,180.5 L192.1,180.2 L194.6,179.8 L197.3,179.5 L199.9,179.1 L202.6,178.6 L205.4,178.2 L208.2,177.7 L211.0,177.2 L213.8,176.6 L216.7,176.1 L219.6,175.5 L222.5,174.9 L225.5,174.2 L228.5,173.6 L231.4,172.9 L234.4,172.2 L237.4,171.4 L240.4,170.7 L243.4,169.9 L246.4,169.1 L249.4,168.2 L252.4,167.4 L255.4,166.5 L258.3,165.6 L261.3,164.7 L264.2,163.7 L267.1,162.7 L270.0,161.8 L272.9,160.8 L275.7,159.7 L278.5,158.7 L281.3,157.6 L284.0,156.5 L286.7,155.4 L289.3,154.3 L291.9,153.2 L294.4,152.0 L296.9,150.9 L299.4,149.7 L301.8,148.5 L304.1,147.3 L306.3,146.1 L308.5,144.8 L310.7,143.6 L312.7,142.4 L314.7,141.1 L316.7,139.8 L318.5,138.6 L320.3,137.3 L322.0,136.0 L323.6,134.7 L325.1,133.4 L326.6,132.1 L328.0,130.8 L329.3,129.5 L330.5,128.2 L331.6,126.9 L332.6,125.6 L333.6,124.3 L334.4,123.0 L335.2,121.7 L335.8,120.4 L336.4,119.2 L336.9,117.9 L337.3,116.6 L337.6,115.4 L337.8,114.1 L337.9,112.9 L337.9,111.6 L337.8,110.4 L337.7,109.2 L337.4,108.0 L337.0,106.8 L336.6,105.6 L336.0,104.4 L335.4,103.3 L334.7,102.1 L333.8,101.0 L332.9,99.9 L331.9,98.8 L330.8,97.8 L329.7,96.7 L328.4,95.7 L327.0,94.7 L325.6,93.7 L324.1,92.7 L322.5,91.8 L320.8,90.9 L319.1,90.0 L317.2,89.1 L315.3,88.2 L313.4,87.4 L311.3,86.6 L309.2,85.8 L307.0,85.0 L304.8,84.3 L302.5,83.6 L300.1,82.9 L297.7,82.2 L295.2,81.6 L292.7,81.0 L290.1,80.4 L287.5,79.8 L284.8,79.3 L282.1,78.8 L279.4,78.3 L276.6,77.8 L273.8,77.4 L270.9,77.0 L268.0,76.6 L265.1,76.2 L262.2,75.9 L259.3,75.6 L256.3,75.3 L253.3,75.1 L250.3,74.9 L247.4,74.7 L244.4,74.5 L241.4,74.3 L238.4,74.2 L235.4,74.1 L232.4,74.0 L229.4,74.0 L226.4,73.9 L223.5,73.9 L220.5,73.9 L217.6,73.9 L214.7,74.0 L211.9,74.1 L209.1,74.1 L206.3,74.3 L203.5,74.4 L200.8,74.5 L198.1,74.7 L195.5,74.9 L192.9,75.1 L190.3,75.3 L187.8,75.5 L185.4,75.7 L183.0,76.0 L180.7,76.2 L178.4,76.5 L176.2,76.8 L174.1,77.1 L172.0,77.4 L170.0,77.7 L168.1,78.0 L166.3,78.4 L164.5,78.7 L162.8,79.0 L161.2,79.4 L159.6,79.7 L158.2,80.1 L156.8,80.5 L155.5,80.8 L154.3,81.2 L153.2,81.5 L152.1,81.9 L151.2,82.3 L150.3,82.6 L149.6,83.0 L148.9,83.3 L148.3,83.6 L147.9,84.0 L147.5,84.3 L147.2,84.6 L147.0,85.0 L146.9,85.3 L146.8,85.6 L146.9,85.8 L147.1,86.1 L147.4,86.4 L147.7,86.6 L148.2,86.9 L148.7,87.1 L149.4,87.3 L150.1,87.5 L150.9,87.7 L151.8,87.8 L152.8,88.0 L153.9,88.1 L155.1,88.2 L156.4,88.3 L157.7,88.4 L159.2,88.4 L160.7,88.4 L162.3,88.5 L163.9,88.4 L165.7,88.4 L167.5,88.3 L169.4,88.3 L171.4,88.2 L173.4,88.0 L175.6,87.9 L177.7,87.7 L180.0,87.5 L182.3,87.3 L184.6,87.0 L187.1,86.7 L189.5,86.4 L192.1,86.1 L194.6,85.8 L197.3,85.4 L199.9,85.0 L202.6,84.5 L205.4,84.1"/><path class="c2 thick" d="M330.5,222.3 L359.7,189.7" marker-end="url(#ah-c3-helix-a)"/><path class="c3 thick" d="M330.5,222.3 L260.0,222.3" marker-end="url(#ah-c3-helix-s)"/></g><text class="lb s g halo" x="163.3" y="398.7" text-anchor="start">x</text><text class="lb s g halo" x="402.5" y="337.9" text-anchor="start">y</text><text class="lb s g halo" x="248.4" y="25.2" text-anchor="start">z</text><text class="lb a halo" x="366.7" y="193.7" text-anchor="start">T</text><text class="lb b halo" x="272.0" y="213.3" text-anchor="start">N</text><circle class="p4" cx="330.5" cy="222.3" r="3.4"/></svg></div><figcaption>A helix with part of its moving frame: at every point the unit tangent T points along the motion and the unit normal N points toward the axis, the way the curve is turning.</figcaption></figure>
 
+<div class="ex"><h4><span class="n">Example 5</span>The moving frame of a helix</h4>
+<p>Find <span class="nb"><span class="tex">\mathbf{T}</span>,</span> <span class="nb"><span class="tex">\mathbf{N}</span></span> and <span class="nb"><span class="tex">\mathbf{B}</span></span> for the helix <span class="tex">\mathbf{r}(t) = \langle 3\cos t,\ 3\sin t,\ 4t \rangle.</span></p>
+<p>From Example 3, <span class="tex">\mathbf{r}'(t) = \langle -3\sin t,\ 3\cos t,\ 4 \rangle</span> and <span class="nb"><span class="tex">|\mathbf{r}'(t)| = 5</span>,</span> so</p>
+<div class="eq"><div class="tex display">\mathbf{T}(t) = \frac{1}{5}\langle -3\sin t,\ 3\cos t,\ 4 \rangle</div></div>
+<p>Differentiate, and divide by the length:</p>
+<div class="eq"><div class="tex display">\mathbf{T}'(t) = \frac{1}{5}\langle -3\cos t,\ -3\sin t,\ 0 \rangle, \qquad |\mathbf{T}'(t)| = \frac{3}{5}, \qquad \mathbf{N}(t) = \langle -\cos t,\ -\sin t,\ 0 \rangle</div></div>
+<p>The normal is horizontal and points from the helix straight back at the <span class="nb"><span class="tex">z</span></span>-axis, as in the figure. Finally,</p>
+<div class="eq"><div class="tex display">\mathbf{B}(t) = \mathbf{T} \times \mathbf{N} = \frac{1}{5}\begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ -3\sin t &amp; 3\cos t &amp; 4 \\ -\cos t &amp; -\sin t &amp; 0 \end{vmatrix} = \frac{1}{5}\langle 4\sin t,\ -4\cos t,\ 3 \rangle</div></div>
+<p>Its length is <span class="nb"><span class="tex">\tfrac{1}{5}\sqrt{16 + 9} = 1</span>,</span> as it must be.</p>
+</div><h3 class="sub">The planes of the frame</h3>
+<p>The plane through a point of the curve that contains <span class="nb"><span class="tex">\mathbf{T}</span></span> and <span class="nb"><span class="tex">\mathbf{N}</span></span> is the <strong>osculating plane</strong> (“kissing plane”). It is the plane that fits the curve best near that point, the plane in which the curve is momentarily turning. Its normal vector is <span class="nb"><span class="tex">\mathbf{B}</span>.</span> The plane perpendicular to the curve, with normal vector <span class="nb"><span class="tex">\mathbf{T}</span>,</span> is the <strong>normal plane</strong>.</p>
+<div class="ex"><h4><span class="n">Example 6</span>The osculating and normal planes of the helix</h4>
+<p>Find the osculating plane and the normal plane of the helix of Example 5 at the point where <span class="nb"><span class="tex">t = 0</span>.</span></p>
+<p>The point is <span class="nb"><span class="tex">(3, 0, 0)</span>,</span> and there <span class="nb"><span class="tex">\mathbf{T} = \langle 0, \tfrac{3}{5}, \tfrac{4}{5} \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle 0, -\tfrac{4}{5}, \tfrac{3}{5} \rangle</span>.</span> Multiples of these, <span class="nb"><span class="tex">\langle 0, 3, 4 \rangle</span></span> and <span class="nb"><span class="tex">\langle 0, -4, 3 \rangle</span>,</span> serve equally well as normal vectors. By the plane formula of Section 12.5,</p>
+<div class="eq"><div class="tex display">\text{osculating plane: } -4y + 3z = 0, \qquad \text{normal plane: } 3y + 4z = 0</div></div>
+<p>Both pass through <span class="nb"><span class="tex">(3, 0, 0)</span>,</span> since neither equation involves <span class="nb"><span class="tex">x</span>.</span></p>
+</div><h3 class="sub">The Frenet–Serret formulas</h3>
+<p>As the point moves along the curve the frame turns, and the way it turns is governed by just two numbers, the curvature <span class="nb"><span class="tex">\kappa</span></span> and the torsion <span class="nb"><span class="tex">\tau</span></span> of the next section:</p>
+<div class="eq"><div class="tex display">\frac{d\mathbf{T}}{ds} = \kappa\,\mathbf{N}, \qquad \frac{d\mathbf{N}}{ds} = -\kappa\,\mathbf{T} + \tau\,\mathbf{B}, \qquad \frac{d\mathbf{B}}{ds} = -\tau\,\mathbf{N}</div></div>
+<p>These are the <strong>Frenet–Serret formulas</strong>. The first says that <span class="nb"><span class="tex">\mathbf{T}</span></span> turns toward <span class="nb"><span class="tex">\mathbf{N}</span></span> at the rate <span class="nb"><span class="tex">\kappa</span>;</span> the third says that <span class="nb"><span class="tex">\mathbf{B}</span>,</span> and with it the osculating plane, tilts at the rate <span class="nb"><span class="tex">\tau</span>.</span> Together <span class="nb"><span class="tex">\kappa</span></span> and <span class="nb"><span class="tex">\tau</span></span> determine the shape of a curve completely.</p>
 
 </div>
 </section>
@@ -100,16 +196,63 @@
 <div class="measure">
 <div class="sec-no">§ 13.4</div>
 <h2>Curvature, Torsion <span class="amp">&amp;</span> Acceleration Components</h2>
+<h3 class="sub">Curvature</h3>
 <ul>
-<li><strong>Curvature</strong> (rate at which the curve bends):
+<li><strong>Curvature</strong> (rate at which the curve bends):</li>
+</ul>
 <div class="eq"><div class="tex display">\kappa(t) = \frac{|\mathbf{T}'(t)|}{|\mathbf{r}'(t)|} = \frac{|\mathbf{v}(t) \times \mathbf{a}(t)|}{|\mathbf{v}(t)|^3}</div></div>
-</li>
-<li><strong>Torsion</strong> (rate at which the curve twists out of its osculating plane):
+<p>Curvature is defined as <span class="nb"><span class="tex">\kappa = |d\mathbf{T}/ds|</span>:</span> how fast the direction of the curve changes per unit of <em>distance</em> travelled. Measuring per unit distance, not per unit time, makes it a property of the curve alone; a tight bend is a tight bend at any speed. The chain rule converts it to the first formula above, since <span class="tex">d\mathbf{T}/dt = (d\mathbf{T}/ds)(ds/dt)</span> and <span class="nb"><span class="tex">ds/dt = |\mathbf{r}'(t)|</span>.</span></p>
+<p>Two examples calibrate the idea. A straight line has <span class="nb"><span class="tex">\kappa = 0</span>.</span> A circle of radius <span class="nb"><span class="tex">R</span></span> has <span class="nb"><span class="tex">\kappa = 1/R</span></span> at every point: a small circle bends sharply, a large one gently. For any curve, <span class="nb"><span class="tex">\rho = 1/\kappa</span></span> is called the <strong>radius of curvature</strong>: it is the radius of the circle that best fits the curve at that point.</p>
+<p>The second formula is the one to use in practice, because it needs only the velocity and the acceleration. It comes from differentiating <span class="nb"><span class="tex">\mathbf{v} = v\,\mathbf{T}</span>,</span> where <span class="nb"><span class="tex">v = |\mathbf{v}|</span></span> is the speed. By the product rule and the first Frenet–Serret formula,</p>
+<div class="eq"><div class="tex display">\mathbf{a} = \frac{dv}{dt}\,\mathbf{T} + v\,\frac{d\mathbf{T}}{dt} = \frac{dv}{dt}\,\mathbf{T} + \kappa v^2\,\mathbf{N}</div></div>
+<p>Now take the cross product with <span class="nb"><span class="tex">\mathbf{v} = v\,\mathbf{T}</span>.</span> Since <span class="nb"><span class="tex">\mathbf{T} \times \mathbf{T} = \mathbf{0}</span></span> and <span class="nb"><span class="tex">\mathbf{T} \times \mathbf{N} = \mathbf{B}</span>,</span> what remains is <span class="nb"><span class="tex">\mathbf{v} \times \mathbf{a} = \kappa v^3\,\mathbf{B}</span>,</span> and taking lengths gives <span class="nb"><span class="tex">|\mathbf{v} \times \mathbf{a}| = \kappa v^3</span>.</span></p>
+<div class="ex"><h4><span class="n">Example 7</span>The curvature of a helix, two ways</h4>
+<p>Find the curvature of the helix <span class="tex">\mathbf{r}(t) = \langle 3\cos t,\ 3\sin t,\ 4t \rangle.</span></p>
+<p><em>From the definition.</em> Example 5 found <span class="nb"><span class="tex">|\mathbf{T}'(t)| = \tfrac{3}{5}</span></span> and <span class="nb"><span class="tex">|\mathbf{r}'(t)| = 5</span>,</span> so <span class="nb"><span class="tex">\kappa = \tfrac{3/5}{5} = \tfrac{3}{25}</span>.</span></p>
+<p><em>From the velocity and acceleration.</em> Here <span class="nb"><span class="tex">\mathbf{v} = \langle -3\sin t,\ 3\cos t,\ 4 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{a} = \langle -3\cos t,\ -3\sin t,\ 0 \rangle</span>,</span> so</p>
+<div class="eq"><div class="tex display">\mathbf{v} \times \mathbf{a} = \begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ -3\sin t &amp; 3\cos t &amp; 4 \\ -3\cos t &amp; -3\sin t &amp; 0 \end{vmatrix} = \langle 12\sin t,\ -12\cos t,\ 9 \rangle</div></div>
+<p>Its length is <span class="nb"><span class="tex">\sqrt{144 + 81} = 15</span>,</span> and <span class="nb"><span class="tex">\kappa = \tfrac{15}{5^3} = \tfrac{3}{25}</span></span> again.</p>
+<p>The curvature is the same at every point of the helix. Its radius of curvature is <span class="nb"><span class="tex">\tfrac{25}{3}</span>,</span> larger than the radius <span class="nb"><span class="tex">3</span></span> of the cylinder it winds around: stretching a circle out into a helix makes it bend more gently.</p>
+</div><div class="ex"><h4><span class="n">Example 8</span>The curvature of a parabola</h4>
+<p>For a plane curve <span class="nb"><span class="tex">y = f(x)</span>,</span> take <span class="nb"><span class="tex">\mathbf{r}(x) = \langle x,\ f(x),\ 0 \rangle</span>.</span> Then <span class="nb"><span class="tex">\mathbf{v} = \langle 1, f', 0 \rangle</span>,</span> <span class="nb"><span class="tex">\mathbf{a} = \langle 0, f'', 0 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{v} \times \mathbf{a} = \langle 0, 0, f'' \rangle</span>,</span> so the formula becomes</p>
+<div class="eq"><div class="tex display">\kappa(x) = \frac{|f''(x)|}{\big(1 + f'(x)^2\big)^{3/2}}</div></div>
+<p>For the parabola <span class="nb"><span class="tex">y = x^2</span></span> this is <span class="nb"><span class="tex">\kappa(x) = \dfrac{2}{(1 + 4x^2)^{3/2}}</span>.</span> The curvature is greatest at the vertex, where <span class="nb"><span class="tex">\kappa(0) = 2</span></span> and the best-fitting circle has radius <span class="nb"><span class="tex">\tfrac{1}{2}</span>,</span> and it dies away toward zero as <span class="nb"><span class="tex">|x|</span></span> grows and the parabola straightens out.</p>
+</div><h3 class="sub">Torsion</h3>
+<ul>
+<li><strong>Torsion</strong> (rate at which the curve twists out of its osculating plane):</li>
+</ul>
 <div class="eq"><div class="tex display">\tau(t) = \frac{\big(\mathbf{v}(t) \times \mathbf{a}(t)\big) \cdot \mathbf{J}(t)}{|\mathbf{v}(t) \times \mathbf{a}(t)|^2}</div></div>
-</li><li><strong>Tangential &amp; Normal Acceleration:</strong> <span class="tex">\mathbf{a} = a_T\mathbf{T} + a_N\mathbf{N}</span>, where:</li></ul>
+<p>A curve that lies in a plane has that plane as its osculating plane at every point, so <span class="nb"><span class="tex">\mathbf{B}</span></span> never changes and the torsion is zero. Torsion measures the failure of a curve to be flat. Notice that it takes the third derivative, the jerk <span class="nb"><span class="tex">\mathbf{J}</span>,</span> to detect it.</p>
+<div class="ex"><h4><span class="n">Example 9</span>The torsion of a helix</h4>
+<p>For the helix of Example 7, <span class="tex">\mathbf{J}(t) = \mathbf{a}'(t) = \langle 3\sin t,\ -3\cos t,\ 0 \rangle,</span> so</p>
+<div class="eq"><div class="tex display">(\mathbf{v} \times \mathbf{a}) \cdot \mathbf{J} = 36\sin^2 t + 36\cos^2 t + 0 = 36, \qquad \tau = \frac{36}{15^2} = \frac{4}{25}</div></div>
+<p>The torsion is positive because this helix rises as it turns counterclockwise, like a right-handed screw. A left-handed helix has negative torsion. The third Frenet–Serret formula gives the same number: differentiating the binormal of Example 5, <span class="tex">\mathbf{B}'(t) = \tfrac{1}{5}\langle 4\cos t,\ 4\sin t,\ 0 \rangle = -\tfrac{4}{5}\mathbf{N},</span> and dividing by <span class="nb"><span class="tex">ds/dt = 5</span></span> gives <span class="nb"><span class="tex">d\mathbf{B}/ds = -\tfrac{4}{25}\mathbf{N}</span>.</span></p>
+</div><h3 class="sub">Tangential and normal components of acceleration</h3>
+<ul>
+<li><strong>Tangential &amp; Normal Acceleration:</strong> <span class="nb"><span class="tex">\mathbf{a} = a_T\mathbf{T} + a_N\mathbf{N}</span>,</span> where:</li>
+</ul>
 <div class="eq"><div class="tex display">a_T = \frac{dv}{dt} = \frac{\mathbf{v} \cdot \mathbf{a}}{|\mathbf{v}|}, \qquad a_N = \kappa v^2 = \frac{|\mathbf{v} \times \mathbf{a}|}{|\mathbf{v}|}</div></div>
+<p>This is the formula <span class="nb"><span class="tex">\mathbf{a} = \frac{dv}{dt}\mathbf{T} + \kappa v^2\mathbf{N}</span></span> derived above, and it says something that every passenger in a car has felt. Acceleration has exactly two parts.</p>
+<ul>
+<li>
+<p>The <strong>tangential component</strong> <span class="nb"><span class="tex">a_T</span></span> is the rate of change of the <em>speed</em>. It is what presses you back into the seat when the driver speeds up, and it is negative under braking.</p>
+</li>
+<li>
+<p>The <strong>normal component</strong> <span class="nb"><span class="tex">a_N = \kappa v^2 = v^2/\rho</span></span> is due to the change of <em>direction</em>. It is what pushes you sideways in a turn, and it grows with the square of the speed and with the sharpness of the curve. It is never negative.</p>
+</li>
+</ul>
+<p>There is no component along <span class="nb"><span class="tex">\mathbf{B}</span>:</span> the acceleration always lies in the osculating plane. Since <span class="nb"><span class="tex">\mathbf{T}</span></span> and <span class="nb"><span class="tex">\mathbf{N}</span></span> are perpendicular unit vectors, the two components also satisfy <span class="nb"><span class="tex">|\mathbf{a}|^2 = a_T^2 + a_N^2</span>,</span> which gives a quick way to find <span class="nb"><span class="tex">a_N</span></span> once <span class="nb"><span class="tex">a_T</span></span> is known.</p>
+<div class="ex"><h4><span class="n">Example 10</span>Splitting an acceleration</h4>
+<p>Find the tangential and normal components of acceleration for <span class="nb"><span class="tex">\mathbf{r}(t) = \langle 2t,\ t^2,\ \tfrac{1}{3}t^3 \rangle</span>,</span> and the curvature.</p>
+<p>The velocity is <span class="nb"><span class="tex">\mathbf{v} = \langle 2,\ 2t,\ t^2 \rangle</span>,</span> and the speed is a perfect square:</p>
+<div class="eq"><div class="tex display">v = \sqrt{4 + 4t^2 + t^4} = \sqrt{(t^2 + 2)^2} = t^2 + 2</div></div>
+<p>So <span class="nb"><span class="tex">a_T = \dfrac{dv}{dt} = 2t</span>.</span> The acceleration is <span class="nb"><span class="tex">\mathbf{a} = \langle 0,\ 2,\ 2t \rangle</span>,</span> with <span class="nb"><span class="tex">|\mathbf{a}|^2 = 4 + 4t^2</span>,</span> and therefore</p>
+<div class="eq"><div class="tex display">a_N = \sqrt{|\mathbf{a}|^2 - a_T^2} = \sqrt{4 + 4t^2 - 4t^2} = 2</div></div>
+<p>The curvature follows from <span class="nb"><span class="tex">a_N = \kappa v^2</span>:</span> <span class="nb"><span class="tex">\kappa = \dfrac{2}{(t^2 + 2)^2}</span>.</span></p>
+<p>The other formulas agree. The dot product gives <span class="tex">a_T = \dfrac{\mathbf{v} \cdot \mathbf{a}}{|\mathbf{v}|} = \dfrac{4t + 2t^3}{t^2 + 2} = 2t,</span> and the cross product <span class="nb"><span class="tex">\mathbf{v} \times \mathbf{a} = \langle 2t^2,\ -4t,\ 4 \rangle</span></span> has length <span class="nb"><span class="tex">2(t^2 + 2)</span>,</span> so <span class="nb"><span class="tex">a_N = \dfrac{2(t^2 + 2)}{t^2 + 2} = 2</span>.</span></p>
+<p>For the helix of Example 7 the speed is constant, so <span class="nb"><span class="tex">a_T = 0</span>:</span> all of the acceleration goes into turning, and <span class="nb"><span class="tex">a_N = \kappa v^2 = \tfrac{3}{25} \cdot 25 = 3</span>,</span> which is indeed <span class="nb"><span class="tex">|\mathbf{a}|</span>.</span></p>
 <p class="aside"><em>(Explore 3D helix trajectories and the moving Frenet-Serret frame interactively with Plotly in <strong>Calculus III, Lab 1</strong>.)</em></p>
-
+</div>
 </div>
 </section>
 
@@ -125,17 +268,17 @@
 <p>Perform 3D vector algebra (dot/cross products, parallelogram areas, plane normals) symbolically with <code>SymPy</code>.</p>
 </li>
 <li>
-<p>Compute velocity, acceleration, arc length, the <strong>Frenet-Serret moving frame</strong> <span class="tex">(\mathbf{T}, \mathbf{N}, \mathbf{B})</span>, curvature <span class="tex">\kappa</span>, and torsion <span class="tex">\tau</span> for a 3D helix.</p>
+<p>Compute velocity, acceleration, arc length, the <strong>Frenet-Serret moving frame</strong> <span class="nb"><span class="tex">(\mathbf{T}, \mathbf{N}, \mathbf{B})</span>,</span> curvature <span class="nb"><span class="tex">\kappa</span>,</span> and torsion <span class="nb"><span class="tex">\tau</span></span> for a 3D helix.</p>
 </li>
 <li>
-<p>Render an interactive 3D space curve with its moving <span class="tex">(\mathbf{T}, \mathbf{N}, \mathbf{B})</span> frame using <code>Plotly</code>.</p>
+<p>Render an interactive 3D space curve with its moving <span class="nb"><span class="tex">(\mathbf{T}, \mathbf{N}, \mathbf{B})</span></span> frame using <code>Plotly</code>.</p>
 </li>
 </ol>
 
 <details class="pylab">
 <summary><span class="badge">Optional · Python</span><span class="t">Exercise 1: Cross Product &amp; Parallelogram Area (Legacy Ch. 12 Problem)</span></summary>
 <div class="pybody">
-<p>Given <span class="tex">\mathbf{A} = \langle -6, 0, 3 \rangle</span> and <span class="tex">\mathbf{B} = \langle 2, 2, 4 \rangle</span>, compute <span class="tex">\mathbf{A} \times \mathbf{B}</span> and the area of the parallelogram <span class="tex">|\mathbf{A} \times \mathbf{B}|</span> using <code>sp.Matrix</code>.</p>
+<p>Given <span class="nb"><span class="tex">\mathbf{A} = \langle -6, 0, 3 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle 2, 2, 4 \rangle</span>,</span> compute <span class="nb"><span class="tex">\mathbf{A} \times \mathbf{B}</span></span> and the area of the parallelogram <span class="nb"><span class="tex">|\mathbf{A} \times \mathbf{B}|</span></span> using <code>sp.Matrix</code>.</p>
 
 <div class="code">
   <div class="code-bar"><span class="fname"><b>lab1</b> — setup: run this first</span><button class="copy" type="button">Copy</button></div>
@@ -159,16 +302,16 @@ assert cross_AB == sp.Matrix([-6, 30, -12]) and sp.simplify(area - 6*sp.sqrt(30)
 <details class="pylab">
 <summary><span class="badge">Optional · Python</span><span class="t">Exercise 2: Frenet-Serret Frame, Curvature &amp; Torsion of a Helix</span></summary>
 <div class="pybody">
-<p>For the circular helix <span class="tex">\mathbf{r}(t) = \langle 3\cos t,\ 3\sin t,\ 4t \rangle</span> on <span class="tex">[0, 2\pi]</span>:</p>
+<p>For the circular helix <span class="tex">\mathbf{r}(t) = \langle 3\cos t,\ 3\sin t,\ 4t \rangle</span> on <span class="nb"><span class="tex">[0, 2\pi]</span>:</span></p>
 <ol>
 <li>
-<p>Compute <span class="tex">\mathbf{v}(t)</span>, speed <span class="tex">|\mathbf{v}(t)|</span>, and exact arc length <span class="tex">L</span>.</p>
+<p>Compute <span class="nb"><span class="tex">\mathbf{v}(t)</span>,</span> speed <span class="nb"><span class="tex">|\mathbf{v}(t)|</span>,</span> and exact arc length <span class="nb"><span class="tex">L</span>.</span></p>
 </li>
 <li>
-<p>Compute the unit vectors <span class="tex">\mathbf{T}(t)</span>, <span class="tex">\mathbf{N}(t)</span>, <span class="tex">\mathbf{B}(t)</span>, curvature <span class="tex">\kappa</span>, and torsion <span class="tex">\tau</span>.</p>
+<p>Compute the unit vectors <span class="nb"><span class="tex">\mathbf{T}(t)</span>,</span> <span class="nb"><span class="tex">\mathbf{N}(t)</span>,</span> <span class="nb"><span class="tex">\mathbf{B}(t)</span>,</span> curvature <span class="nb"><span class="tex">\kappa</span>,</span> and torsion <span class="nb"><span class="tex">\tau</span>.</span></p>
 </li>
 <li>
-<p>Plot the 3D helix and its <span class="tex">(\mathbf{T}, \mathbf{N}, \mathbf{B})</span> triad at <span class="tex">t_0 = \pi/4</span> using <code>Plotly</code>.</p>
+<p>Plot the 3D helix and its <span class="nb"><span class="tex">(\mathbf{T}, \mathbf{N}, \mathbf{B})</span></span> triad at <span class="nb"><span class="tex">t_0 = \pi/4</span></span> using <code>Plotly</code>.</p>
 </li>
 </ol>
 
@@ -216,41 +359,41 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Speed = 5
 <div class="solbar"><button type="button" aria-pressed="false">Show every solution</button></div>
 <div class="prob" id="ex1">
   <div class="prob-head"><span class="pn">Exercise 1</span></div>
-  <div class="prob-body"><p>Find the exact arc length of <span class="tex">\mathbf{r}(t) = \left\langle t,\ t^2,\ \dfrac{2}{3}t^3 \right\rangle</span> for <span class="tex">0 \le t \le 3</span>.</p>
+  <div class="prob-body"><p>Find the exact arc length of <span class="nb"><span class="tex">\mathbf{r}(t) = \left\langle t,\ t^2,\ \dfrac{2}{3}t^3 \right\rangle</span></span> for <span class="nb"><span class="tex">0 \le t \le 3</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{r}'(t) = \langle 1, 2t, 2t^2 \rangle \implies |\mathbf{r}'(t)| = \sqrt{1 + 4t^2 + 4t^4} = 1 + 2t^2</span>. Thus <span class="tex">L = \int_0^3 (1 + 2t^2)\,dt = \left[t + \frac{2}{3}t^3\right]_0^3 = 21</span>.</p>
+    <div class="sol"><p><span class="tex">\mathbf{r}'(t) = \langle 1, 2t, 2t^2 \rangle \implies |\mathbf{r}'(t)| = \sqrt{1 + 4t^2 + 4t^4} = 1 + 2t^2.</span> Thus <span class="tex">L = \int_0^3 (1 + 2t^2)\,dt = \left[t + \frac{2}{3}t^3\right]_0^3 = 21.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex2">
   <div class="prob-head"><span class="pn">Exercise 2</span></div>
-  <div class="prob-body"><p>For the helix <span class="tex">\mathbf{r}(t) = \langle 4\cos t,\ 4\sin t,\ 3t \rangle</span>, compute the speed <span class="tex">|\mathbf{v}(t)|</span>, curvature <span class="tex">\kappa</span>, and torsion <span class="tex">\tau</span>.</p>
+  <div class="prob-body"><p>For the helix <span class="tex">\mathbf{r}(t) = \langle 4\cos t,\ 4\sin t,\ 3t \rangle,</span> compute the speed <span class="nb"><span class="tex">|\mathbf{v}(t)|</span>,</span> curvature <span class="nb"><span class="tex">\kappa</span>,</span> and torsion <span class="nb"><span class="tex">\tau</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Speed <span class="tex">= \sqrt{16 + 9} = 5</span>; <span class="tex">\kappa = \dfrac{4}{4^2 + 3^2} = \dfrac{4}{25}</span>; <span class="tex">\tau = \dfrac{3}{4^2 + 3^2} = \dfrac{3}{25}</span>.</p>
+    <div class="sol"><p>Speed <span class="nb"><span class="tex">= \sqrt{16 + 9} = 5</span>;</span> <span class="nb"><span class="tex">\kappa = \dfrac{4}{4^2 + 3^2} = \dfrac{4}{25}</span>;</span> <span class="nb"><span class="tex">\tau = \dfrac{3}{4^2 + 3^2} = \dfrac{3}{25}</span>.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex3">
   <div class="prob-head"><span class="pn">Exercise 3</span></div>
-  <div class="prob-body"><p>For <span class="tex">\mathbf{r}(t) = \langle t^2,\ 2t,\ \ln t \rangle</span> at <span class="tex">t = 1</span>, compute the tangential and normal components of acceleration <span class="tex">a_T</span> and <span class="tex">a_N</span>.</p>
+  <div class="prob-body"><p>For <span class="nb"><span class="tex">\mathbf{r}(t) = \langle t^2,\ 2t,\ \ln t \rangle</span></span> at <span class="nb"><span class="tex">t = 1</span>,</span> compute the tangential and normal components of acceleration <span class="nb"><span class="tex">a_T</span></span> and <span class="nb"><span class="tex">a_N</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>At <span class="tex">t = 1</span>: <span class="tex">\mathbf{v}(1) = \langle 2, 2, 1 \rangle</span> (<span class="tex">|\mathbf{v}| = 3</span>), <span class="tex">\mathbf{a}(1) = \langle 2, 0, -1 \rangle</span>.<br/>
-<span class="tex">a_T = \dfrac{\mathbf{v}\cdot\mathbf{a}}{|\mathbf{v}|} = \dfrac{4 + 0 - 1}{3} = 1</span>; <span class="tex">\mathbf{v}\times\mathbf{a} = \langle -2, 4, -4 \rangle</span> (<span class="tex">|\mathbf{v}\times\mathbf{a}| = 6</span>) <span class="tex">\implies a_N = \dfrac{6}{3} = 2</span>.</p>
+    <div class="sol"><p>At <span class="nb"><span class="tex">t = 1</span>:</span> <span class="nb"><span class="tex">\mathbf{v}(1) = \langle 2, 2, 1 \rangle</span></span> <span class="nb">(<span class="tex">|\mathbf{v}| = 3</span>),</span> <span class="nb"><span class="tex">\mathbf{a}(1) = \langle 2, 0, -1 \rangle</span>.</span><br/>
+<span class="tex">a_T = \dfrac{\mathbf{v}\cdot\mathbf{a}}{|\mathbf{v}|} = \dfrac{4 + 0 - 1}{3} = 1;</span> <span class="nb"><span class="tex">\mathbf{v}\times\mathbf{a} = \langle -2, 4, -4 \rangle</span></span> <span class="nb">(<span class="tex">|\mathbf{v}\times\mathbf{a}| = 6</span>)</span> <span class="nb"><span class="tex">\implies a_N = \dfrac{6}{3} = 2</span>.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex4">
   <div class="prob-head"><span class="pn">Exercise 4</span></div>
-  <div class="prob-body"><p>A particle has acceleration <span class="tex">\mathbf{a}(t) = \langle 0, 0, -10 \rangle</span>, initial velocity <span class="tex">\mathbf{v}(0) = \langle 3, 4, 20 \rangle</span>, and initial position <span class="tex">\mathbf{r}(0) = \langle 0, 0, 0 \rangle</span>. Find <span class="tex">\mathbf{r}(t)</span> and when it hits the plane <span class="tex">z = 0</span> again.</p>
+  <div class="prob-body"><p>A particle has acceleration <span class="nb"><span class="tex">\mathbf{a}(t) = \langle 0, 0, -10 \rangle</span>,</span> initial velocity <span class="nb"><span class="tex">\mathbf{v}(0) = \langle 3, 4, 20 \rangle</span>,</span> and initial position <span class="nb"><span class="tex">\mathbf{r}(0) = \langle 0, 0, 0 \rangle</span>.</span> Find <span class="nb"><span class="tex">\mathbf{r}(t)</span></span> and when it hits the plane <span class="nb"><span class="tex">z = 0</span></span> again.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{v}(t) = \langle 3, 4, 20 - 10t \rangle</span>, <span class="tex">\mathbf{r}(t) = \langle 3t, 4t, 20t - 5t^2 \rangle</span>. Hits <span class="tex">z = 0</span> at <span class="tex">t = 4</span> (position <span class="tex">(12, 16, 0)</span>).</p>
+    <div class="sol"><p><span class="tex">\mathbf{v}(t) = \langle 3, 4, 20 - 10t \rangle,</span> <span class="tex">\mathbf{r}(t) = \langle 3t, 4t, 20t - 5t^2 \rangle.</span> Hits <span class="nb"><span class="tex">z = 0</span></span> at <span class="nb"><span class="tex">t = 4</span></span> (position <span class="nb"><span class="tex">(12, 16, 0)</span>).</span></p>
 </div>
   </details>
 </div>

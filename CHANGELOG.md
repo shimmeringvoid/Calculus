@@ -1,5 +1,42 @@
 # Changelog
 
+## The lectures, written out
+
+### Calculus III
+
+The five chapter files of Calculus III were outlines: the definitions, the
+formulas and the theorems, with little in between. They are now full
+lectures.
+
+| | Before | Now |
+|---|---|---|
+| Length of the five chapter files | about 17 KB (some 1,300 words) | about 123 KB (some 12,700 words) |
+| Worked examples in the lectures | 3 | 60 |
+
+Every section now introduces its ideas, states them, and works them through
+on examples: the dot and cross products and what they measure, lines and
+planes, the moving frame and curvature of a helix, tangent planes and
+gradients, the second-derivative test and Lagrange multipliers, iterated
+integrals in rectangular, polar, cylindrical and spherical coordinates, the
+Jacobian, and line and surface integrals leading to the theorems of Green,
+Stokes and Gauss, each checked on an example computed both ways.
+
+The statements of the original outline are all still there, nearly all of
+them word for word. They are now the boxed definitions, formulas and
+theorems of each chapter, and the section headings are unchanged. The two
+supplements, on Snell's law and on differential forms, are kept in full and
+given a little more explanation.
+
+Every number in the worked examples was recomputed with a computer algebra
+system.
+
+### The pages
+
+A lecture can now mark its own boxes: a blockquote that begins with a bold
+label such as **Definition (Dot product).** becomes a box labelled
+"Definition · Dot product". And a full stop or comma that follows a formula
+is kept on the same line as the formula.
+
 ## The web edition
 
 The course is now published as a web site as well as plain files, in the

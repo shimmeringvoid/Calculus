@@ -54,76 +54,76 @@
 <h4 class="sub" id="s7-1-1"><span class="n">1</span>The Integration by Parts Formula</h4><div class="box thm"><span class="tag">Integration by parts</span>
 <p>Every differentiation rule yields an integration technique. Integrating both sides of the product rule <span class="tex">\frac{d}{dx}[u(x)v(x)] = u'(x)v(x) + u(x)v'(x)</span> and rearranging gives the <strong>Integration by Parts Formula</strong>:</p>
 <div class="eq"><div class="tex display">\int u\,dv = uv - \int v\,du</div></div></div>
-<p>To apply it, set up a <span class="tex">2 \times 2</span> template where you <strong>differentiate down the left column</strong> (<span class="tex">u \to du</span>) and <strong>integrate down the right column</strong> (<span class="tex">dv \to v</span>). The original integral equals the diagonal product <span class="tex">uv</span> minus the integral of the bottom row <span class="tex">\int v\,du</span>.</p>
+<p>To apply it, set up a <span class="nb"><span class="tex">2 \times 2</span></span> template where you <strong>differentiate down the left column</strong> <span class="nb">(<span class="tex">u \to du</span>)</span> and <strong>integrate down the right column</strong> <span class="nb">(<span class="tex">dv \to v</span>).</span> The original integral equals the diagonal product <span class="nb"><span class="tex">uv</span></span> minus the integral of the bottom row <span class="nb"><span class="tex">\int v\,du</span>.</span></p>
 <h4>Introductory Examples</h4>
 <ol>
-<li><strong><span class="tex">\displaystyle \int x\sin x\,dx</span>:</strong> With <span class="tex">u = x</span>, <span class="tex">dv = \sin x\,dx</span> (<span class="tex">du = dx</span>, <span class="tex">v = -\cos x</span>):
+<li><strong><span class="nb"><span class="tex">\displaystyle \int x\sin x\,dx</span>:</span></strong> With <span class="nb"><span class="tex">u = x</span>,</span> <span class="nb"><span class="tex">dv = \sin x\,dx</span></span> <span class="nb">(<span class="tex">du = dx</span>,</span> <span class="nb"><span class="tex">v = -\cos x</span>):</span>
 <div class="eq"><div class="tex display">\int x\sin x\,dx = -x\cos x + \int \cos x\,dx = -x\cos x + \sin x + C</div></div>
 </li>
-<li><strong><span class="tex">\displaystyle \int x e^{2x}\,dx</span>:</strong> With <span class="tex">u = x</span>, <span class="tex">dv = e^{2x}\,dx</span>:
+<li><strong><span class="nb"><span class="tex">\displaystyle \int x e^{2x}\,dx</span>:</span></strong> With <span class="nb"><span class="tex">u = x</span>,</span> <span class="nb"><span class="tex">dv = e^{2x}\,dx</span>:</span>
 <div class="eq"><div class="tex display">\int x e^{2x}\,dx = \frac{x e^{2x}}{2} - \frac{e^{2x}}{4} + C</div></div>
-</li><li><strong><span class="tex">\displaystyle \int_0^{\ln 2} x\cosh x\,dx</span>:</strong> With <span class="tex">u = x</span>, <span class="tex">dv = \cosh x\,dx</span>:
+</li><li><strong><span class="nb"><span class="tex">\displaystyle \int_0^{\ln 2} x\cosh x\,dx</span>:</span></strong> With <span class="nb"><span class="tex">u = x</span>,</span> <span class="nb"><span class="tex">dv = \cosh x\,dx</span>:</span>
 <div class="eq"><div class="tex display">\Big[x\sinh x - \cosh x\Big]_0^{\ln 2} = \ln 2 \cdot \frac{3}{4} - \frac{5}{4} + 1 = \frac{3\ln 2 - 1}{4}</div></div>
-</li><li><strong><span class="tex">\displaystyle \int_1^e \ln x\,dx</span>:</strong> With <span class="tex">u = \ln x</span>, <span class="tex">dv = dx</span> (<span class="tex">du = \frac{1}{x}dx</span>, <span class="tex">v = x</span>):</li></ol>
+</li><li><strong><span class="nb"><span class="tex">\displaystyle \int_1^e \ln x\,dx</span>:</span></strong> With <span class="nb"><span class="tex">u = \ln x</span>,</span> <span class="nb"><span class="tex">dv = dx</span></span> <span class="nb">(<span class="tex">du = \frac{1}{x}dx</span>,</span> <span class="nb"><span class="tex">v = x</span>):</span></li></ol>
 <div class="eq"><div class="tex display">\Big[x\ln x - x\Big]_1^e = (e - e) - (0 - 1) = 1 \qquad \left(\text{and } \int \ln x\,dx = x\ln x - x + C\right)</div></div>
 
 <h4 class="sub" id="s7-1-2"><span class="n">2</span>Tabular Integration</h4>
-<p>Whenever repeated integration by parts is required—especially when one factor differentiates to <span class="tex">0</span>—<strong>tabular integration</strong> streamlines the bookkeeping. Alternate signs <span class="tex">+, -, +, -, \dots</span> down the left, differentiate the <span class="tex">u</span>-column, integrate the <span class="tex">dv</span>-column, and sum the diagonal products.</p>
-<div class="ex"><h4><span class="n">Example 5</span><span class="tex">\displaystyle \int x^2 \sinh x\,dx</span></h4>
+<p>Whenever repeated integration by parts is required—especially when one factor differentiates to <span class="nb"><span class="tex">0</span></span>—<strong>tabular integration</strong> streamlines the bookkeeping. Alternate signs <span class="nb"><span class="tex">+, -, +, -, \dots</span></span> down the left, differentiate the <span class="nb"><span class="tex">u</span></span>-column, integrate the <span class="nb"><span class="tex">dv</span></span>-column, and sum the diagonal products.</p>
+<div class="ex"><h4><span class="n">Example 5</span><span class="nb"><span class="tex">\displaystyle \int x^2 \sinh x\,dx</span></span></h4>
 <div class="tablewrap"><table class="zoo">
 <thead>
 <tr>
 <th style="text-align:center">Sign</th>
-<th style="text-align:center"><span class="tex">D</span> (Differentiate)</th>
-<th style="text-align:center"><span class="tex">I</span> (Integrate)</th>
+<th style="text-align:center"><span class="nb"><span class="tex">D</span></span> (Differentiate)</th>
+<th style="text-align:center"><span class="nb"><span class="tex">I</span></span> (Integrate)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center"><span class="tex">+</span></td>
-<td style="text-align:center"><span class="tex">x^2</span></td>
-<td style="text-align:center"><span class="tex">\sinh x</span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">+</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">x^2</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">\sinh x</span></span></td>
 </tr>
 <tr>
-<td style="text-align:center"><span class="tex">-</span></td>
-<td style="text-align:center"><span class="tex">2x</span></td>
-<td style="text-align:center"><span class="tex">\cosh x</span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">-</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">2x</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">\cosh x</span></span></td>
 </tr>
 <tr>
-<td style="text-align:center"><span class="tex">+</span></td>
-<td style="text-align:center"><span class="tex">2</span></td>
-<td style="text-align:center"><span class="tex">\sinh x</span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">+</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">2</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">\sinh x</span></span></td>
 </tr>
 <tr>
-<td style="text-align:center"><span class="tex">-</span></td>
-<td style="text-align:center"><span class="tex">0</span></td>
-<td style="text-align:center"><span class="tex">\cosh x</span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">-</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">0</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">\cosh x</span></span></td>
 </tr>
 </tbody>
 </table></div>
 <div class="eq"><div class="tex display">\int x^2 \sinh x\,dx = x^2\cosh x - 2x\sinh x + 2\cosh x + C</div></div>
-</div><div class="ex"><h4><span class="n">Example 6</span><span class="tex">\displaystyle \int x^5 \cos x\,dx</span></h4>
-<p>Differentiating <span class="tex">x^5</span> six times down to <span class="tex">0</span> yields immediately:</p>
+</div><div class="ex"><h4><span class="n">Example 6</span><span class="nb"><span class="tex">\displaystyle \int x^5 \cos x\,dx</span></span></h4>
+<p>Differentiating <span class="nb"><span class="tex">x^5</span></span> six times down to <span class="nb"><span class="tex">0</span></span> yields immediately:</p>
 <div class="eq"><div class="tex display">\int x^5\cos x\,dx = x^5\sin x + 5x^4\cos x - 20x^3\sin x - 60x^2\cos x + 120x\sin x + 120\cos x + C</div></div>
 
 </div><h4 class="sub" id="s7-1-3"><span class="n">3</span>Cyclic (“Bootstrap”) Tabular Integration</h4>
-<p>You can stop a tabular tableau at <strong>any</strong> row; the product of the final row becomes a remaining integral. When that remaining integral matches the original integral <span class="tex">I</span>, solve algebraically for <span class="tex">I</span>:</p>
+<p>You can stop a tabular tableau at <strong>any</strong> row; the product of the final row becomes a remaining integral. When that remaining integral matches the original integral <span class="nb"><span class="tex">I</span>,</span> solve algebraically for <span class="nb"><span class="tex">I</span>:</span></p>
 <ul>
-<li><strong>Example 8 (<span class="tex">\displaystyle I = \int e^x \sin x\,dx</span>):</strong> After two rows, <span class="tex">I = -e^x\cos x + e^x\sin x - I \implies 2I = e^x(\sin x - \cos x)</span>, so:
+<li><strong>Example 8 <span class="nb">(<span class="tex">\displaystyle I = \int e^x \sin x\,dx</span>):</span></strong> After two rows, <span class="tex">I = -e^x\cos x + e^x\sin x - I \implies 2I = e^x(\sin x - \cos x),</span> so:
 <div class="eq"><div class="tex display">\int e^x\sin x\,dx = \frac{e^x(\sin x - \cos x)}{2} + C</div></div>
 </li>
-<li><strong>Example 9 (<span class="tex">\displaystyle I = \int e^{2x}\cosh(3x)\,dx</span>):</strong> Two rows give <span class="tex">I = \frac{e^{2x}\sinh 3x}{3} - \frac{2e^{2x}\cosh 3x}{9} + \frac{4}{9}I</span>, so <span class="tex">\frac{5}{9}I = \frac{e^{2x}(3\sinh 3x - 2\cosh 3x)}{9}</span>:
+<li><strong>Example 9 <span class="nb">(<span class="tex">\displaystyle I = \int e^{2x}\cosh(3x)\,dx</span>):</span></strong> Two rows give <span class="tex">I = \frac{e^{2x}\sinh 3x}{3} - \frac{2e^{2x}\cosh 3x}{9} + \frac{4}{9}I,</span> so <span class="tex">\frac{5}{9}I = \frac{e^{2x}(3\sinh 3x - 2\cosh 3x)}{9}:</span>
 <div class="eq"><div class="tex display">\int e^{2x}\cosh(3x)\,dx = \frac{e^{2x}(3\sinh 3x - 2\cosh 3x)}{5} + C</div></div>
-</li><li><strong>Example 12 (<span class="tex">\displaystyle I = \int_0^{\pi/12} \sin(2x)\cos(3x)\,dx</span>):</strong> Two rows give <span class="tex">\frac{5}{9}I = \left[\frac{\sin 2x\sin 3x}{3} + \frac{2\cos 2x\cos 3x}{9}\right]_0^{\pi/12}</span>, yielding:</li></ul>
+</li><li><strong>Example 12 (<span class="tex">\displaystyle I = \int_0^{\pi/12} \sin(2x)\cos(3x)\,dx</span>):</strong> Two rows give <span class="tex">\frac{5}{9}I = \left[\frac{\sin 2x\sin 3x}{3} + \frac{2\cos 2x\cos 3x}{9}\right]_0^{\pi/12},</span> yielding:</li></ul>
 <div class="eq"><div class="tex display">\int_0^{\pi/12} \sin(2x)\cos(3x)\,dx = \frac{3\sqrt{2} + 2\sqrt{6} - 8}{20}</div></div>
 
 <h4 class="sub" id="s7-1-4"><span class="n">4</span>Enhanced Tabular Integration (Row Simplification)</h4>
 <p>At any row in a tableau, you may rewrite the two entries into any new pair with the <strong>same product</strong> before continuing.</p>
-<div class="ex"><h4><span class="n">Example 10</span><span class="tex">\displaystyle \int (\ln x)^3\,dx</span></h4>
-<p>Start with <span class="tex">u = (\ln x)^3</span>, <span class="tex">dv = 1</span>. After differentiating to <span class="tex">3(\ln x)^2 \cdot \frac{1}{x}</span> and integrating <span class="tex">1 \to x</span>, cancel the <span class="tex">x</span>'s by rewriting the row as <span class="tex">3(\ln x)^2</span> and <span class="tex">1</span>, and repeat:</p>
+<div class="ex"><h4><span class="n">Example 10</span><span class="nb"><span class="tex">\displaystyle \int (\ln x)^3\,dx</span></span></h4>
+<p>Start with <span class="nb"><span class="tex">u = (\ln x)^3</span>,</span> <span class="nb"><span class="tex">dv = 1</span>.</span> After differentiating to <span class="nb"><span class="tex">3(\ln x)^2 \cdot \frac{1}{x}</span></span> and integrating <span class="nb"><span class="tex">1 \to x</span>,</span> cancel the <span class="nb"><span class="tex">x</span></span>'s by rewriting the row as <span class="nb"><span class="tex">3(\ln x)^2</span></span> and <span class="nb"><span class="tex">1</span>,</span> and repeat:</p>
 <div class="eq"><div class="tex display">\int (\ln x)^3\,dx = x(\ln x)^3 - 3x(\ln x)^2 + 6x\ln x - 6x + C</div></div>
-</div><div class="ex"><h4><span class="n">Example 11</span><span class="tex">\displaystyle \int_1^2 \frac{\ln x}{x^5}\,dx</span></h4>
-<p>Stopping after one row (<span class="tex">u = \ln x</span>, <span class="tex">dv = x^{-5}dx</span>):</p>
+</div><div class="ex"><h4><span class="n">Example 11</span><span class="nb"><span class="tex">\displaystyle \int_1^2 \frac{\ln x}{x^5}\,dx</span></span></h4>
+<p>Stopping after one row <span class="nb">(<span class="tex">u = \ln x</span>,</span> <span class="nb"><span class="tex">dv = x^{-5}dx</span>):</span></p>
 <div class="eq"><div class="tex display">\begin{aligned}
 \int_1^2 \frac{\ln x}{x^5}\,dx &amp;= \left[-\frac{\ln x}{4x^4}\right]_1^2 + \frac{1}{4}\int_1^2 x^{-5}\,dx \\
 &amp;= -\frac{\ln 2}{64} + \frac{15}{256} \\
@@ -138,21 +138,21 @@
 <div class="sec-no">§ 7.2</div>
 <h2>Trigonometric Integrals</h2>
 
-<h4 class="sub" id="s7-2-1"><span class="n">1</span>Products of Sines and Cosines: <span class="tex">\displaystyle \int \sin^m x \cos^n x\,dx</span></h4>
+<h4 class="sub" id="s7-2-1"><span class="n">1</span>Products of Sines and Cosines: <span class="nb"><span class="tex">\displaystyle \int \sin^m x \cos^n x\,dx</span></span></h4>
 <h4>Case A: At Least One Exponent Is Odd</h4>
-<p>Peel off one factor of the odd-powered function to serve as <span class="tex">du</span>, and convert the remaining even power using <span class="tex">\sin^2 x + \cos^2 x = 1</span>.</p>
+<p>Peel off one factor of the odd-powered function to serve as <span class="nb"><span class="tex">du</span>,</span> and convert the remaining even power using <span class="nb"><span class="tex">\sin^2 x + \cos^2 x = 1</span>.</span></p>
 <ul>
-<li><strong>Example 1 (<span class="tex">\displaystyle \int \sin^2 x \cos^3 x\,dx</span>):</strong> Peel off <span class="tex">\cos x\,dx</span> and set <span class="tex">u = \sin x</span>:
+<li><strong>Example 1 <span class="nb">(<span class="tex">\displaystyle \int \sin^2 x \cos^3 x\,dx</span>):</span></strong> Peel off <span class="nb"><span class="tex">\cos x\,dx</span></span> and set <span class="nb"><span class="tex">u = \sin x</span>:</span>
 <div class="eq"><div class="tex display">\int \sin^2 x (1 - \sin^2 x)\cos x\,dx = \frac{\sin^3 x}{3} - \frac{\sin^5 x}{5} + C</div></div>
 </li>
-<li><strong>Example 2 (<span class="tex">\displaystyle \int \sin^5 x \cos^4 x\,dx</span>):</strong> Peel off <span class="tex">\sin x\,dx</span> and set <span class="tex">u = \cos x</span>:
+<li><strong>Example 2 <span class="nb">(<span class="tex">\displaystyle \int \sin^5 x \cos^4 x\,dx</span>):</span></strong> Peel off <span class="nb"><span class="tex">\sin x\,dx</span></span> and set <span class="nb"><span class="tex">u = \cos x</span>:</span>
 <div class="eq"><div class="tex display">-\int (1 - u^2)^2 u^4\,du = -\frac{\cos^5 x}{5} + \frac{2\cos^7 x}{7} - \frac{\cos^9 x}{9} + C</div></div>
 </li><li>
-<p><strong>Example 3 (<span class="tex">\displaystyle \int \sin^3 x \cos^3 x\,dx</span>):</strong> <span class="tex">\dfrac{\sin^4 x}{4} - \dfrac{\sin^6 x}{6} + C</span>.</p>
+<p><strong>Example 3 <span class="nb">(<span class="tex">\displaystyle \int \sin^3 x \cos^3 x\,dx</span>):</span></strong> <span class="nb"><span class="tex">\dfrac{\sin^4 x}{4} - \dfrac{\sin^6 x}{6} + C</span>.</span></p>
 </li><li>
-<p><strong>Example 4 (<span class="tex">\displaystyle \int \cos^5 x\,dx</span>):</strong> <span class="tex">\sin x - \dfrac{2\sin^3 x}{3} + \dfrac{\sin^5 x}{5} + C</span>.</p>
+<p><strong>Example 4 <span class="nb">(<span class="tex">\displaystyle \int \cos^5 x\,dx</span>):</span></strong> <span class="nb"><span class="tex">\sin x - \dfrac{2\sin^3 x}{3} + \dfrac{\sin^5 x}{5} + C</span>.</span></p>
 </li><li>
-<p><strong>Example 5 (<span class="tex">\displaystyle \int \frac{\sin^3(\ln x)}{x}\,dx</span>):</strong> Substitute <span class="tex">u = \ln x \implies -\cos(\ln x) + \dfrac{\cos^3(\ln x)}{3} + C</span>.</p>
+<p><strong>Example 5 <span class="nb">(<span class="tex">\displaystyle \int \frac{\sin^3(\ln x)}{x}\,dx</span>):</span></strong> Substitute <span class="tex">u = \ln x \implies -\cos(\ln x) + \dfrac{\cos^3(\ln x)}{3} + C.</span></p>
 </li></ul>
 <h4>Case B: Both Exponents Are Even</h4>
 <p>Repeatedly apply the half-angle (power-reducing) identities:</p>
@@ -161,41 +161,41 @@
 <li><strong>Example 6 &amp; 7:</strong>
 <div class="eq"><div class="tex display">\int \cos^2 x\,dx = \frac{x}{2} + \frac{\sin 2x}{4} + C, \qquad \int \sin^2 x\,dx = \frac{x}{2} - \frac{\sin 2x}{4} + C</div></div>
 </li>
-<li><strong>Example 8 (<span class="tex">\displaystyle \int \sin^4 x\,dx</span>):</strong> Applying the identity twice yields:
+<li><strong>Example 8 <span class="nb">(<span class="tex">\displaystyle \int \sin^4 x\,dx</span>):</span></strong> Applying the identity twice yields:
 <div class="eq"><div class="tex display">\int \sin^4 x\,dx = \frac{12x - 8\sin 2x + \sin 4x}{32} + C</div></div>
-</li><li><strong>Example 9 (<span class="tex">\displaystyle \int (\sin x \cos x)^4\,dx</span>):</strong></li></ul>
+</li><li><strong>Example 9 <span class="nb">(<span class="tex">\displaystyle \int (\sin x \cos x)^4\,dx</span>):</span></strong></li></ul>
 <div class="eq"><div class="tex display">\int \sin^4 x \cos^4 x\,dx = \frac{3x}{128} - \frac{\sin 4x}{128} + \frac{\sin 8x}{1024} + C</div></div>
 
-<h4 class="sub" id="s7-2-2"><span class="n">2</span>Products of Tangents and Secants: <span class="tex">\displaystyle \int \tan^m x \sec^n x\,dx</span></h4>
-<p>Recall the foundational integrals and identity <span class="tex">\tan^2 x + 1 = \sec^2 x</span>:</p>
+<h4 class="sub" id="s7-2-2"><span class="n">2</span>Products of Tangents and Secants: <span class="nb"><span class="tex">\displaystyle \int \tan^m x \sec^n x\,dx</span></span></h4>
+<p>Recall the foundational integrals and identity <span class="nb"><span class="tex">\tan^2 x + 1 = \sec^2 x</span>:</span></p>
 <ul>
 <li>
-<p><span class="tex">\displaystyle \int \sec x\,dx = \ln|\sec x + \tan x| + C</span>, <span class="tex">\quad \displaystyle \int \csc x\,dx = -\ln|\csc x + \cot x| + C</span></p>
+<p><span class="tex">\displaystyle \int \sec x\,dx = \ln|\sec x + \tan x| + C,</span> <span class="tex">\quad \displaystyle \int \csc x\,dx = -\ln|\csc x + \cot x| + C</span></p>
 </li>
 <li>
-<p><span class="tex">\displaystyle \int \sec^2 x\,dx = \tan x + C</span>, <span class="tex">\quad \displaystyle \int \tan^2 x\,dx = \tan x - x + C</span></p>
+<p><span class="nb"><span class="tex">\displaystyle \int \sec^2 x\,dx = \tan x + C</span>,</span> <span class="tex">\quad \displaystyle \int \tan^2 x\,dx = \tan x - x + C</span></p>
 </li>
 </ul>
 <h4>General Strategy</h4>
 <ul>
 <li>
-<p><strong>If <span class="tex">n</span> is even:</strong> Save <span class="tex">\sec^2 x\,dx</span> and substitute <span class="tex">u = \tan x</span>.</p>
+<p><strong>If <span class="nb"><span class="tex">n</span></span> is even:</strong> Save <span class="nb"><span class="tex">\sec^2 x\,dx</span></span> and substitute <span class="nb"><span class="tex">u = \tan x</span>.</span></p>
 <ul>
-<li><em>Example 14:</em> <span class="tex">\displaystyle \int \tan^4 x \sec^4 x\,dx = \int \tan^4 x(\tan^2 x + 1)\sec^2 x\,dx = \frac{\tan^7 x}{7} + \frac{\tan^5 x}{5} + C</span>.</li>
+<li><em>Example 14:</em> <span class="tex">\displaystyle \int \tan^4 x \sec^4 x\,dx = \int \tan^4 x(\tan^2 x + 1)\sec^2 x\,dx = \frac{\tan^7 x}{7} + \frac{\tan^5 x}{5} + C.</span></li>
 </ul>
 </li>
 <li>
-<p><strong>If <span class="tex">m</span> is odd:</strong> Save <span class="tex">\sec x \tan x\,dx</span> and substitute <span class="tex">u = \sec x</span>.</p>
+<p><strong>If <span class="nb"><span class="tex">m</span></span> is odd:</strong> Save <span class="nb"><span class="tex">\sec x \tan x\,dx</span></span> and substitute <span class="nb"><span class="tex">u = \sec x</span>.</span></p>
 </li>
 <li>
 <p><strong>Otherwise:</strong> Use tabular integration / IBP to reduce the degree.</p>
 <ul>
 <li>
-<p><em>Example 10 (<span class="tex">\displaystyle \int \sec^3 x\,dx</span>):</em> With <span class="tex">u = \sec x</span>, <span class="tex">dv = \sec^2 x\,dx</span>:</p>
+<p><em>Example 10 <span class="nb">(<span class="tex">\displaystyle \int \sec^3 x\,dx</span>):</span></em> With <span class="nb"><span class="tex">u = \sec x</span>,</span> <span class="nb"><span class="tex">dv = \sec^2 x\,dx</span>:</span></p>
 <div class="eq"><div class="tex display">\int \sec^3 x\,dx = \frac{\sec x\tan x + \ln|\sec x + \tan x|}{2} + C</div></div>
 </li>
 <li>
-<p><em>Example 15 (<span class="tex">\displaystyle \int \tan^2 x \sec^3 x\,dx</span>):</em> Combining tabular integration with Example 10:</p>
+<p><em>Example 15 <span class="nb">(<span class="tex">\displaystyle \int \tan^2 x \sec^3 x\,dx</span>):</span></em> Combining tabular integration with Example 10:</p>
 <div class="eq"><div class="tex display">\int \tan^2 x \sec^3 x\,dx = \frac{\tan x \sec^3 x}{4} - \frac{\tan x \sec x + \ln|\sec x + \tan x|}{8} + C</div></div>
 </li>
 </ul>
@@ -207,16 +207,16 @@
 <div class="eq"><div class="tex display">\sin(mx)\cos(nx) = \frac{\sin[(m+n)x] + \sin[(m-n)x]}{2}</div></div>
 <div class="eq"><div class="tex display">\sin(mx)\sin(nx) = \frac{-\cos[(m+n)x] + \cos[(m-n)x]}{2}</div></div>
 <div class="eq"><div class="tex display">\cos(mx)\cos(nx) = \frac{\cos[(m+n)x] + \cos[(m-n)x]}{2}</div></div>
-<p>For positive integers <span class="tex">m, n</span>:</p>
+<p>For positive integers <span class="nb"><span class="tex">m, n</span>:</span></p>
 <ul>
 <li>
-<p>Over <span class="tex">[0, 2\pi]</span>, <span class="tex">\int_0^{2\pi} \sin(mx)\cos(nx)\,dx = 0</span> for <strong>all</strong> <span class="tex">m, n</span>.</p>
+<p>Over <span class="nb"><span class="tex">[0, 2\pi]</span>,</span> <span class="tex">\int_0^{2\pi} \sin(mx)\cos(nx)\,dx = 0</span> for <strong>all</strong> <span class="nb"><span class="tex">m, n</span>.</span></p>
 </li>
 <li>
-<p>For <span class="tex">m \neq n</span>, <span class="tex">\int_0^{2\pi} \sin(mx)\sin(nx)\,dx = 0</span> and <span class="tex">\int_0^{2\pi} \cos(mx)\cos(nx)\,dx = 0</span>.</p>
+<p>For <span class="nb"><span class="tex">m \neq n</span>,</span> <span class="tex">\int_0^{2\pi} \sin(mx)\sin(nx)\,dx = 0</span> and <span class="tex">\int_0^{2\pi} \cos(mx)\cos(nx)\,dx = 0.</span></p>
 </li>
 <li>
-<p>For <span class="tex">m = n</span>, <span class="tex">\int_0^{2\pi} \sin^2(mx)\,dx = \int_0^{2\pi} \cos^2(mx)\,dx = \pi \gt 0</span>.</p>
+<p>For <span class="nb"><span class="tex">m = n</span>,</span> <span class="tex">\int_0^{2\pi} \sin^2(mx)\,dx = \int_0^{2\pi} \cos^2(mx)\,dx = \pi \gt 0.</span></p>
 </li>
 </ul>
 <p>These orthogonality relations are the foundation of <strong>Fourier Analysis</strong> in physics, signal processing, and computer science.</p>
@@ -229,7 +229,7 @@
 <div class="sec-no">§ 7.3</div>
 <h2>Trigonometric <span class="amp">&amp;</span> Hyperbolic Substitutions</h2>
 
-<p>Unlike standard <span class="tex">u</span>-substitution (<span class="tex">u = f(x)</span>), trigonometric and hyperbolic substitutions work “backwards” via <span class="tex">x = f(\theta)</span> or <span class="tex">x = f(u)</span> to eliminate quadratic radicals using Pythagorean identities.</p>
+<p>Unlike standard <span class="nb"><span class="tex">u</span></span>-substitution <span class="nb">(<span class="tex">u = f(x)</span>),</span> trigonometric and hyperbolic substitutions work “backwards” via <span class="nb"><span class="tex">x = f(\theta)</span></span> or <span class="nb"><span class="tex">x = f(u)</span></span> to eliminate quadratic radicals using Pythagorean identities.</p>
 <h4 class="sub" id="s7-3-1"><span class="n">1</span>Summary Chart: Trigonometric vs. Hyperbolic Substitutions</h4>
 <div class="tablewrap"><table class="zoo">
 <thead>
@@ -243,42 +243,42 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center"><span class="tex">\sqrt{a^2 - x^2}</span></td>
-<td style="text-align:center"><span class="tex">x = a\sin\theta</span></td>
-<td style="text-align:center"><span class="tex">a\cos\theta</span></td>
-<td style="text-align:center"><span class="tex">x = a\tanh u</span></td>
-<td style="text-align:center"><span class="tex">a\operatorname{sech} u</span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">\sqrt{a^2 - x^2}</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">x = a\sin\theta</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">a\cos\theta</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">x = a\tanh u</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">a\operatorname{sech} u</span></span></td>
 </tr>
 <tr>
-<td style="text-align:center"><span class="tex">\sqrt{x^2 - a^2}</span></td>
-<td style="text-align:center"><span class="tex">x = a\sec\theta</span></td>
-<td style="text-align:center"><span class="tex">\pm a\tan\theta</span></td>
-<td style="text-align:center"><span class="tex">x = a\cosh u</span></td>
-<td style="text-align:center"><span class="tex">\pm a\sinh u</span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">\sqrt{x^2 - a^2}</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">x = a\sec\theta</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">\pm a\tan\theta</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">x = a\cosh u</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">\pm a\sinh u</span></span></td>
 </tr>
 <tr>
-<td style="text-align:center"><span class="tex">\sqrt{x^2 + a^2}</span></td>
-<td style="text-align:center"><span class="tex">x = a\tan\theta</span></td>
-<td style="text-align:center"><span class="tex">a\sec\theta</span></td>
-<td style="text-align:center"><span class="tex">x = a\sinh u</span></td>
-<td style="text-align:center"><span class="tex">a\cosh u</span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">\sqrt{x^2 + a^2}</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">x = a\tan\theta</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">a\sec\theta</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">x = a\sinh u</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">a\cosh u</span></span></td>
 </tr>
 </tbody>
 </table></div>
 
 <h4 class="sub" id="s7-3-2"><span class="n">2</span>Core Trigonometric Substitution Examples</h4>
 <ol>
-<li><strong><span class="tex">\displaystyle \int \frac{dx}{\sqrt{a^2 - x^2}}</span> (<span class="tex">a \gt 0</span>):</strong> Let <span class="tex">x = a\sin\theta</span>, <span class="tex">dx = a\cos\theta\,d\theta</span> for <span class="tex">\theta \in (-\pi/2, \pi/2)</span>:
+<li><strong><span class="nb"><span class="tex">\displaystyle \int \frac{dx}{\sqrt{a^2 - x^2}}</span></span> <span class="nb">(<span class="tex">a \gt 0</span>):</span></strong> Let <span class="nb"><span class="tex">x = a\sin\theta</span>,</span> <span class="nb"><span class="tex">dx = a\cos\theta\,d\theta</span></span> for <span class="nb"><span class="tex">\theta \in (-\pi/2, \pi/2)</span>:</span>
 <div class="eq"><div class="tex display">\int \frac{a\cos\theta\,d\theta}{a\cos\theta} = \theta + C = \sin^{-1}\!\left(\frac{x}{a}\right) + C</div></div>
 </li>
 <li>
-<p><strong><span class="tex">\displaystyle \int \frac{dx}{\sqrt{x^2 - 1}}</span> (<span class="tex">|x| \gt 1</span>):</strong> Let <span class="tex">x = \sec\theta</span>, <span class="tex">dx = \sec\theta\tan\theta\,d\theta</span>.</p>
+<p><strong><span class="nb"><span class="tex">\displaystyle \int \frac{dx}{\sqrt{x^2 - 1}}</span></span> <span class="nb">(<span class="tex">|x| \gt 1</span>):</span></strong> Let <span class="nb"><span class="tex">x = \sec\theta</span>,</span> <span class="nb"><span class="tex">dx = \sec\theta\tan\theta\,d\theta</span>.</span></p>
 <ul>
 <li>
-<p>For <span class="tex">x \gt 1</span> (<span class="tex">\theta \in (0, \pi/2)</span>, <span class="tex">\tan\theta \gt 0</span>): <span class="tex">\int \sec\theta\,d\theta = \ln\left|x + \sqrt{x^2 - 1}\right| + C</span>.</p>
+<p>For <span class="nb"><span class="tex">x \gt 1</span></span> <span class="nb">(<span class="tex">\theta \in (0, \pi/2)</span>,</span> <span class="nb"><span class="tex">\tan\theta \gt 0</span>):</span> <span class="tex">\int \sec\theta\,d\theta = \ln\left|x + \sqrt{x^2 - 1}\right| + C.</span></p>
 </li>
 <li>
-<p>For <span class="tex">x \lt -1</span> (<span class="tex">\theta \in (\pi/2, \pi)</span>, <span class="tex">\tan\theta \lt 0</span>): <span class="tex">-\int \sec\theta\,d\theta = -\ln\left|x - \sqrt{x^2 - 1}\right| + C = \ln\left|x + \sqrt{x^2 - 1}\right| + C</span>.</p>
+<p>For <span class="nb"><span class="tex">x \lt -1</span></span> <span class="nb">(<span class="tex">\theta \in (\pi/2, \pi)</span>,</span> <span class="nb"><span class="tex">\tan\theta \lt 0</span>):</span> <span class="tex">-\int \sec\theta\,d\theta = -\ln\left|x - \sqrt{x^2 - 1}\right| + C = \ln\left|x + \sqrt{x^2 - 1}\right| + C.</span></p>
 </li>
 <li>
 <p>Both branches unify cleanly into:</p>
@@ -286,30 +286,30 @@
 </li>
 </ul>
 </li><li>
-<p><strong>Completing the Square — <span class="tex">\displaystyle \int \sqrt{x^2 - 6x + 5}\,dx</span>:</strong>
-Write <span class="tex">x^2 - 6x + 5 = (x - 3)^2 - 4</span>, let <span class="tex">u = x - 3 = 2\sec\theta</span>:</p>
+<p><strong>Completing the Square — <span class="nb"><span class="tex">\displaystyle \int \sqrt{x^2 - 6x + 5}\,dx</span>:</span></strong>
+Write <span class="nb"><span class="tex">x^2 - 6x + 5 = (x - 3)^2 - 4</span>,</span> let <span class="nb"><span class="tex">u = x - 3 = 2\sec\theta</span>:</span></p>
 
 <div class="eq"><div class="tex display">\int \sqrt{x^2 - 6x + 5}\,dx = \frac{(x - 3)\sqrt{x^2 - 6x + 5}}{2} - 2\ln\left|x - 3 + \sqrt{x^2 - 6x + 5}\right| + C</div></div>
-</li><li><strong><span class="tex">\displaystyle \int \frac{dx}{\sqrt{x^2 + 1}}</span>:</strong> Let <span class="tex">x = \tan\theta</span>, <span class="tex">dx = \sec^2\theta\,d\theta</span>:
+</li><li><strong><span class="nb"><span class="tex">\displaystyle \int \frac{dx}{\sqrt{x^2 + 1}}</span>:</span></strong> Let <span class="nb"><span class="tex">x = \tan\theta</span>,</span> <span class="nb"><span class="tex">dx = \sec^2\theta\,d\theta</span>:</span>
 <div class="eq"><div class="tex display">\int \sec\theta\,d\theta = \ln\left(x + \sqrt{x^2 + 1}\right) + C</div></div>
-</li><li><strong><span class="tex">\displaystyle \int \sqrt{x^2 + a^2}\,dx</span> (<span class="tex">a \gt 0</span>):</strong> Let <span class="tex">x = a\tan\theta</span>, yielding <span class="tex">a^2\int \sec^3\theta\,d\theta</span>:</li></ol>
+</li><li><strong><span class="nb"><span class="tex">\displaystyle \int \sqrt{x^2 + a^2}\,dx</span></span> <span class="nb">(<span class="tex">a \gt 0</span>):</span></strong> Let <span class="nb"><span class="tex">x = a\tan\theta</span>,</span> yielding <span class="nb"><span class="tex">a^2\int \sec^3\theta\,d\theta</span>:</span></li></ol>
 <div class="eq"><div class="tex display">\int \sqrt{x^2 + a^2}\,dx = \frac{x\sqrt{x^2 + a^2}}{2} + \frac{a^2}{2}\ln\left(x + \sqrt{x^2 + a^2}\right) + C</div></div>
-<p class="aside"><em>(The constant of integration <span class="tex">C</span> absorbs <span class="tex">-\frac{a^2}{2}\ln a</span>.)</em></p>
+<p class="aside"><em>(The constant of integration <span class="nb"><span class="tex">C</span></span> absorbs <span class="nb"><span class="tex">-\frac{a^2}{2}\ln a</span>.)</span></em></p>
 <figure data-live="c2-trig-sub-triangle"><div class="board plot wide" data-fig="c2-trig-sub-triangle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" role="img" class="cfig" data-fig="c2-trig-sub-triangle"><title>A right triangle with hypotenuse a, opposite side x, adjacent side square root of a squared minus x squared, and angle theta.</title><defs><marker id="ah-c2-trig-sub-triangle-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#2A3FA6"/></marker><marker id="ah-c2-trig-sub-triangle-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#8F5212"/></marker><marker id="ah-c2-trig-sub-triangle-k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#121318"/></marker><marker id="ah-c2-trig-sub-triangle-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#7983C2"/></marker><marker id="ah-c2-trig-sub-triangle-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#5A5D66"/></marker><clipPath id="cl-c2-trig-sub-triangle"><rect x="28" y="8" width="482" height="308"/></clipPath></defs><rect class="bg" width="520" height="340" rx="4"/><g clip-path="url(#cl-c2-trig-sub-triangle)"><path class="f1" d="M111.3,252.1 L368.7,252.1 L368.7,59.0 Z"/></g><g clip-path="url(#cl-c2-trig-sub-triangle)"><path class="c1 dr" d="M111.3,252.1 L368.7,252.1 L368.7,59.0 L111.3,252.1"/><path class="c4 thin" d="M349.4,252.1 L349.4,232.8 L368.7,232.8"/><path class="c2" d="M169.3,252.1 L169.3,251.2 L169.2,250.2 L169.2,249.3 L169.1,248.4 L169.1,247.4 L169.0,246.5 L168.9,245.6 L168.8,244.7 L168.7,243.7 L168.5,242.8 L168.4,241.9 L168.2,241.0 L168.0,240.1 L167.8,239.2 L167.6,238.2 L167.4,237.3 L167.1,236.4 L166.8,235.6 L166.6,234.7 L166.3,233.8 L166.0,232.9 L165.7,232.0 L165.3,231.1 L165.0,230.3 L164.6,229.4 L164.3,228.6 L163.9,227.7 L163.5,226.9 L163.1,226.0 L162.6,225.2 L162.2,224.4 L161.8,223.6 L161.3,222.8 L160.8,222.0 L160.3,221.2 L159.8,220.4 L159.3,219.6 L158.8,218.8 L158.2,218.1 L157.7,217.3"/></g><text class="lb a halo" x="184.1" y="233.0" text-anchor="start">θ</text><text class="lb b halo" x="378.7" y="160.6" text-anchor="start">x</text><text class="lb b halo" x="230.0" y="147.6" text-anchor="end">a</text><text class="lb b halo" x="240.0" y="276.1" text-anchor="middle">√(a² − x²)</text></svg></div><figcaption>The reference triangle for x = a sin θ. It turns the radical into a side, √(a² − x²) = a cos θ, and it is how every answer in θ gets translated back into x.</figcaption></figure>
 
 
 <h4 class="sub" id="s7-3-3"><span class="n">3</span>Hyperbolic Substitutions (Often Faster!)</h4>
 <ul>
-<li><strong>Example 12 (<span class="tex">\displaystyle \int \frac{dx}{\sqrt{x^2 + 1}}</span>):</strong> Let <span class="tex">x = \sinh u</span>, <span class="tex">dx = \cosh u\,du</span>:
+<li><strong>Example 12 <span class="nb">(<span class="tex">\displaystyle \int \frac{dx}{\sqrt{x^2 + 1}}</span>):</span></strong> Let <span class="nb"><span class="tex">x = \sinh u</span>,</span> <span class="nb"><span class="tex">dx = \cosh u\,du</span>:</span>
 <div class="eq"><div class="tex display">\begin{aligned}
 \int \frac{\cosh u\,du}{\cosh u} &amp;= u + C \\
 &amp;= \sinh^{-1} x + C \\
 &amp;= \ln\left(x + \sqrt{x^2 + 1}\right) + C
 \end{aligned}</div></div>
 </li>
-<li><strong>Example 13 (<span class="tex">\displaystyle \int_0^b \sqrt{x^2 + a^2}\,dx</span>):</strong> With <span class="tex">x = a\sinh u</span> and <span class="tex">\cosh^2 u = \frac{1 + \cosh 2u}{2}</span>:
+<li><strong>Example 13 <span class="nb">(<span class="tex">\displaystyle \int_0^b \sqrt{x^2 + a^2}\,dx</span>):</span></strong> With <span class="nb"><span class="tex">x = a\sinh u</span></span> and <span class="nb"><span class="tex">\cosh^2 u = \frac{1 + \cosh 2u}{2}</span>:</span>
 <div class="eq"><div class="tex display">\int_0^b \sqrt{x^2 + a^2}\,dx = \frac{a^2}{2}\sinh^{-1}\!\left(\frac{b}{a}\right) + \frac{b\sqrt{b^2 + a^2}}{2}</div></div>
-</li><li><strong>Example 15 (<span class="tex">\displaystyle \int \frac{dx}{a^2 - x^2}</span>):</strong> With <span class="tex">x = a\tanh u</span>, <span class="tex">dx = a\operatorname{sech}^2 u\,du</span>:</li></ul>
+</li><li><strong>Example 15 <span class="nb">(<span class="tex">\displaystyle \int \frac{dx}{a^2 - x^2}</span>):</span></strong> With <span class="nb"><span class="tex">x = a\tanh u</span>,</span> <span class="nb"><span class="tex">dx = a\operatorname{sech}^2 u\,du</span>:</span></li></ul>
 <div class="eq"><div class="tex display">\int \frac{dx}{a^2 - x^2} = \frac{1}{a}\tanh^{-1}\!\left(\frac{x}{a}\right) + C = \frac{1}{2a}\ln\left|\frac{a + x}{a - x}\right| + C</div></div>
 
 </div>
@@ -320,14 +320,14 @@ Write <span class="tex">x^2 - 6x + 5 = (x - 3)^2 - 4</span>, let <span class="te
 <div class="sec-no">§ 7.4</div>
 <h2>The Method of Partial Fractions</h2>
 
-<p>Partial fraction decomposition reverses finding a common denominator, breaking a rational function into simpler pieces that integrate directly into logarithms, power rules, and <span class="tex">\tan^{-1}</span>.</p>
+<p>Partial fraction decomposition reverses finding a common denominator, breaking a rational function into simpler pieces that integrate directly into logarithms, power rules, and <span class="nb"><span class="tex">\tan^{-1}</span>.</span></p>
 <h4 class="sub" id="s7-4-1"><span class="n">1</span>General Setup</h4>
 <ol>
 <li>
-<p><strong>Step 1 (Degree Check):</strong> Ensure <span class="tex">\deg(\text{numerator}) \lt \deg(\text{denominator})</span>. If not, perform <strong>polynomial long division</strong> first.</p>
+<p><strong>Step 1 (Degree Check):</strong> Ensure <span class="tex">\deg(\text{numerator}) \lt \deg(\text{denominator}).</span> If not, perform <strong>polynomial long division</strong> first.</p>
 </li>
 <li>
-<p><strong>Step 2 (Factor):</strong> Factor the denominator completely over the reals into linear factors <span class="tex">(x - a)^n</span> and irreducible quadratic factors <span class="tex">(ax^2 + bx + c)^n</span>.</p>
+<p><strong>Step 2 (Factor):</strong> Factor the denominator completely over the reals into linear factors <span class="nb"><span class="tex">(x - a)^n</span></span> and irreducible quadratic factors <span class="nb"><span class="tex">(ax^2 + bx + c)^n</span>.</span></p>
 </li>
 </ol>
 <div class="tablewrap"><table class="zoo">
@@ -339,11 +339,11 @@ Write <span class="tex">x^2 - 6x + 5 = (x - 3)^2 - 4</span>, let <span class="te
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center"><span class="tex">(x - a)^n</span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">(x - a)^n</span></span></td>
 <td style="text-align:center"><span class="tex">\dfrac{b_1}{x - a} + \dfrac{b_2}{(x - a)^2} + \cdots + \dfrac{b_n}{(x - a)^n}</span></td>
 </tr>
 <tr>
-<td style="text-align:center"><span class="tex">(ax^2 + bx + c)^n</span> <em>(irreducible)</em></td>
+<td style="text-align:center"><span class="nb"><span class="tex">(ax^2 + bx + c)^n</span></span> <em>(irreducible)</em></td>
 <td style="text-align:center"><span class="tex">\dfrac{m_1 x + b_1}{ax^2 + bx + c} + \dfrac{m_2 x + b_2}{(ax^2 + bx + c)^2} + \cdots + \dfrac{m_n x + b_n}{(ax^2 + bx + c)^n}</span></td>
 </tr>
 </tbody>
@@ -352,39 +352,39 @@ Write <span class="tex">x^2 - 6x + 5 = (x - 3)^2 - 4</span>, let <span class="te
 <h4 class="sub" id="s7-4-2"><span class="n">2</span>Worked Examples Across All Cases</h4>
 <h4>Case 1: Distinct Linear Factors</h4>
 <ul>
-<li><strong>Examples 1 &amp; 2:</strong> <span class="tex">\dfrac{x + 5}{x^2 + 5x + 6} = \dfrac{3}{x + 2} - \dfrac{2}{x + 3}</span> (found by plugging in <span class="tex">x = -2</span> and <span class="tex">x = -3</span> after clearing denominators):
+<li><strong>Examples 1 &amp; 2:</strong> <span class="nb"><span class="tex">\dfrac{x + 5}{x^2 + 5x + 6} = \dfrac{3}{x + 2} - \dfrac{2}{x + 3}</span></span> (found by plugging in <span class="nb"><span class="tex">x = -2</span></span> and <span class="nb"><span class="tex">x = -3</span></span> after clearing denominators):
 <div class="eq"><div class="tex display">\int \frac{x + 5}{x^2 + 5x + 6}\,dx = 3\ln|x + 2| - 2\ln|x + 3| + C</div></div>
 </li>
-<li><strong>Examples 3 &amp; 4:</strong> <span class="tex">\dfrac{4 - 10x}{x^3 - 4x} = -\dfrac{1}{x} + \dfrac{3}{x + 2} - \dfrac{2}{x - 2}</span>:</li></ul>
+<li><strong>Examples 3 &amp; 4:</strong> <span class="nb"><span class="tex">\dfrac{4 - 10x}{x^3 - 4x} = -\dfrac{1}{x} + \dfrac{3}{x + 2} - \dfrac{2}{x - 2}</span>:</span></li></ul>
 <div class="eq"><div class="tex display">\int \frac{4 - 10x}{x^3 - 4x}\,dx = -\ln|x| + 3\ln|x + 2| - 2\ln|x - 2| + C</div></div>
 <h4>Case 2: Repeated Linear Factors</h4>
 <ul>
-<li><strong>Examples 5 &amp; 6:</strong> <span class="tex">\dfrac{x^2 + x + 1}{(x + 2)^3} = \dfrac{1}{x + 2} - \dfrac{3}{(x + 2)^2} + \dfrac{3}{(x + 2)^3}</span>:
+<li><strong>Examples 5 &amp; 6:</strong> <span class="tex">\dfrac{x^2 + x + 1}{(x + 2)^3} = \dfrac{1}{x + 2} - \dfrac{3}{(x + 2)^2} + \dfrac{3}{(x + 2)^3}:</span>
 <div class="eq"><div class="tex display">\int \frac{x^2 + x + 1}{(x + 2)^3}\,dx = \ln|x + 2| + \frac{3}{x + 2} - \frac{3}{2(x + 2)^2} + C</div></div>
 </li>
 <li><strong>Examples 7 &amp; 8 (Mixed Linear &amp; Repeated):</strong></li></ul>
 <div class="eq"><div class="tex display">\int \frac{-4x^3 + 20x^2 - 31x + 26}{(x + 2)(x - 2)(x - 3)^2}\,dx = -2\ln|x + 2| + 3\ln|x - 2| - 5\ln|x - 3| - \frac{1}{x - 3} + C</div></div>
-<h4>Case 3: Irreducible Quadratic Factors (and the Complex <span class="tex">x = i</span> Shortcut)</h4>
+<h4>Case 3: Irreducible Quadratic Factors (and the Complex <span class="nb"><span class="tex">x = i</span></span> Shortcut)</h4>
 <ul>
 <li>
-<p><strong>Examples 9 &amp; 10:</strong> <span class="tex">\dfrac{5x^2 + 2x + 3}{(x - 1)(x^2 + 1)} = \dfrac{5}{x - 1} + \dfrac{2}{x^2 + 1} \implies 5\ln|x - 1| + 2\tan^{-1} x + C</span>.</p>
+<p><strong>Examples 9 &amp; 10:</strong> <span class="tex">\dfrac{5x^2 + 2x + 3}{(x - 1)(x^2 + 1)} = \dfrac{5}{x - 1} + \dfrac{2}{x^2 + 1} \implies 5\ln|x - 1| + 2\tan^{-1} x + C.</span></p>
 </li>
 <li>
 <p><strong>Examples 11–13 (Repeated Irreducible Quadratic):</strong></p>
 </li>
 </ul>
 <div class="eq"><div class="tex display">\frac{x^3 + x^2 + x + 3}{(x^2 + 1)^2} = \frac{mx + b}{x^2 + 1} + \frac{nx + c}{(x^2 + 1)^2}</div></div>
-<p>Equating coefficients—or plugging in <span class="tex">x = i</span> into <span class="tex">x^3 + x^2 + x + 3 = (mx + b)(x^2 + 1) + nx + c</span> to get <span class="tex">2 + 0i = c + ni \implies c = 2, n = 0</span>—gives <span class="tex">m = 1, b = 1, n = 0, c = 2</span>. Integrating term-by-term (with <span class="tex">x = \tan\theta</span> on the last term):</p>
+<p>Equating coefficients—or plugging in <span class="nb"><span class="tex">x = i</span></span> into <span class="tex">x^3 + x^2 + x + 3 = (mx + b)(x^2 + 1) + nx + c</span> to get <span class="tex">2 + 0i = c + ni \implies c = 2, n = 0</span>—gives <span class="nb"><span class="tex">m = 1, b = 1, n = 0, c = 2</span>.</span> Integrating term-by-term (with <span class="nb"><span class="tex">x = \tan\theta</span></span> on the last term):</p>
 <div class="eq"><div class="tex display">\int \frac{x^3 + x^2 + x + 3}{(x^2 + 1)^2}\,dx = \frac{1}{2}\ln(x^2 + 1) + 2\tan^{-1} x + \frac{x}{x^2 + 1} + C</div></div>
 <h4>Case 4: Substitution Followed by Partial Fractions</h4>
 <ul>
-<li><strong>Example 14:</strong> <span class="tex">\displaystyle \int \frac{5e^{2x} - 8e^x + 4}{e^{3x} - 3e^{2x} + 2e^x}\cdot e^x\,dx</span> with <span class="tex">u = e^x</span> gives <span class="tex">\frac{2}{u} - \frac{1}{u - 1} + \frac{4}{u - 2}</span>:
+<li><strong>Example 14:</strong> <span class="tex">\displaystyle \int \frac{5e^{2x} - 8e^x + 4}{e^{3x} - 3e^{2x} + 2e^x}\cdot e^x\,dx</span> with <span class="nb"><span class="tex">u = e^x</span></span> gives <span class="nb"><span class="tex">\frac{2}{u} - \frac{1}{u - 1} + \frac{4}{u - 2}</span>:</span>
 <div class="eq"><div class="tex display">2x - \ln|e^x - 1| + 4\ln|e^x - 2| + C</div></div>
 </li>
-<li><strong>Example 15:</strong> With <span class="tex">u = \sin x</span>, the identical rational form gives <span class="tex">2\ln|\sin x| - \ln|\sin x - 1| + 4\ln|\sin x - 2| + C</span>.</li></ul>
+<li><strong>Example 15:</strong> With <span class="nb"><span class="tex">u = \sin x</span>,</span> the identical rational form gives <span class="tex">2\ln|\sin x| - \ln|\sin x - 1| + 4\ln|\sin x - 2| + C.</span></li></ul>
 <h4>Case 5: Polynomial Long Division First</h4>
 <ul>
-<li><strong>Example 16:</strong> Dividing <span class="tex">3x^3 + 19x^2 + 17x - 6</span> by <span class="tex">x^2 + 7x + 10</span> gives <span class="tex">(3x - 2) + \frac{x + 14}{(x + 2)(x + 5)} = 3x - 2 + \frac{4}{x + 2} - \frac{3}{x + 5}</span>:</li>
+<li><strong>Example 16:</strong> Dividing <span class="nb"><span class="tex">3x^3 + 19x^2 + 17x - 6</span></span> by <span class="nb"><span class="tex">x^2 + 7x + 10</span></span> gives <span class="tex">(3x - 2) + \frac{x + 14}{(x + 2)(x + 5)} = 3x - 2 + \frac{4}{x + 2} - \frac{3}{x + 5}:</span></li>
 </ul>
 <div class="eq"><div class="tex display">\int \frac{3x^3 + 19x^2 + 17x - 6}{x^2 + 7x + 10}\,dx = \frac{3}{2}x^2 - 2x + 4\ln|x + 2| - 3\ln|x + 5| + C</div></div>
 
@@ -402,36 +402,36 @@ Write <span class="tex">x^2 - 6x + 5 = (x - 3)^2 - 4</span>, let <span class="te
 <p>If the limit exists and is finite, the integral <strong>converges</strong>; otherwise it <strong>diverges</strong>.</p>
 <ul>
 <li>
-<p><strong>Example 5 (Doubly Infinite):</strong> <span class="tex">\displaystyle \int_{-\infty}^{\infty} \frac{dx}{1 + x^2} = \lim_{n \to \infty}\big[\tan^{-1}(n) - \tan^{-1}(-n)\big] = \frac{\pi}{2} - \left(-\frac{\pi}{2}\right) = \pi</span>.</p>
+<p><strong>Example 5 (Doubly Infinite):</strong> <span class="tex">\displaystyle \int_{-\infty}^{\infty} \frac{dx}{1 + x^2} = \lim_{n \to \infty}\big[\tan^{-1}(n) - \tan^{-1}(-n)\big] = \frac{\pi}{2} - \left(-\frac{\pi}{2}\right) = \pi.</span></p>
 </li>
 <li>
-<p><strong>Example 14 (Laplace Transform of <span class="tex">1</span>):</strong> For <span class="tex">s \gt 0</span>, <span class="tex">\displaystyle \int_0^\infty e^{-st}\,dt = \frac{1}{s}</span>.</p>
+<p><strong>Example 14 (Laplace Transform of <span class="nb"><span class="tex">1</span>):</span></strong> For <span class="nb"><span class="tex">s \gt 0</span>,</span> <span class="nb"><span class="tex">\displaystyle \int_0^\infty e^{-st}\,dt = \frac{1}{s}</span>.</span></p>
 </li>
 </ul>
 
-<h4 class="sub" id="s7-5-2"><span class="n">2</span>Convergence <span class="amp">&amp;</span> Divergence of the <span class="tex">p</span>-Integral</h4>
-<p>There is a striking duality between <span class="tex">p</span>-integrals on <span class="tex">(0, 1]</span> and <span class="tex">[1, \infty)</span>:</p>
+<h4 class="sub" id="s7-5-2"><span class="n">2</span>Convergence <span class="amp">&amp;</span> Divergence of the <span class="nb"><span class="tex">p</span></span>-Integral</h4>
+<p>There is a striking duality between <span class="nb"><span class="tex">p</span></span>-integrals on <span class="nb"><span class="tex">(0, 1]</span></span> and <span class="nb"><span class="tex">[1, \infty)</span>:</span></p>
 <div class="tablewrap"><table class="zoo">
 <thead>
 <tr>
 <th style="text-align:center">Integral</th>
-<th style="text-align:center"><span class="tex">0 \lt p \lt 1</span></th>
-<th style="text-align:center"><span class="tex">p = 1</span></th>
-<th style="text-align:center"><span class="tex">p \gt 1</span></th>
+<th style="text-align:center"><span class="nb"><span class="tex">0 \lt p \lt 1</span></span></th>
+<th style="text-align:center"><span class="nb"><span class="tex">p = 1</span></span></th>
+<th style="text-align:center"><span class="nb"><span class="tex">p \gt 1</span></span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center"><span class="tex">\displaystyle \int_0^1 \frac{dx}{x^p}</span></td>
-<td style="text-align:center"><strong>Converges</strong> to <span class="tex">\dfrac{1}{1 - p}</span></td>
-<td style="text-align:center">Diverges (<span class="tex">\infty</span>)</td>
-<td style="text-align:center">Diverges (<span class="tex">\infty</span>)</td>
+<td style="text-align:center"><span class="nb"><span class="tex">\displaystyle \int_0^1 \frac{dx}{x^p}</span></span></td>
+<td style="text-align:center"><strong>Converges</strong> to <span class="nb"><span class="tex">\dfrac{1}{1 - p}</span></span></td>
+<td style="text-align:center">Diverges <span class="nb">(<span class="tex">\infty</span>)</span></td>
+<td style="text-align:center">Diverges <span class="nb">(<span class="tex">\infty</span>)</span></td>
 </tr>
 <tr>
-<td style="text-align:center"><span class="tex">\displaystyle \int_1^\infty \frac{dx}{x^p}</span></td>
-<td style="text-align:center">Diverges (<span class="tex">\infty</span>)</td>
-<td style="text-align:center">Diverges (<span class="tex">\infty</span>)</td>
-<td style="text-align:center"><strong>Converges</strong> to <span class="tex">\dfrac{1}{p - 1}</span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">\displaystyle \int_1^\infty \frac{dx}{x^p}</span></span></td>
+<td style="text-align:center">Diverges <span class="nb">(<span class="tex">\infty</span>)</span></td>
+<td style="text-align:center">Diverges <span class="nb">(<span class="tex">\infty</span>)</span></td>
+<td style="text-align:center"><strong>Converges</strong> to <span class="nb"><span class="tex">\dfrac{1}{p - 1}</span></span></td>
 </tr>
 </tbody>
 </table></div>
@@ -439,7 +439,7 @@ Write <span class="tex">x^2 - 6x + 5 = (x - 3)^2 - 4</span>, let <span class="te
 
 
 <h4 class="sub" id="s7-5-3"><span class="n">3</span>Integral Comparison Tests</h4>
-<p>For non-negative functions <span class="tex">f(x), g(x)</span>:</p>
+<p>For non-negative functions <span class="nb"><span class="tex">f(x), g(x)</span>:</span></p>
 <ul>
 <li>
 <p><strong>If it’s bigger than something that diverges, it diverges.</strong></p>
@@ -451,10 +451,10 @@ Write <span class="tex">x^2 - 6x + 5 = (x - 3)^2 - 4</span>, let <span class="te
 <h4>Worked Comparison Examples</h4>
 <ul>
 <li>
-<p><strong>Example 10:</strong> <span class="tex">\displaystyle 0 \lt \int_0^1 \frac{dx}{\sqrt{x} + e^x} \le \int_0^1 \frac{dx}{\sqrt{x}} = 2</span> (converges; numerically <span class="tex">\approx 0.7061</span>).</p>
+<p><strong>Example 10:</strong> <span class="tex">\displaystyle 0 \lt \int_0^1 \frac{dx}{\sqrt{x} + e^x} \le \int_0^1 \frac{dx}{\sqrt{x}} = 2</span> (converges; numerically <span class="nb"><span class="tex">\approx 0.7061</span>).</span></p>
 </li>
 <li>
-<p><strong>Example 11:</strong> <span class="tex">\displaystyle 0 \lt \int_1^\infty \frac{dx}{x^3(x^4 + 1)} \le \frac{1}{2}\int_1^\infty \frac{dx}{x^3} = \frac{1}{4}</span> (converges; exact value <span class="tex">\frac{1}{2} - \frac{\pi}{8} \approx 0.1073</span>).</p>
+<p><strong>Example 11:</strong> <span class="tex">\displaystyle 0 \lt \int_1^\infty \frac{dx}{x^3(x^4 + 1)} \le \frac{1}{2}\int_1^\infty \frac{dx}{x^3} = \frac{1}{4}</span> (converges; exact value <span class="nb"><span class="tex">\frac{1}{2} - \frac{\pi}{8} \approx 0.1073</span>).</span></p>
 </li>
 <li>
 <p><strong>Example 12:</strong> <span class="tex">\displaystyle \int_1^\infty \frac{x^2 + 5x + 1}{x^3 + 2x^2 + 3x + 5}\,dx \ge \frac{1}{11}\int_1^\infty \frac{dx}{x} = \infty</span> (diverges).</p>
@@ -462,18 +462,18 @@ Write <span class="tex">x^2 - 6x + 5 = (x - 3)^2 - 4</span>, let <span class="te
 </ul>
 
 <h4 class="sub" id="s7-5-4"><span class="n">4</span>L’Hôpital’s Rule <span class="amp">&amp;</span> Growth-Rate Hierarchy</h4>
-<p>When <span class="tex">\lim_{x \to a} \frac{f(x)}{g(x)}</span> is indeterminate (<span class="tex">\frac{0}{0}</span> or <span class="tex">\frac{\infty}{\infty}</span>), <span class="tex">\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}</span>.</p>
+<p>When <span class="nb"><span class="tex">\lim_{x \to a} \frac{f(x)}{g(x)}</span></span> is indeterminate <span class="nb">(<span class="tex">\frac{0}{0}</span></span> or <span class="nb"><span class="tex">\frac{\infty}{\infty}</span>),</span> <span class="tex">\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}.</span></p>
 <ul>
-<li><strong>Polynomials vs. Exponentials (Examples 16 &amp; 17):</strong> For any polynomial <span class="tex">P(x)</span>, <span class="tex">\lim_{x \to \infty} \frac{P(x)}{e^x} = 0</span>. Combining this with tabular integration yields:
+<li><strong>Polynomials vs. Exponentials (Examples 16 &amp; 17):</strong> For any polynomial <span class="nb"><span class="tex">P(x)</span>,</span> <span class="nb"><span class="tex">\lim_{x \to \infty} \frac{P(x)}{e^x} = 0</span>.</span> Combining this with tabular integration yields:
 <div class="eq"><div class="tex display">\int_0^\infty x^3 e^{-x}\,dx = \lim_{n \to \infty}\left[6 - \frac{n^3 + 3n^2 + 6n + 6}{e^n}\right] = 6</div></div>
 </li>
 <li><strong>Damped Oscillation via Squeeze Theorem (Example 18):</strong>
 <div class="eq"><div class="tex display">\int_0^\infty e^{-x}\sin(4x)\,dx = \frac{4}{17}</div></div>
-</li><li><strong>Logarithms vs. Powers (Example 19):</strong> For any <span class="tex">a \gt 1</span> (e.g., <span class="tex">a = 2</span>), substituting <span class="tex">u = \ln x</span> shows:</li></ul>
+</li><li><strong>Logarithms vs. Powers (Example 19):</strong> For any <span class="nb"><span class="tex">a \gt 1</span></span> (e.g., <span class="nb"><span class="tex">a = 2</span>),</span> substituting <span class="nb"><span class="tex">u = \ln x</span></span> shows:</li></ul>
 <div class="eq"><div class="tex display">\int_a^\infty \frac{dx}{x\ln x} = \lim_{n \to \infty}\Big[\ln(\ln n) - \ln(\ln a)\Big] = \infty</div></div>
-<p>Even though <span class="tex">\int_1^\infty \frac{dx}{x^{1+\varepsilon}}</span> converges for any <span class="tex">\varepsilon \gt 0</span>, a single <span class="tex">\ln x</span> factor is not enough to push <span class="tex">1/x</span> over the convergence threshold:</p>
+<p>Even though <span class="nb"><span class="tex">\int_1^\infty \frac{dx}{x^{1+\varepsilon}}</span></span> converges for any <span class="nb"><span class="tex">\varepsilon \gt 0</span>,</span> a single <span class="nb"><span class="tex">\ln x</span></span> factor is not enough to push <span class="nb"><span class="tex">1/x</span></span> over the convergence threshold:</p>
 <div class="box"><span class="tag">Growth Hierarchy</span>
-<p>Logarithms grow slower than polynomials, which grow slower than exponentials (<span class="tex">\ln x \ll x^\varepsilon \ll e^x</span>).</p>
+<p>Logarithms grow slower than polynomials, which grow slower than exponentials <span class="nb">(<span class="tex">\ln x \ll x^\varepsilon \ll e^x</span>).</span></p>
 </div>
 
 </div>
@@ -491,7 +491,7 @@ Write <span class="tex">x^2 - 6x + 5 = (x - 3)^2 - 4</span>, let <span class="te
 <p>Verify integration by parts, partial fractions (<code>sp.apart</code>), and improper integrals symbolically with <code>SymPy</code>.</p>
 </li>
 <li>
-<p>Implement <strong>Simpson’s Rule</strong> from scratch for <span class="tex">\int_0^1 e^{-x^2}\,dx</span> and compare against <code>scipy.integrate.quad</code>.</p>
+<p>Implement <strong>Simpson’s Rule</strong> from scratch for <span class="nb"><span class="tex">\int_0^1 e^{-x^2}\,dx</span></span> and compare against <code>scipy.integrate.quad</code>.</p>
 </li>
 </ol>
 
@@ -500,13 +500,13 @@ Write <span class="tex">x^2 - 6x + 5 = (x - 3)^2 - 4</span>, let <span class="te
 <div class="pybody">
 <ol>
 <li>
-<p>Evaluate <span class="tex">\int_0^1 x e^{2x}\,dx</span>.</p>
+<p>Evaluate <span class="nb"><span class="tex">\int_0^1 x e^{2x}\,dx</span>.</span></p>
 </li>
 <li>
-<p>Compute the partial fraction decomposition of <span class="tex">\frac{7x^2 + 12x - 45}{x^3 - 9x}</span> using <code>sp.apart</code>.</p>
+<p>Compute the partial fraction decomposition of <span class="nb"><span class="tex">\frac{7x^2 + 12x - 45}{x^3 - 9x}</span></span> using <code>sp.apart</code>.</p>
 </li>
 <li>
-<p>Evaluate the improper integral <span class="tex">\int_0^\infty \frac{1}{x^2 + 1}\,dx</span>.</p>
+<p>Evaluate the improper integral <span class="nb"><span class="tex">\int_0^\infty \frac{1}{x^2 + 1}\,dx</span>.</span></p>
 </li>
 </ol>
 
@@ -531,7 +531,7 @@ assert sp.simplify(ibp_val - (sp.E**2 + 1)/4) == 0 and imp_val == sp.pi / 2</cod
 <details class="pylab">
 <summary><span class="badge">Optional · Python</span><span class="t">Exercise 2: Simpson’s Rule vs. <code>scipy.integrate.quad</code> on the Gaussian Integral</span></summary>
 <div class="pybody">
-<p>Implement <code>simpsons_rule(f, a, b, n)</code> (even <span class="tex">n</span>) to approximate <span class="tex">\int_0^1 e^{-x^2}\,dx</span> with <span class="tex">n = 10</span> and compare against <code>scipy.integrate.quad</code>.</p>
+<p>Implement <code>simpsons_rule(f, a, b, n)</code> (even <span class="nb"><span class="tex">n</span>)</span> to approximate <span class="nb"><span class="tex">\int_0^1 e^{-x^2}\,dx</span></span> with <span class="nb"><span class="tex">n = 10</span></span> and compare against <code>scipy.integrate.quad</code>.</p>
 
 <div class="code">
   <div class="code-bar"><span class="fname"><b>lab2</b> — exercise 2</span><button class="copy" type="button">Copy</button></div>
@@ -570,7 +570,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_0^1 x e^{2x}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Tabular integration gives <span class="tex">\left[\left(\frac{x}{2} - \frac{1}{4}\right)e^{2x}\right]_0^1 = \frac{1}{4}e^2 - \left(-\frac{1}{4}\right) = \dfrac{e^2 + 1}{4}</span>.</p>
+    <div class="sol"><p>Tabular integration gives <span class="tex">\left[\left(\frac{x}{2} - \frac{1}{4}\right)e^{2x}\right]_0^1 = \frac{1}{4}e^2 - \left(-\frac{1}{4}\right) = \dfrac{e^2 + 1}{4}.</span></p>
 </div>
   </details>
 </div>
@@ -580,7 +580,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int x^2 \cos x\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Tabular integration: <span class="tex">x^2\sin x + 2x\cos x - 2\sin x + C</span>.</p>
+    <div class="sol"><p>Tabular integration: <span class="nb"><span class="tex">x^2\sin x + 2x\cos x - 2\sin x + C</span>.</span></p>
 </div>
   </details>
 </div>
@@ -590,17 +590,17 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int x^3 e^x\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Tabular integration: <span class="tex">(x^3 - 3x^2 + 6x - 6)e^x + C</span>.</p>
+    <div class="sol"><p>Tabular integration: <span class="tex">(x^3 - 3x^2 + 6x - 6)e^x + C.</span></p>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex4">
   <div class="prob-head"><span class="pn">Exercise 4</span></div>
-  <div class="prob-body"><p><span class="tex">\displaystyle \int e^{5x}\sin(2x)\,dx</span> <em>(cycling integration by parts)</em></p>
+  <div class="prob-body"><p><span class="nb"><span class="tex">\displaystyle \int e^{5x}\sin(2x)\,dx</span></span> <em>(cycling integration by parts)</em></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Integrating by parts twice yields <span class="tex">I = \frac{1}{5}e^{5x}\sin(2x) - \frac{2}{25}e^{5x}\cos(2x) - \frac{4}{25}I \implies I = \dfrac{e^{5x}\big(5\sin(2x) - 2\cos(2x)\big)}{29} + C</span>.</p>
+    <div class="sol"><p>Integrating by parts twice yields <span class="tex">I = \frac{1}{5}e^{5x}\sin(2x) - \frac{2}{25}e^{5x}\cos(2x) - \frac{4}{25}I \implies I = \dfrac{e^{5x}\big(5\sin(2x) - 2\cos(2x)\big)}{29} + C.</span></p>
 </div>
   </details>
 </div>
@@ -610,7 +610,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int \ln(2x + 1)\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Let <span class="tex">u = \ln(2x+1),\ dv = dx</span>: <span class="tex">\left(x + \dfrac{1}{2}\right)\ln(2x + 1) - x + C</span>.</p>
+    <div class="sol"><p>Let <span class="nb"><span class="tex">u = \ln(2x+1),\ dv = dx</span>:</span> <span class="nb"><span class="tex">\left(x + \dfrac{1}{2}\right)\ln(2x + 1) - x + C</span>.</span></p>
 </div>
   </details>
 </div>
@@ -627,7 +627,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int \frac{x - 6}{x^2 - 3x}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{x - 6}{x(x - 3)} = \dfrac{2}{x} - \dfrac{1}{x - 3} \implies 2\ln|x| - \ln|x - 3| + C</span>.</p>
+    <div class="sol"><p><span class="tex">\dfrac{x - 6}{x(x - 3)} = \dfrac{2}{x} - \dfrac{1}{x - 3} \implies 2\ln|x| - \ln|x - 3| + C.</span></p>
 </div>
   </details>
 </div>
@@ -637,7 +637,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int \frac{1}{x^2 - 5x + 6}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{1}{(x - 3)(x - 2)} = \dfrac{1}{x - 3} - \dfrac{1}{x - 2} \implies \ln\left|\dfrac{x - 3}{x - 2}\right| + C</span>.</p>
+    <div class="sol"><p><span class="tex">\dfrac{1}{(x - 3)(x - 2)} = \dfrac{1}{x - 3} - \dfrac{1}{x - 2} \implies \ln\left|\dfrac{x - 3}{x - 2}\right| + C.</span></p>
 </div>
   </details>
 </div>
@@ -647,7 +647,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int \frac{7x^2 + 12x - 45}{x^3 - 9x}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{7x^2 + 12x - 45}{x(x + 3)(x - 3)} = \dfrac{5}{x} - \dfrac{1}{x + 3} + \dfrac{3}{x - 3} \implies 5\ln|x| - \ln|x + 3| + 3\ln|x - 3| + C</span>.</p>
+    <div class="sol"><p><span class="tex">\dfrac{7x^2 + 12x - 45}{x(x + 3)(x - 3)} = \dfrac{5}{x} - \dfrac{1}{x + 3} + \dfrac{3}{x - 3} \implies 5\ln|x| - \ln|x + 3| + 3\ln|x - 3| + C.</span></p>
 </div>
   </details>
 </div>
@@ -657,7 +657,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_2^3 \frac{dx}{x^2 - x}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\int_2^3 \left(\frac{1}{x - 1} - \frac{1}{x}\right)dx = \left[\ln\frac{x - 1}{x}\right]_2^3 = \ln\frac{2}{3} - \ln\frac{1}{2} = \ln\!\left(\dfrac{4}{3}\right)</span>.</p>
+    <div class="sol"><p><span class="tex">\int_2^3 \left(\frac{1}{x - 1} - \frac{1}{x}\right)dx = \left[\ln\frac{x - 1}{x}\right]_2^3 = \ln\frac{2}{3} - \ln\frac{1}{2} = \ln\!\left(\dfrac{4}{3}\right).</span></p>
 </div>
   </details>
 </div>
@@ -674,7 +674,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_1^\infty \frac{1}{x^e}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">p</span>-integral with <span class="tex">p = e \gt 1</span>: converges to <span class="tex">\dfrac{1}{e - 1}</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">p</span></span>-integral with <span class="nb"><span class="tex">p = e \gt 1</span>:</span> converges to <span class="nb"><span class="tex">\dfrac{1}{e - 1}</span>.</span></p>
 </div>
   </details>
 </div>
@@ -684,7 +684,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_0^1 \frac{1}{x^{\pi - e}}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">p</span>-integral on <span class="tex">(0, 1]</span> with <span class="tex">p = \pi - e \approx 0.423 \lt 1</span>: converges to <span class="tex">\dfrac{1}{1 - \pi + e}</span>.</p>
+    <div class="sol"><p><span class="nb"><span class="tex">p</span></span>-integral on <span class="nb"><span class="tex">(0, 1]</span></span> with <span class="nb"><span class="tex">p = \pi - e \approx 0.423 \lt 1</span>:</span> converges to <span class="nb"><span class="tex">\dfrac{1}{1 - \pi + e}</span>.</span></p>
 </div>
   </details>
 </div>
@@ -694,7 +694,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_0^1 \frac{1}{\sqrt{1 - x}}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Let <span class="tex">u = 1 - x</span>: <span class="tex">\lim_{h\to 0^+}\int_h^1 u^{-1/2}\,du = \lim_{h\to 0^+}(2 - 2\sqrt{h}) = 2</span>.</p>
+    <div class="sol"><p>Let <span class="nb"><span class="tex">u = 1 - x</span>:</span> <span class="tex">\lim_{h\to 0^+}\int_h^1 u^{-1/2}\,du = \lim_{h\to 0^+}(2 - 2\sqrt{h}) = 2.</span></p>
 </div>
   </details>
 </div>
@@ -704,7 +704,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_{-\infty}^0 \frac{dx}{x^2 + 1}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\lim_{a\to -\infty}\big[\tan^{-1}(0) - \tan^{-1}(a)\big] = 0 - \left(-\frac{\pi}{2}\right) = \dfrac{\pi}{2}</span>.</p>
+    <div class="sol"><p><span class="tex">\lim_{a\to -\infty}\big[\tan^{-1}(0) - \tan^{-1}(a)\big] = 0 - \left(-\frac{\pi}{2}\right) = \dfrac{\pi}{2}.</span></p>
 </div>
   </details>
 </div>
@@ -714,7 +714,7 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_0^e \ln x\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\lim_{h\to 0^+}\big[x\ln x - x\big]_h^e = (e - e) - \lim_{h\to 0^+}(h\ln h - h) = 0 - 0 = 0</span>.</p>
+    <div class="sol"><p><span class="tex">\lim_{h\to 0^+}\big[x\ln x - x\big]_h^e = (e - e) - \lim_{h\to 0^+}(h\ln h - h) = 0 - 0 = 0.</span></p>
 </div>
   </details>
 </div>
