@@ -12,6 +12,14 @@ All six trigonometric functions are built from $`\sin x`$ and $`\cos x`$ via div
 \frac{d}{dx}(\sin x) = \cos x \qquad \text{and} \qquad \frac{d}{dx}(\cos x) = -\sin x
 ```
 
+Here is how the first of these comes out of the limit definition. By the addition formula $`\sin(x + h) = \sin x\cos h + \cos x\sin h`$,
+
+```math
+\frac{\sin(x + h) - \sin x}{h} = \sin x \cdot \frac{\cos h - 1}{h} + \cos x \cdot \frac{\sin h}{h}
+```
+
+As $`h \to 0`$ the first fraction tends to $`0`$ and the second to $`1`$, leaving $`\cos x`$. The derivative of the cosine is found in the same way from the addition formula for $`\cos(x + h)`$. Both limits require the angle to be measured in **radians**, and so do all the formulas of this section.
+
 ## 1. Deriving the Remaining Four via the Quotient Rule
 
 * **Tangent:**
@@ -43,6 +51,8 @@ All six trigonometric functions are built from $`\sin x`$ and $`\cos x`$ via div
 \frac{d}{dx}(\cot x) = -\csc^2 x, \qquad \frac{d}{dx}(\csc x) = -\csc x\cot x
 ```
 
+A pattern helps in remembering the six. The derivatives of the three "co" functions (cosine, cotangent, cosecant) carry a minus sign, and each is obtained from its partner's formula by exchanging every function with its co-function.
+
 ---
 
 ## 2. Summary Table & Chain Rule Examples
@@ -65,3 +75,41 @@ All six trigonometric functions are built from $`\sin x`$ and $`\cos x`$ via div
 ![The graphs of sine and cosine with short tangent segments on the sine curve at 0, pi over 2 and pi.](../../figures/c1-sine-cosine.svg)
 
 *Figure. At every x the slope of the sine curve is the height of the cosine curve: steepest (slope 1) at 0, flat at π/2, steepest downhill (slope −1) at π.*
+
+### Example: Trigonometric functions with the other rules
+
+The six formulas combine with the Product, Quotient and Chain Rules like any others.
+
+* A product: $`\dfrac{d}{dx}\big[x^2\sin x\big] = 2x\sin x + x^2\cos x`$.
+
+* An inside function: $`\dfrac{d}{dx}\big[\cos(3x)\big] = -3\sin(3x)`$.
+
+* A power of a trigonometric function. Remember that $`\sin^3 x`$ means $`(\sin x)^3`$, so the outside function is the cube:
+
+```math
+\frac{d}{dx}\big[\sin^3 x\big] = 3\sin^2 x\cos x
+```
+
+* Three layers:
+
+```math
+\frac{d}{dx}\big[\tan^2(5x)\big] = 2\tan(5x)\cdot\sec^2(5x)\cdot 5 = 10\tan(5x)\sec^2(5x)
+```
+
+### Example: A tangent line to the sine curve
+
+At $`x = \tfrac{\pi}{3}`$ the sine curve has height $`\sin\tfrac{\pi}{3} = \tfrac{\sqrt{3}}{2}`$ and slope $`\cos\tfrac{\pi}{3} = \tfrac{1}{2}`$, so its tangent line there is
+
+```math
+y = \frac{\sqrt{3}}{2} + \frac{1}{2}\left(x - \frac{\pi}{3}\right)
+```
+
+### Simple harmonic motion
+
+A weight bobbing on a spring has position $`s(t) = A\cos(\omega t)`$. Differentiating twice with the Chain Rule,
+
+```math
+v(t) = -A\omega\sin(\omega t), \qquad a(t) = -A\omega^2\cos(\omega t) = -\omega^2\,s(t)
+```
+
+The acceleration is proportional to the position and opposite in sign: the farther the weight is from its resting point, the harder it is pulled back. Sines and cosines are the functions whose second derivatives are negative multiples of themselves, and that is why they describe everything that vibrates.

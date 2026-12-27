@@ -24,6 +24,16 @@ The Chain Rule is absolutely essential; the **Quotient Rule** is occasionally us
 
 Memorable verbal form: *"low d-high minus high d-low, over the square of what's below."*
 
+The order of the two terms in the numerator matters, because of the minus sign: the term containing the derivative of the *numerator* comes first. (In the Product Rule the two terms are added, so no such care is needed.) The verbal form builds the correct order into the rhyme, with "high" for the numerator and "low" for the denominator.
+
+A check on a case with a known answer guards against a slip. For $`\dfrac{x^5}{x^2} = x^3`$ the rule gives
+
+```math
+\frac{(x^2)(5x^4) - (x^5)(2x)}{(x^2)^2} = \frac{3x^6}{x^4} = 3x^2
+```
+
+as it should.
+
 ---
 
 ## 2. Worked Examples
@@ -47,3 +57,19 @@ Memorable verbal form: *"low d-high minus high d-low, over the square of what's 
 ```math
 \frac{d}{dx}\left(\frac{f(x)}{g(x)}\right) = \frac{g(x)\big(-g(x)\big) - f(x)\big(-2f(x)\big)}{\big[g(x)\big]^2} = \frac{2\big[f(x)\big]^2 - \big[g(x)\big]^2}{\big[g(x)\big]^2}
 ```
+
+The second and third examples are deliberately abstract. They test whether the rule has been learned as a pattern and not merely as a recipe for polynomials. All that is ever needed is the derivative of the top and the derivative of the bottom, wherever they come from.
+
+### Example: Where a rational function is flat
+
+Find the points where the graph of $`y = \dfrac{x}{x^2 + 1}`$ has a horizontal tangent.
+
+```math
+\frac{dy}{dx} = \frac{(x^2 + 1)(1) - x(2x)}{(x^2 + 1)^2} = \frac{1 - x^2}{(x^2 + 1)^2}
+```
+
+A fraction is zero only where its numerator is zero, so the tangent is horizontal at $`x = \pm 1`$, at the points $`\left(1, \tfrac{1}{2}\right)`$ and $`\left(-1, -\tfrac{1}{2}\right)`$. They are the highest and the lowest points of the graph. The symmetry of the answer is no accident: this is the odd function that was tested in Section 1.1.
+
+### When not to use it
+
+If the denominator is a constant, or a single power of $`x`$, the Quotient Rule is more trouble than it is worth. Write $`\dfrac{x^3 + 2}{5}`$ as $`\tfrac{1}{5}(x^3 + 2)`$ and $`\dfrac{7}{x^4}`$ as $`7x^{-4}`$, and use the simpler rules.
