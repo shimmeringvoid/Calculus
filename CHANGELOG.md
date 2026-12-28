@@ -1,5 +1,17 @@
 # Changelog
 
+## Live graphs switched on
+
+The site now has a Desmos API key of its own, set in `assets/config.js`. An
+"Explore this graph live" button appears under each of the 27 figures that have
+a live version. Pressing it swaps the drawing for a Desmos graph with sliders;
+pressing it again brings the drawing back.
+
+A Desmos key travels in the address of the Desmos script whenever a visitor
+opens a live graph, so anyone can read it there. It is not a password, and it
+is meant to sit in the page. If you copy the site, please get a key of your own
+at <https://www.desmos.com/my-api>.
+
 ## Exercise solutions set out in full
 
 The solutions to the exercises were written the way a printed answer key
