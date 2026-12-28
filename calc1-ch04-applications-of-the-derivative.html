@@ -663,7 +663,24 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>Find the linearization of <span class="nb"><span class="tex">f(x) = x^4 - 2x^3 + 5x + 3</span></span> at <span class="nb"><span class="tex">a = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">f(1) = 7</span>,</span> <span class="tex">f'(x) = 4x^3 - 6x^2 + 5 \implies f'(1) = 3.</span> Thus <span class="tex">L(x) = 7 + 3(x - 1) = 3x + 4.</span></p>
+    <div class="sol"><p>The linearization of <span class="nb"><span class="tex">f</span></span> at <span class="nb"><span class="tex">x = a</span></span> is the tangent line there, written as a function:</p>
+<div class="eq"><div class="tex display">L(x) = f(a) + f'(a)\,(x - a)</div></div>
+<p>So two numbers are needed, <span class="nb"><span class="tex">f(1)</span></span> and <span class="nb"><span class="tex">f'(1)</span>.</span></p>
+<p><em>The value at <span class="nb"><span class="tex">a = 1</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f(1) &amp;= 1^4 - 2(1)^3 + 5(1) + 3 \\
+&amp;= 1 - 2 + 5 + 3 \\
+&amp;= 7
+\end{aligned}</div></div>
+<p><em>The slope at <span class="nb"><span class="tex">a = 1</span>.</span></em></p>
+<div class="eq"><div class="tex display">f'(x) = 4x^3 - 6x^2 + 5</div></div>
+<div class="eq"><div class="tex display">f'(1) = 4 - 6 + 5 = 3</div></div>
+<p><em>The linearization.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+L(x) &amp;= f(1) + f'(1)\,(x - 1) \\
+&amp;= 7 + 3(x - 1) \\
+&amp;= 3x + 4
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -673,7 +690,18 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p><em>(Continuation of #1)</em> Find the absolute error <span class="nb"><span class="tex">|f(1.1) - L(1.1)|</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">L(1.1) = 7.3</span>,</span> <span class="tex">f(1.1) = 7.3021 \implies |f(1.1) - L(1.1)| = 0.0021.</span></p>
+    <div class="sol"><p>From Exercise 1, <span class="nb"><span class="tex">L(x) = 3x + 4</span>.</span></p>
+<p><em>The approximate value.</em></p>
+<div class="eq"><div class="tex display">L(1.1) = 3(1.1) + 4 = 7.3</div></div>
+<p><em>The exact value.</em> Since <span class="nb"><span class="tex">1.1^3 = 1.331</span></span> and <span class="nb"><span class="tex">1.1^4 = 1.4641</span>,</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f(1.1) &amp;= 1.4641 - 2(1.331) + 5(1.1) + 3 \\
+&amp;= 1.4641 - 2.662 + 5.5 + 3 \\
+&amp;= 7.3021
+\end{aligned}</div></div>
+<p><em>The absolute error.</em></p>
+<div class="eq"><div class="tex display">\vert f(1.1) - L(1.1) \vert = \vert 7.3021 - 7.3 \vert = 0.0021</div></div>
+<p>The tangent line is off by about two thousandths at a distance of <span class="nb"><span class="tex">0.1</span></span> from the point of tangency.</p>
 </div>
   </details>
 </div>
@@ -683,7 +711,18 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>Find the linearization of <span class="nb"><span class="tex">g(x) = x^2\sin(\pi x/2)</span></span> at <span class="nb"><span class="tex">a = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">g(1) = 1</span>,</span> <span class="tex">g'(1) = 2(1)(1) + 1^2(\frac{\pi}{2})(0) = 2 \implies L(x) = 2x - 1.</span></p>
+    <div class="sol"><p><em>The value at <span class="nb"><span class="tex">a = 1</span>.</span></em></p>
+<div class="eq"><div class="tex display">g(1) = 1^2\,\sin\frac{\pi}{2} = 1</div></div>
+<p><em>The derivative.</em> The function is a product, and its second factor needs the Chain Rule:</p>
+<div class="eq"><div class="tex display">g'(x) = 2x\,\sin\!\left(\frac{\pi x}{2}\right) + x^2\cdot\frac{\pi}{2}\cos\!\left(\frac{\pi x}{2}\right)</div></div>
+<p><em>The slope at <span class="nb"><span class="tex">a = 1</span>.</span></em> Here <span class="nb"><span class="tex">\sin\frac{\pi}{2} = 1</span></span> and <span class="nb"><span class="tex">\cos\frac{\pi}{2} = 0</span>,</span> so the second term drops out:</p>
+<div class="eq"><div class="tex display">g'(1) = 2(1)(1) + 1^2\cdot\frac{\pi}{2}\cdot 0 = 2</div></div>
+<p><em>The linearization.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+L(x) &amp;= g(1) + g'(1)\,(x - 1) \\
+&amp;= 1 + 2(x - 1) \\
+&amp;= 2x - 1
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -693,7 +732,13 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>Find the linearization of <span class="nb"><span class="tex">s(x) = \sin x</span></span> at <span class="nb"><span class="tex">a = 0</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">s(0) = 0,\ s'(0) = 1 \implies L(x) = x.</span></p>
+    <div class="sol"><p><em>The value at <span class="nb"><span class="tex">a = 0</span>.</span></em></p>
+<div class="eq"><div class="tex display">s(0) = \sin 0 = 0</div></div>
+<p><em>The slope at <span class="nb"><span class="tex">a = 0</span>.</span></em></p>
+<div class="eq"><div class="tex display">s'(x) = \cos x \qquad\Longrightarrow\qquad s'(0) = \cos 0 = 1</div></div>
+<p><em>The linearization.</em></p>
+<div class="eq"><div class="tex display">L(x) = s(0) + s'(0)\,(x - 0) = 0 + 1\cdot x = x</div></div>
+<p>This is the familiar approximation <span class="nb"><span class="tex">\sin x \approx x</span></span> for small <span class="nb"><span class="tex">x</span>.</span></p>
 </div>
   </details>
 </div>
@@ -703,7 +748,18 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>Find the linearization of <span class="nb"><span class="tex">f(x) = \sin(\pi/x)</span></span> at <span class="nb"><span class="tex">a = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(1) = 0,\ f'(x) = -\frac{\pi}{x^2}\cos(\pi/x) \implies f'(1) = \pi \implies L(x) = \pi(x - 1) = \pi x - \pi.</span></p>
+    <div class="sol"><p><em>The value at <span class="nb"><span class="tex">a = 1</span>.</span></em></p>
+<div class="eq"><div class="tex display">f(1) = \sin\pi = 0</div></div>
+<p><em>The derivative.</em> The inner function is <span class="nb"><span class="tex">\dfrac{\pi}{x} = \pi x^{-1}</span>,</span> whose derivative is <span class="nb"><span class="tex">-\dfrac{\pi}{x^2}</span>.</span> By the Chain Rule,</p>
+<div class="eq"><div class="tex display">f'(x) = \cos\!\left(\frac{\pi}{x}\right)\cdot\left(-\frac{\pi}{x^2}\right)</div></div>
+<p><em>The slope at <span class="nb"><span class="tex">a = 1</span>.</span></em> Since <span class="nb"><span class="tex">\cos\pi = -1</span>,</span></p>
+<div class="eq"><div class="tex display">f'(1) = (-1)\cdot(-\pi) = \pi</div></div>
+<p><em>The linearization.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+L(x) &amp;= f(1) + f'(1)\,(x - 1) \\
+&amp;= 0 + \pi\,(x - 1) \\
+&amp;= \pi x - \pi
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -713,7 +769,27 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>Find the linearization of <span class="nb"><span class="tex">h(x) = \tan(-4\pi/x^2)</span></span> at <span class="nb"><span class="tex">a = 4</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">h(4) = \tan(-\pi/4) = -1</span>,</span> <span class="tex">h'(x) = \sec^2(-4\pi/x^2)\cdot\frac{8\pi}{x^3} \implies h'(4) = 2\cdot\frac{\pi}{8} = \frac{\pi}{4}.</span> Thus <span class="nb"><span class="tex">L(x) = -1 + \frac{\pi}{4}(x - 4)</span>.</span></p>
+    <div class="sol"><p>Write the inner function as</p>
+<div class="eq"><div class="tex display">u(x) = -\frac{4\pi}{x^2} = -4\pi x^{-2}</div></div>
+<p>so that <span class="nb"><span class="tex">h(x) = \tan u</span>.</span></p>
+<p><em>The value at <span class="nb"><span class="tex">a = 4</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+u(4) = -\frac{4\pi}{16} = -\frac{\pi}{4} \\[4pt]
+h(4) = \tan\!\left(-\frac{\pi}{4}\right) = -1
+\end{gathered}</div></div>
+<p><em>The derivative.</em> First the inner function:</p>
+<div class="eq"><div class="tex display">u'(x) = 8\pi x^{-3} = \frac{8\pi}{x^3}</div></div>
+<p>Then, by the Chain Rule,</p>
+<div class="eq"><div class="tex display">h'(x) = \sec^2(u)\cdot u'(x) = \sec^2\!\left(-\frac{4\pi}{x^2}\right)\cdot\frac{8\pi}{x^3}</div></div>
+<p><em>The slope at <span class="nb"><span class="tex">a = 4</span>.</span></em> Two numbers are needed:</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\sec^2\!\left(-\frac{\pi}{4}\right) = \frac{1}{\cos^2(\pi/4)} = \frac{1}{1/2} = 2 \\[4pt]
+u'(4) = \frac{8\pi}{64} = \frac{\pi}{8}
+\end{gathered}</div></div>
+<p>Their product is the slope:</p>
+<div class="eq"><div class="tex display">h'(4) = 2\cdot\frac{\pi}{8} = \frac{\pi}{4}</div></div>
+<p><em>The linearization.</em></p>
+<div class="eq"><div class="tex display">L(x) = h(4) + h'(4)\,(x - 4) = -1 + \frac{\pi}{4}\,(x - 4)</div></div>
 </div>
   </details>
 </div>
@@ -728,7 +804,19 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^5 - 3x^2 + 1</span></span> with <span class="nb"><span class="tex">x_0 = -1</span>,</span> compute <span class="nb"><span class="tex">x_1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(-1) = -3,\ f'(-1) = 11 \implies x_1 = -1 - \frac{-3}{11} = -\dfrac{8}{11}.</span></p>
+    <div class="sol"><p>One step of Newton’s Method replaces the guess <span class="nb"><span class="tex">x_0</span></span> by</p>
+<div class="eq"><div class="tex display">x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}</div></div>
+<p>The derivative is</p>
+<div class="eq"><div class="tex display">f'(x) = 5x^4 - 6x</div></div>
+<p>Evaluate the function and its derivative at <span class="nb"><span class="tex">x_0 = -1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f(-1) &amp;= (-1)^5 - 3(-1)^2 + 1 \\
+&amp;= -1 - 3 + 1 = -3 \\[6pt]
+f'(-1) &amp;= 5(-1)^4 - 6(-1) \\
+&amp;= 5 + 6 = 11
+\end{aligned}</div></div>
+<p>Substitute into the Newton step:</p>
+<div class="eq"><div class="tex display">x_1 = -1 - \frac{-3}{11} = -1 + \frac{3}{11} = -\frac{8}{11}</div></div>
 </div>
   </details>
 </div>
@@ -738,7 +826,12 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^7 - 2x + 1</span></span> with <span class="nb"><span class="tex">x_0 = 0</span>,</span> compute <span class="nb"><span class="tex">x_1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(0) = 1,\ f'(0) = -2 \implies x_1 = 0 - \frac{1}{-2} = \dfrac{1}{2}.</span></p>
+    <div class="sol"><p>The derivative is</p>
+<div class="eq"><div class="tex display">f'(x) = 7x^6 - 2</div></div>
+<p>Evaluate at <span class="nb"><span class="tex">x_0 = 0</span>:</span></p>
+<div class="eq"><div class="tex display">f(0) = 1 \qquad\text{and}\qquad f'(0) = -2</div></div>
+<p>One Newton step:</p>
+<div class="eq"><div class="tex display">x_1 = x_0 - \frac{f(x_0)}{f'(x_0)} = 0 - \frac{1}{-2} = \frac{1}{2}</div></div>
 </div>
   </details>
 </div>
@@ -748,7 +841,15 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^6 + 2x^2 - x - 1</span></span> with <span class="nb"><span class="tex">x_0 = 1</span>,</span> compute <span class="nb"><span class="tex">x_1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(1) = 1,\ f'(1) = 9 \implies x_1 = 1 - \frac{1}{9} = \dfrac{8}{9}.</span></p>
+    <div class="sol"><p>The derivative is</p>
+<div class="eq"><div class="tex display">f'(x) = 6x^5 + 4x - 1</div></div>
+<p>Evaluate at <span class="nb"><span class="tex">x_0 = 1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f(1) &amp;= 1 + 2 - 1 - 1 = 1 \\
+f'(1) &amp;= 6 + 4 - 1 = 9
+\end{aligned}</div></div>
+<p>One Newton step:</p>
+<div class="eq"><div class="tex display">x_1 = x_0 - \frac{f(x_0)}{f'(x_0)} = 1 - \frac{1}{9} = \frac{8}{9}</div></div>
 </div>
   </details>
 </div>
@@ -758,7 +859,16 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^7 - \sin(\pi x)</span></span> with <span class="nb"><span class="tex">x_0 = 1</span>,</span> compute <span class="nb"><span class="tex">x_1</span></span> (exact).</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(1) = 1,\ f'(1) = 7 + \pi \implies x_1 = 1 - \dfrac{1}{7 + \pi}.</span></p>
+    <div class="sol"><p>The derivative, using the Chain Rule on the sine, is</p>
+<div class="eq"><div class="tex display">f'(x) = 7x^6 - \pi\cos(\pi x)</div></div>
+<p>Evaluate at <span class="nb"><span class="tex">x_0 = 1</span>,</span> where <span class="nb"><span class="tex">\sin\pi = 0</span></span> and <span class="nb"><span class="tex">\cos\pi = -1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f(1) &amp;= 1^7 - \sin\pi = 1 - 0 = 1 \\
+f'(1) &amp;= 7 - \pi\,(-1) = 7 + \pi
+\end{aligned}</div></div>
+<p>One Newton step:</p>
+<div class="eq"><div class="tex display">x_1 = x_0 - \frac{f(x_0)}{f'(x_0)} = 1 - \frac{1}{7 + \pi}</div></div>
+<p>As a single fraction this is <span class="nb"><span class="tex">\dfrac{6 + \pi}{7 + \pi}</span>,</span> about <span class="nb"><span class="tex">0.9014</span>.</span></p>
 </div>
   </details>
 </div>
@@ -768,7 +878,22 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = \cos(\pi x) - 2x^3</span></span> with <span class="nb"><span class="tex">x_0 = 1/2</span>,</span> compute <span class="nb"><span class="tex">x_1</span></span> (exact).</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f(1/2) = -1/4,\ f'(1/2) = -\pi - 3/2 \implies x_1 = \dfrac{1}{2} - \dfrac{1}{4\pi + 6}.</span></p>
+    <div class="sol"><p>The derivative, using the Chain Rule on the cosine, is</p>
+<div class="eq"><div class="tex display">f'(x) = -\pi\sin(\pi x) - 6x^2</div></div>
+<p>Evaluate at <span class="nb"><span class="tex">x_0 = \frac{1}{2}</span>,</span> where <span class="nb"><span class="tex">\cos\frac{\pi}{2} = 0</span></span> and <span class="nb"><span class="tex">\sin\frac{\pi}{2} = 1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f\!\left(\tfrac{1}{2}\right) &amp;= 0 - 2\left(\tfrac{1}{2}\right)^3 = -\frac{1}{4} \\
+f'\!\left(\tfrac{1}{2}\right) &amp;= -\pi - 6\left(\tfrac{1}{2}\right)^2 = -\pi - \frac{3}{2}
+\end{aligned}</div></div>
+<p>One Newton step:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_1 &amp;= x_0 - \frac{f(x_0)}{f'(x_0)} \\
+&amp;= \frac{1}{2} - \frac{-\frac{1}{4}}{-\pi - \frac{3}{2}} \\
+&amp;= \frac{1}{2} - \frac{\frac{1}{4}}{\pi + \frac{3}{2}}
+\end{aligned}</div></div>
+<p>Multiply the top and bottom of the last fraction by <span class="nb"><span class="tex">4</span></span> to clear the small fractions:</p>
+<div class="eq"><div class="tex display">x_1 = \frac{1}{2} - \frac{1}{4\pi + 6}</div></div>
+<p>As a single fraction this is <span class="nb"><span class="tex">\dfrac{\pi + 1}{2\pi + 3}</span>,</span> about <span class="nb"><span class="tex">0.4461</span>.</span></p>
 </div>
   </details>
 </div>
@@ -778,7 +903,27 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^3 - 10</span></span> with <span class="nb"><span class="tex">x_0 = 2</span>,</span> compute <span class="nb"><span class="tex">x_2</span></span> and its distance from <span class="nb"><span class="tex">\sqrt[3]{10}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">x_1 = 2 - \frac{-2}{12} = \frac{13}{6}</span>;</span> <span class="nb"><span class="tex">x_2 = \dfrac{3277}{1521} \approx 2.154504</span>.</span> Error <span class="tex">|x_2 - 10^{1/3}| \approx 0.000069.</span></p>
+    <div class="sol"><p>For <span class="nb"><span class="tex">f(x) = x^3 - 10</span></span> the derivative is <span class="nb"><span class="tex">f'(x) = 3x^2</span>,</span> so the Newton step is</p>
+<div class="eq"><div class="tex display">x_{n+1} = x_n - \frac{x_n^3 - 10}{3x_n^2}</div></div>
+<p><em>First step</em>, from <span class="nb"><span class="tex">x_0 = 2</span>:</span></p>
+<div class="eq"><div class="tex display">x_1 = 2 - \frac{8 - 10}{12} = 2 + \frac{1}{6} = \frac{13}{6}</div></div>
+<p><em>Second step</em>, from <span class="nb"><span class="tex">x_1 = \frac{13}{6}</span>.</span> The pieces are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_1^3 - 10 &amp;= \frac{2197}{216} - \frac{2160}{216} = \frac{37}{216} \\
+3x_1^2 &amp;= 3\cdot\frac{169}{36} = \frac{169}{12}
+\end{aligned}</div></div>
+<p>Their quotient is</p>
+<div class="eq"><div class="tex display">\frac{37}{216}\cdot\frac{12}{169} = \frac{37}{3042}</div></div>
+<p>and so</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_2 &amp;= \frac{13}{6} - \frac{37}{3042} \\
+&amp;= \frac{6591 - 37}{3042} \\
+&amp;= \frac{6554}{3042} \\
+&amp;= \frac{3277}{1521} \approx 2.154504
+\end{aligned}</div></div>
+<p><em>Distance from the true root.</em> Since <span class="nb"><span class="tex">\sqrt[3]{10} \approx 2.154435</span>,</span></p>
+<div class="eq"><div class="tex display">\left\vert x_2 - \sqrt[3]{10} \right\vert \approx 0.000069</div></div>
+<p>Two steps have already brought the error below one ten-thousandth.</p>
 </div>
   </details>
 </div>
@@ -788,7 +933,15 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>For <span class="nb"><span class="tex">f(x) = x^4 - 5</span></span> with <span class="nb"><span class="tex">x_0 = 1</span>,</span> compute <span class="nb"><span class="tex">x_2</span></span> and its distance from <span class="nb"><span class="tex">\sqrt[4]{5}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">x_1 = 2</span>;</span> <span class="nb"><span class="tex">x_2 = \dfrac{53}{32} = 1.65625</span>.</span> Error <span class="nb"><span class="tex">|x_2 - 5^{1/4}| \approx 0.1609</span>.</span></p>
+    <div class="sol"><p>For <span class="nb"><span class="tex">f(x) = x^4 - 5</span></span> the derivative is <span class="nb"><span class="tex">f'(x) = 4x^3</span>,</span> so the Newton step is</p>
+<div class="eq"><div class="tex display">x_{n+1} = x_n - \frac{x_n^4 - 5}{4x_n^3}</div></div>
+<p><em>First step</em>, from <span class="nb"><span class="tex">x_0 = 1</span>:</span></p>
+<div class="eq"><div class="tex display">x_1 = 1 - \frac{1 - 5}{4} = 1 + 1 = 2</div></div>
+<p><em>Second step</em>, from <span class="nb"><span class="tex">x_1 = 2</span>:</span></p>
+<div class="eq"><div class="tex display">x_2 = 2 - \frac{16 - 5}{32} = 2 - \frac{11}{32} = \frac{53}{32} = 1.65625</div></div>
+<p><em>Distance from the true root.</em> Since <span class="nb"><span class="tex">\sqrt[4]{5} \approx 1.495349</span>,</span></p>
+<div class="eq"><div class="tex display">\left\vert x_2 - \sqrt[4]{5} \right\vert \approx 0.1609</div></div>
+<p>The starting guess <span class="nb"><span class="tex">x_0 = 1</span></span> was poor, and the first step overshot the root. The iterates are now approaching it from above, but two steps are not yet enough for an accurate answer.</p>
 </div>
   </details>
 </div>
@@ -809,7 +962,19 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
 </ul>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">F(7) = 7 - \frac{30}{6} = 2</span>.</span> (b) <span class="tex">3 = 1 - \frac{-2}{f'(1)} \implies f'(1) = 1.</span> (c) <span class="tex">20 = -3 - \frac{f(-3)}{11} \implies f(-3) = -253.</span></p>
+    <div class="sol"><p>All three parts use the same relation,</p>
+<div class="eq"><div class="tex display">F(x) = x - \frac{f(x)}{f'(x)}</div></div>
+<p>with a different quantity unknown each time.</p>
+<p><strong>(a)</strong> Substitute <span class="nb"><span class="tex">x = 7</span>,</span> <span class="nb"><span class="tex">f(7) = 30</span></span> and <span class="nb"><span class="tex">f'(7) = 6</span>:</span></p>
+<div class="eq"><div class="tex display">F(7) = 7 - \frac{30}{6} = 7 - 5 = 2</div></div>
+<p><strong>(b)</strong> Substitute <span class="nb"><span class="tex">x = 1</span>,</span> <span class="nb"><span class="tex">f(1) = -2</span></span> and <span class="nb"><span class="tex">F(1) = 3</span>:</span></p>
+<div class="eq"><div class="tex display">3 = 1 - \frac{-2}{f'(1)} = 1 + \frac{2}{f'(1)}</div></div>
+<p>Solve for <span class="nb"><span class="tex">f'(1)</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{2}{f'(1)} = 2 \qquad\Longrightarrow\qquad f'(1) = 1</div></div>
+<p><strong>(c)</strong> Substitute <span class="nb"><span class="tex">x = -3</span>,</span> <span class="nb"><span class="tex">f'(-3) = 11</span></span> and <span class="nb"><span class="tex">F(-3) = 20</span>:</span></p>
+<div class="eq"><div class="tex display">20 = -3 - \frac{f(-3)}{11}</div></div>
+<p>Solve for <span class="nb"><span class="tex">f(-3)</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{f(-3)}{11} = -23 \qquad\Longrightarrow\qquad f(-3) = -253</div></div>
 </div>
   </details>
 </div>
@@ -835,9 +1000,48 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
 </ul>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="tex">f'(x) = 6(x+2)(x-5) = 0 \implies</span> rel. max at <span class="nb"><span class="tex">x = -2</span></span> <span class="nb">(<span class="tex">f''(-2) \lt 0</span>),</span> rel. min at <span class="nb"><span class="tex">x = 5</span></span> <span class="nb">(<span class="tex">f''(5) \gt 0</span>).</span><br/>
-(b) <span class="tex">f(-4) = -31,\ f(-2) = 69,\ f(5) = -274,\ f(9) = 190 \implies</span> abs. max <span class="nb"><span class="tex">190</span>,</span> abs. min <span class="nb"><span class="tex">-274</span>.</span><br/>
-(c) <span class="tex">f''(x) = 12x - 18 = 0 \implies x = \frac{3}{2};</span> minimum slope <span class="nb"><span class="tex">f'(3/2) = -\dfrac{147}{2}</span>.</span></p>
+    <div class="sol"><p>Start with the first two derivatives, which all three parts use:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f'(x) &amp;= 6x^2 - 18x - 60 = 6\,(x + 2)(x - 5) \\
+f''(x) &amp;= 12x - 18
+\end{aligned}</div></div>
+<p><strong>(a) Relative extrema.</strong> The derivative is zero at <span class="nb"><span class="tex">x = -2</span></span> and at <span class="nb"><span class="tex">x = 5</span>.</span> Test each critical point with the second derivative.</p>
+<p>At <span class="nb"><span class="tex">x = -2</span>:</span></p>
+<div class="eq"><div class="tex display">f''(-2) = -42 \lt 0</div></div>
+<p>The graph is concave down there, so <span class="nb"><span class="tex">f</span></span> has a <strong>relative maximum</strong> at <span class="nb"><span class="tex">x = -2</span>.</span> Its value is</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f(-2) &amp;= 2(-8) - 9(4) - 60(-2) + 1 \\
+&amp;= -16 - 36 + 120 + 1 \\
+&amp;= 69
+\end{aligned}</div></div>
+<p>At <span class="nb"><span class="tex">x = 5</span>:</span></p>
+<div class="eq"><div class="tex display">f''(5) = 42 \gt 0</div></div>
+<p>The graph is concave up there, so <span class="nb"><span class="tex">f</span></span> has a <strong>relative minimum</strong> at <span class="nb"><span class="tex">x = 5</span>.</span> Its value is</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f(5) &amp;= 2(125) - 9(25) - 60(5) + 1 \\
+&amp;= 250 - 225 - 300 + 1 \\
+&amp;= -274
+\end{aligned}</div></div>
+<p><strong>(b) Absolute extrema on <span class="nb"><span class="tex">[-4, 9]</span>.</span></strong> On a closed interval the absolute extrema occur at critical points inside the interval or at the endpoints. Both critical points lie inside <span class="nb"><span class="tex">[-4, 9]</span>,</span> so there are four candidates:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f(-4) &amp;= -128 - 144 + 240 + 1 = -31 \\
+f(-2) &amp;= 69 \\
+f(5) &amp;= -274 \\
+f(9) &amp;= 1458 - 729 - 540 + 1 = 190
+\end{aligned}</div></div>
+<p>The largest of these is the <strong>absolute maximum, <span class="nb"><span class="tex">190</span>,</span> at <span class="nb"><span class="tex">x = 9</span></span></strong>.</p>
+<p>The smallest is the <strong>absolute minimum, <span class="nb"><span class="tex">-274</span>,</span> at <span class="nb"><span class="tex">x = 5</span></span></strong>.</p>
+<p><strong>(c) Inflection point and minimum slope.</strong> The second derivative is zero where</p>
+<div class="eq"><div class="tex display">12x - 18 = 0 \qquad\Longrightarrow\qquad x = \frac{3}{2}</div></div>
+<p>It is negative to the left of <span class="nb"><span class="tex">\frac{3}{2}</span></span> and positive to the right, so the concavity changes there. The height of the graph at that point is</p>
+<div class="eq"><div class="tex display">f\!\left(\tfrac{3}{2}\right) = \frac{27}{4} - \frac{81}{4} - 90 + 1 = -\frac{205}{2}</div></div>
+<p>so the inflection point is <span class="nb"><span class="tex">\left(\frac{3}{2},\, -\frac{205}{2}\right)</span>.</span></p>
+<p>The slope of the tangent line is <span class="nb"><span class="tex">f'(x)</span>,</span> a parabola that opens upward. Its lowest point is where its own derivative <span class="nb"><span class="tex">f''(x)</span></span> is zero, which is the same <span class="nb"><span class="tex">x = \frac{3}{2}</span>.</span> The minimum slope is therefore</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f'\!\left(\tfrac{3}{2}\right) &amp;= 6\cdot\frac{9}{4} - 18\cdot\frac{3}{2} - 60 \\
+&amp;= \frac{27}{2} - 27 - 60 \\
+&amp;= -\frac{147}{2}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -847,7 +1051,21 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>Find the maximum area of a Quadrant I rectangle with sides on the coordinate axes and one corner on <span class="nb"><span class="tex">g(x) = 3 - 2x^2</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">A(x) = x(3 - 2x^2) = 3x - 2x^3 \implies A'(x) = 3 - 6x^2 = 0 \implies x = \frac{1}{\sqrt{2}},</span> <span class="nb"><span class="tex">A_{\max} = \sqrt{2}</span>.</span></p>
+    <div class="sol"><p><em>Set up.</em> Put the corner of the rectangle that lies on the curve at the point <span class="nb"><span class="tex">(x,\ 3 - 2x^2)</span>,</span> with <span class="nb"><span class="tex">x \gt 0</span>.</span> The rectangle then has width <span class="nb"><span class="tex">x</span></span> and height <span class="nb"><span class="tex">3 - 2x^2</span>,</span> so its area is</p>
+<div class="eq"><div class="tex display">A(x) = x\left(3 - 2x^2\right) = 3x - 2x^3</div></div>
+<p><em>Find the critical point.</em></p>
+<div class="eq"><div class="tex display">A'(x) = 3 - 6x^2</div></div>
+<p>Setting <span class="nb"><span class="tex">A'(x) = 0</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+6x^2 = 3 \\[4pt]
+\Longrightarrow\quad x^2 = \frac{1}{2} \\[4pt]
+\Longrightarrow\quad x = \frac{1}{\sqrt{2}}
+\end{gathered}</div></div>
+<p>Only the positive root is in Quadrant I.</p>
+<p><em>Confirm that it is a maximum.</em></p>
+<div class="eq"><div class="tex display">A''(x) = -12x \lt 0 \qquad\text{for } x \gt 0</div></div>
+<p><em>The maximum area.</em> At <span class="nb"><span class="tex">x = \frac{1}{\sqrt{2}}</span></span> the height is <span class="nb"><span class="tex">3 - 2\cdot\frac{1}{2} = 2</span>,</span> so</p>
+<div class="eq"><div class="tex display">A_{\max} = \frac{1}{\sqrt{2}}\cdot 2 = \sqrt{2}</div></div>
 </div>
   </details>
 </div>
@@ -857,7 +1075,23 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>Find the minimum perimeter of a Quadrant I rectangle with sides on the axes and one corner on <span class="nb"><span class="tex">H(x) = 4x^2 - 4x + 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">P(x) = 2(x + 4x^2 - 4x + 1) = 8x^2 - 6x + 2 \implies x = \frac{3}{8},</span> <span class="nb"><span class="tex">P_{\min} = \dfrac{7}{8}</span>.</span></p>
+    <div class="sol"><p><em>Set up.</em> Put the corner that lies on the curve at <span class="nb"><span class="tex">(x,\ H(x))</span>,</span> with <span class="nb"><span class="tex">x \gt 0</span>.</span> The rectangle has width <span class="nb"><span class="tex">x</span></span> and height <span class="nb"><span class="tex">H(x)</span>,</span> so its perimeter is</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+P(x) &amp;= 2\big(x + H(x)\big) \\
+&amp;= 2\left(x + 4x^2 - 4x + 1\right) \\
+&amp;= 8x^2 - 6x + 2
+\end{aligned}</div></div>
+<p><em>Find the critical point.</em></p>
+<div class="eq"><div class="tex display">P'(x) = 16x - 6 = 0 \qquad\Longrightarrow\qquad x = \frac{3}{8}</div></div>
+<p><em>Confirm that it is a minimum.</em></p>
+<div class="eq"><div class="tex display">P''(x) = 16 \gt 0</div></div>
+<p><em>The minimum perimeter.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+P\!\left(\tfrac{3}{8}\right) &amp;= 8\cdot\frac{9}{64} - 6\cdot\frac{3}{8} + 2 \\
+&amp;= \frac{9}{8} - \frac{18}{8} + \frac{16}{8} \\
+&amp;= \frac{7}{8}
+\end{aligned}</div></div>
+<p>The rectangle that achieves it is <span class="nb"><span class="tex">\frac{3}{8}</span></span> wide and <span class="nb"><span class="tex">H\!\left(\frac{3}{8}\right) = \frac{1}{16}</span></span> tall.</p>
 </div>
   </details>
 </div>
@@ -867,7 +1101,30 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>The cubic <span class="tex">h(x) = Ax^3 + Bx^2 + Cx + D</span> has a relative minimum at <span class="nb"><span class="tex">(0,0)</span></span> and a relative maximum at <span class="nb"><span class="tex">(1,1)</span>.</span> Find <span class="nb"><span class="tex">A, B, C, D</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">h(0) = 0 \implies D = 0</span>;</span> <span class="nb"><span class="tex">h'(0) = 0 \implies C = 0</span>;</span> <span class="nb"><span class="tex">h'(1) = 3A + 2B = 0</span></span> and <span class="tex">h(1) = A + B = 1 \implies A = -2,\ B = 3,</span> so <span class="nb"><span class="tex">h(x) = -2x^3 + 3x^2</span>.</span></p>
+    <div class="sol"><p>The derivative of the cubic is</p>
+<div class="eq"><div class="tex display">h'(x) = 3Ax^2 + 2Bx + C</div></div>
+<p>Each of the two points gives two conditions: the graph passes through the point, and the tangent line is horizontal there.</p>
+<p><em>At the relative minimum <span class="nb"><span class="tex">(0, 0)</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+h(0) = 0 &amp;\qquad\Longrightarrow\qquad D = 0 \\
+h'(0) = 0 &amp;\qquad\Longrightarrow\qquad C = 0
+\end{aligned}</div></div>
+<p><em>At the relative maximum</em> <span class="nb"><span class="tex">(1, 1)</span>,</span> using <span class="nb"><span class="tex">C = D = 0</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+h(1) = 1 &amp;\qquad\Longrightarrow\qquad A + B = 1 \\
+h'(1) = 0 &amp;\qquad\Longrightarrow\qquad 3A + 2B = 0
+\end{aligned}</div></div>
+<p><em>Solve the pair of equations.</em> From the first, <span class="nb"><span class="tex">B = 1 - A</span>.</span> Substitute into the second:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+3A + 2(1 - A) &amp;= 0 \\
+A + 2 &amp;= 0 \\
+A &amp;= -2
+\end{aligned}</div></div>
+<p>Then <span class="nb"><span class="tex">B = 1 - (-2) = 3</span>.</span> The cubic is</p>
+<div class="eq"><div class="tex display">h(x) = -2x^3 + 3x^2</div></div>
+<p><strong>Check.</strong> A horizontal tangent alone does not say which point is the minimum and which the maximum, so test with <span class="nb"><span class="tex">h''(x) = -12x + 6</span>:</span></p>
+<div class="eq"><div class="tex display">h''(0) = 6 \gt 0 \qquad\text{and}\qquad h''(1) = -6 \lt 0</div></div>
+<p>The first confirms a minimum at <span class="nb"><span class="tex">x = 0</span>,</span> the second a maximum at <span class="nb"><span class="tex">x = 1</span>.</span></p>
 </div>
   </details>
 </div>
@@ -877,7 +1134,27 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>Enclose a <span class="nb"><span class="tex">5{,}000\text{ ft}^2</span></span> rectangular area where the street side costs <span class="nb"><span class="tex">\$30/\text{ft}</span></span> (brick) and the other three sides cost <span class="nb"><span class="tex">\$10/\text{ft}</span></span> (wood). Find the dimensions minimizing total cost and the minimum cost.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Cost <span class="tex">C(x) = 40x + 20(5000/x) = 40x + \frac{100{,}000}{x} \implies x = 50\text{ ft}</span> (brick side), <span class="nb"><span class="tex">y = 100\text{ ft}</span>,</span> <span class="nb"><span class="tex">C_{\min} = \$4{,}000</span>.</span></p>
+    <div class="sol"><p><em>Set up.</em> Let <span class="nb"><span class="tex">x</span></span> be the length of the side along the street and <span class="nb"><span class="tex">y</span></span> the length of each of the two sides that run back from it, both in feet. The area requirement is</p>
+<div class="eq"><div class="tex display">xy = 5000 \qquad\Longrightarrow\qquad y = \frac{5000}{x}</div></div>
+<p><em>The cost.</em> The street side costs <span class="nb"><span class="tex">\$30</span></span> per foot. The opposite side, of length <span class="nb"><span class="tex">x</span>,</span> and the two sides of length <span class="nb"><span class="tex">y</span></span> cost <span class="nb"><span class="tex">\$10</span></span> per foot:</p>
+<div class="eq"><div class="tex display">C = 30x + 10x + 10(2y) = 40x + 20y</div></div>
+<p>Substituting <span class="nb"><span class="tex">y = \dfrac{5000}{x}</span></span> gives the cost as a function of <span class="nb"><span class="tex">x</span></span> alone:</p>
+<div class="eq"><div class="tex display">C(x) = 40x + \frac{100{,}000}{x}</div></div>
+<p><em>Find the critical point.</em></p>
+<div class="eq"><div class="tex display">C'(x) = 40 - \frac{100{,}000}{x^2}</div></div>
+<p>Setting <span class="nb"><span class="tex">C'(x) = 0</span>:</span></p>
+<div class="eq"><div class="tex display">x^2 = \frac{100{,}000}{40} = 2500 \qquad\Longrightarrow\qquad x = 50</div></div>
+<p><em>Confirm that it is a minimum.</em></p>
+<div class="eq"><div class="tex display">C''(x) = \frac{200{,}000}{x^3} \gt 0 \qquad\text{for } x \gt 0</div></div>
+<p><em>The answer.</em> The other dimension is</p>
+<div class="eq"><div class="tex display">y = \frac{5000}{50} = 100</div></div>
+<p>So the lot should be <span class="nb"><span class="tex">50</span></span> ft along the street and <span class="nb"><span class="tex">100</span></span> ft deep. The minimum cost is</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+C(50) &amp;= 40(50) + 20(100) \\
+&amp;= 2000 + 2000 \\
+&amp;= \$4{,}000
+\end{aligned}</div></div>
+<p>The expensive brick side is the short one, as one would expect.</p>
 </div>
   </details>
 </div>
@@ -892,7 +1169,18 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p><span class="nb"><span class="tex">A^4 = B^2 C^3</span>.</span> Given <span class="tex">A = 1,\ B = -2,\ \frac{dB}{dt} = 3,\ C = -4,\ \frac{dC}{dt} = 5,</span> find <span class="nb"><span class="tex">\frac{dA}{dt}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">4A^3 A' = 2B B' C^3 + 3B^2 C^2 C' \implies 4A' = 768 + 960 = 1728 \implies \dfrac{dA}{dt} = 432.</span></p>
+    <div class="sol"><p>All three quantities are functions of time <span class="nb"><span class="tex">t</span>,</span> and a prime will mean a derivative with respect to <span class="nb"><span class="tex">t</span>.</span> Differentiate both sides of <span class="nb"><span class="tex">A^4 = B^2 C^3</span></span> with respect to <span class="nb"><span class="tex">t</span></span> first, and substitute the numbers only afterwards. The left side needs the Chain Rule, and the right side needs the Product Rule and then the Chain Rule:</p>
+<div class="eq"><div class="tex display">4A^3 A' = 2B\,B'\,C^3 + B^2\cdot 3C^2\,C'</div></div>
+<p>Substitute <span class="nb"><span class="tex">A = 1</span>,</span> <span class="nb"><span class="tex">B = -2</span>,</span> <span class="nb"><span class="tex">B' = 3</span>,</span> <span class="nb"><span class="tex">C = -4</span></span> and <span class="nb"><span class="tex">C' = 5</span>,</span> one term at a time:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+4A^3 A' &amp;= 4(1)^3 A' = 4A' \\
+2B\,B'\,C^3 &amp;= 2(-2)(3)(-64) = 768 \\
+3B^2 C^2\,C' &amp;= 3(4)(16)(5) = 960
+\end{aligned}</div></div>
+<p>The equation becomes</p>
+<div class="eq"><div class="tex display">4A' = 768 + 960 = 1728</div></div>
+<p>Therefore</p>
+<div class="eq"><div class="tex display">\frac{dA}{dt} = \frac{1728}{4} = 432</div></div>
 </div>
   </details>
 </div>
@@ -902,7 +1190,16 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p><span class="nb"><span class="tex">Z^2 - XY = 1</span>.</span> Given <span class="tex">Z = 2,\ Y = -1,\ \frac{dY}{dt} = -2,\ X = 3,\ \frac{dX}{dt} = 6,</span> find <span class="nb"><span class="tex">\frac{dZ}{dt}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">2Z Z' = X' Y + X Y' \implies 4Z' = -6 - 6 = -12 \implies \dfrac{dZ}{dt} = -3.</span></p>
+    <div class="sol"><p>Differentiate both sides of <span class="nb"><span class="tex">Z^2 - XY = 1</span></span> with respect to <span class="nb"><span class="tex">t</span>,</span> writing a prime for a derivative with respect to <span class="nb"><span class="tex">t</span>.</span> The product <span class="nb"><span class="tex">XY</span></span> needs the Product Rule, and the right side is a constant:</p>
+<div class="eq"><div class="tex display">2Z\,Z' - \left(X'\,Y + X\,Y'\right) = 0</div></div>
+<p>Substitute <span class="nb"><span class="tex">Z = 2</span>,</span> <span class="nb"><span class="tex">X = 3</span>,</span> <span class="nb"><span class="tex">X' = 6</span>,</span> <span class="nb"><span class="tex">Y = -1</span></span> and <span class="nb"><span class="tex">Y' = -2</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+2(2)\,Z' - \big(6(-1) + 3(-2)\big) &amp;= 0 \\
+4Z' - (-12) &amp;= 0 \\
+4Z' &amp;= -12
+\end{aligned}</div></div>
+<p>Therefore</p>
+<div class="eq"><div class="tex display">\frac{dZ}{dt} = -3</div></div>
 </div>
   </details>
 </div>
@@ -912,7 +1209,19 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>A cylinder’s radius shrinks at <span class="nb"><span class="tex">2\text{ cm/s}</span></span> while its height grows at <span class="nb"><span class="tex">3\text{ cm/s}</span>.</span> Find <span class="nb"><span class="tex">\frac{dV}{dt}</span></span> when <span class="nb"><span class="tex">r = 10\text{ cm},\ h = 18\text{ cm}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">V' = \pi(2rh r' + r^2 h') = \pi(-720 + 300) = -420\pi \approx -1{,}319.47\text{ cm}^3/\text{s}.</span></p>
+    <div class="sol"><p><em>The equation.</em> The volume of a cylinder is</p>
+<div class="eq"><div class="tex display">V = \pi r^2 h</div></div>
+<p><em>Differentiate with respect to <span class="nb"><span class="tex">t</span>.</span></em> Both <span class="nb"><span class="tex">r</span></span> and <span class="nb"><span class="tex">h</span></span> change, so the Product Rule is needed. Writing a prime for a derivative with respect to <span class="nb"><span class="tex">t</span>,</span></p>
+<div class="eq"><div class="tex display">V' = \pi\left(2r\,r'\,h + r^2\,h'\right)</div></div>
+<p><em>Substitute.</em> The radius is shrinking, so <span class="nb"><span class="tex">r' = -2</span>.</span> The height is growing, so <span class="nb"><span class="tex">h' = 3</span>.</span> With <span class="nb"><span class="tex">r = 10</span></span> and <span class="nb"><span class="tex">h = 18</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+V' &amp;= \pi\big(2(10)(-2)(18) + (10)^2(3)\big) \\
+&amp;= \pi\,(-720 + 300) \\
+&amp;= -420\pi
+\end{aligned}</div></div>
+<p>So</p>
+<div class="eq"><div class="tex display">\frac{dV}{dt} = -420\pi \approx -1{,}319.47\ \text{cm}^3/\text{s}</div></div>
+<p>The volume is decreasing: the shrinking radius outweighs the growing height.</p>
 </div>
   </details>
 </div>
@@ -922,7 +1231,21 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>A cylinder’s radius shrinks at <span class="nb"><span class="tex">3\text{ cm/s}</span></span> while its height grows at <span class="nb"><span class="tex">6\text{ cm/s}</span>.</span> Find <span class="nb"><span class="tex">\frac{dA}{dt}</span></span> (total surface area) when <span class="nb"><span class="tex">r = 12\text{ cm},\ h = 10\text{ cm}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">A' = 2\pi(2rr' + hr' + rh') = 2\pi(-72 - 30 + 72) = -60\pi \approx -188.50\text{ cm}^2/\text{s}.</span></p>
+    <div class="sol"><p><em>The equation.</em> The total surface area of a cylinder is the two circular ends plus the side:</p>
+<div class="eq"><div class="tex display">A = 2\pi r^2 + 2\pi r h</div></div>
+<p><em>Differentiate with respect to <span class="nb"><span class="tex">t</span>.</span></em></p>
+<div class="eq"><div class="tex display">A' = 4\pi r\,r' + 2\pi\left(r'\,h + r\,h'\right)</div></div>
+<p><em>Substitute</em> <span class="nb"><span class="tex">r = 12</span>,</span> <span class="nb"><span class="tex">h = 10</span>,</span> <span class="nb"><span class="tex">r' = -3</span></span> and <span class="nb"><span class="tex">h' = 6</span>,</span> one term at a time:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+4\pi r\,r' &amp;= 4\pi(12)(-3) = -144\pi \\
+2\pi\,r'\,h &amp;= 2\pi(-3)(10) = -60\pi \\
+2\pi\,r\,h' &amp;= 2\pi(12)(6) = 144\pi
+\end{aligned}</div></div>
+<p>Adding the three terms,</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\frac{dA}{dt} &amp;= -144\pi - 60\pi + 144\pi \\
+&amp;= -60\pi \approx -188.50\ \text{cm}^2/\text{s}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -932,7 +1255,19 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>A cone’s radius grows at <span class="nb"><span class="tex">5\text{ cm/s}</span></span> while its height shrinks at <span class="nb"><span class="tex">3\text{ cm/s}</span>.</span> Find <span class="nb"><span class="tex">\frac{dV}{dt}</span></span> when <span class="nb"><span class="tex">r = 18\text{ cm},\ h = 30\text{ cm}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">V' = \frac{\pi}{3}(2rh r' + r^2 h') = \frac{\pi}{3}(5400 - 972) = 1{,}476\pi \approx 4{,}636.99\text{ cm}^3/\text{s}.</span></p>
+    <div class="sol"><p><em>The equation.</em> The volume of a cone is</p>
+<div class="eq"><div class="tex display">V = \frac{\pi}{3}\,r^2 h</div></div>
+<p><em>Differentiate with respect to <span class="nb"><span class="tex">t</span>.</span></em></p>
+<div class="eq"><div class="tex display">V' = \frac{\pi}{3}\left(2r\,r'\,h + r^2\,h'\right)</div></div>
+<p><em>Substitute</em> <span class="nb"><span class="tex">r = 18</span>,</span> <span class="nb"><span class="tex">h = 30</span>,</span> <span class="nb"><span class="tex">r' = 5</span></span> and <span class="nb"><span class="tex">h' = -3</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+V' &amp;= \frac{\pi}{3}\big(2(18)(5)(30) + (18)^2(-3)\big) \\
+&amp;= \frac{\pi}{3}\,(5400 - 972) \\
+&amp;= \frac{\pi}{3}\,(4428) \\
+&amp;= 1476\pi
+\end{aligned}</div></div>
+<p>So</p>
+<div class="eq"><div class="tex display">\frac{dV}{dt} = 1{,}476\pi \approx 4{,}636.99\ \text{cm}^3/\text{s}</div></div>
 </div>
   </details>
 </div>
@@ -942,7 +1277,22 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>A right triangle’s legs change at <span class="nb"><span class="tex">+5\text{ m/s}</span></span> and <span class="nb"><span class="tex">-4\text{ m/s}</span>.</span> Find how fast the hypotenuse is changing when the legs are <span class="nb"><span class="tex">15\text{ m}</span></span> and <span class="nb"><span class="tex">20\text{ m}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">H = 25</span>,</span> <span class="tex">H' = \dfrac{15(5) + 20(-4)}{25} = -\dfrac{1}{5} = -0.2\text{ m/s}.</span></p>
+    <div class="sol"><p><em>The equation.</em> Call the legs <span class="nb"><span class="tex">a</span></span> and <span class="nb"><span class="tex">b</span></span> and the hypotenuse <span class="nb"><span class="tex">c</span>.</span> By the Pythagorean Theorem,</p>
+<div class="eq"><div class="tex display">a^2 + b^2 = c^2</div></div>
+<p><em>Differentiate with respect to</em> <span class="nb"><span class="tex">t</span>,</span> and divide by <span class="nb"><span class="tex">2</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+2a\,a' + 2b\,b' = 2c\,c' \\[4pt]
+\Longrightarrow\quad a\,a' + b\,b' = c\,c'
+\end{gathered}</div></div>
+<p><em>The hypotenuse at this moment.</em></p>
+<div class="eq"><div class="tex display">c = \sqrt{15^2 + 20^2} = \sqrt{625} = 25</div></div>
+<p><em>Substitute.</em> Take the rates in the order given, so that the <span class="nb"><span class="tex">15</span></span> m leg is growing at <span class="nb"><span class="tex">5</span></span> m/s and the <span class="nb"><span class="tex">20</span></span> m leg is shrinking at <span class="nb"><span class="tex">4</span></span> m/s:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+15(5) + 20(-4) &amp;= 25\,c' \\
+75 - 80 &amp;= 25\,c' \\
+c' &amp;= -\frac{1}{5}
+\end{aligned}</div></div>
+<p>The hypotenuse is getting shorter at <span class="nb"><span class="tex">0.2</span></span> m/s.</p>
 </div>
   </details>
 </div>
@@ -952,7 +1302,23 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>Sand pours at <span class="nb"><span class="tex">2\text{ m}^3/\text{s}</span></span> into a conical pile whose side makes a <span class="nb"><span class="tex">60^\circ</span></span> angle with the base. Find <span class="nb"><span class="tex">\frac{dh}{dt}</span></span> when <span class="nb"><span class="tex">V = 200\text{ m}^3</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">V = \frac{\pi h^3}{9} \implies h = (1800/\pi)^{1/3} \approx 8.306\text{ m},</span> <span class="nb"><span class="tex">\dfrac{dh}{dt} = \dfrac{6}{\pi h^2} \approx 0.0277\text{ m/s}</span>.</span></p>
+    <div class="sol"><p><em>Relate the radius to the height.</em> The side of the pile makes a <span class="nb"><span class="tex">60^\circ</span></span> angle with the base, so in the right triangle formed by the height, the radius and the slanted side,</p>
+<div class="eq"><div class="tex display">\tan 60^\circ = \frac{h}{r} \qquad\Longrightarrow\qquad r = \frac{h}{\sqrt{3}}</div></div>
+<p><em>The volume in terms of <span class="nb"><span class="tex">h</span></span> alone.</em></p>
+<div class="eq"><div class="tex display">V = \frac{\pi}{3}\,r^2 h = \frac{\pi}{3}\cdot\frac{h^2}{3}\cdot h = \frac{\pi h^3}{9}</div></div>
+<p><em>Differentiate with respect to <span class="nb"><span class="tex">t</span>.</span></em></p>
+<div class="eq"><div class="tex display">\frac{dV}{dt} = \frac{\pi h^2}{3}\cdot\frac{dh}{dt}</div></div>
+<p>Sand arrives at <span class="nb"><span class="tex">\dfrac{dV}{dt} = 2</span>,</span> so</p>
+<div class="eq"><div class="tex display">\frac{dh}{dt} = \frac{2\cdot 3}{\pi h^2} = \frac{6}{\pi h^2}</div></div>
+<p><em>The height when <span class="nb"><span class="tex">V = 200</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\frac{\pi h^3}{9} = 200 \\[4pt]
+\Longrightarrow\quad h^3 = \frac{1800}{\pi} \\[4pt]
+\Longrightarrow\quad h = \left(\frac{1800}{\pi}\right)^{1/3} \approx 8.306\ \text{m}
+\end{gathered}</div></div>
+<p><em>The rate.</em></p>
+<div class="eq"><div class="tex display">\frac{dh}{dt} = \frac{6}{\pi\,(8.306)^2} \approx 0.0277\ \text{m/s}</div></div>
+<p>The pile is rising by a little under three centimeters each second.</p>
 </div>
   </details>
 </div>
@@ -962,7 +1328,13 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>A cube’s edge grows as <span class="nb"><span class="tex">s(t) = 1 + t + 2t^2</span></span> (meters, seconds). Find <span class="nb"><span class="tex">\frac{dV}{dt}</span></span> at <span class="nb"><span class="tex">t = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">s(1) = 4,\ s'(1) = 5 \implies V' = 3s^2 s' = 3(16)(5) = 240\text{ m}^3/\text{s}.</span></p>
+    <div class="sol"><p><em>The equation.</em> The volume of a cube with edge <span class="nb"><span class="tex">s</span></span> is <span class="nb"><span class="tex">V = s^3</span>.</span> By the Chain Rule,</p>
+<div class="eq"><div class="tex display">\frac{dV}{dt} = 3s^2\,\frac{ds}{dt}</div></div>
+<p><em>The edge and its rate at <span class="nb"><span class="tex">t = 1</span>.</span></em></p>
+<div class="eq"><div class="tex display">s(1) = 1 + 1 + 2 = 4</div></div>
+<div class="eq"><div class="tex display">s'(t) = 1 + 4t \qquad\Longrightarrow\qquad s'(1) = 5</div></div>
+<p><em>Substitute.</em></p>
+<div class="eq"><div class="tex display">\frac{dV}{dt} = 3(4)^2(5) = 240\ \text{m}^3/\text{s}</div></div>
 </div>
   </details>
 </div>
@@ -972,7 +1344,27 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>Ideal Gas Law <span class="nb"><span class="tex">PV = nRT</span></span> <span class="nb">(<span class="tex">R = 0.08206</span>).</span> When <span class="tex">P = 60\text{ atm},\ V = 100\text{ L},\ n = 30\text{ mol},\ T = 200\text{ K}</span> with <span class="nb"><span class="tex">\frac{dP}{dt} = -3,\ \frac{dV}{dt} = 2,\ \frac{dn}{dt} = 4</span>,</span> find <span class="nb"><span class="tex">\frac{dT}{dt}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">P'V + PV' = n'RT + nR T' \implies -180 = 4(0.08206)(200) + 30(0.08206)T' \implies \dfrac{dT}{dt} \approx -99.78\text{ K/s}.</span></p>
+    <div class="sol"><p><em>Differentiate both sides of <span class="nb"><span class="tex">PV = nRT</span></span> with respect to <span class="nb"><span class="tex">t</span>.</span></em> Here <span class="nb"><span class="tex">R</span></span> is a constant, and each side is a product of two changing quantities:</p>
+<div class="eq"><div class="tex display">P'\,V + P\,V' = R\left(n'\,T + n\,T'\right)</div></div>
+<p><em>The left side.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+P'\,V + P\,V' &amp;= (-3)(100) + (60)(2) \\
+&amp;= -300 + 120 \\
+&amp;= -180
+\end{aligned}</div></div>
+<p><em>The right side</em>, with <span class="nb"><span class="tex">T'</span></span> still unknown:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+R\left(n'\,T + n\,T'\right) &amp;= 0.08206\,\big(4(200) + 30\,T'\big) \\
+&amp;= 65.648 + 2.4618\,T'
+\end{aligned}</div></div>
+<p><em>Solve for <span class="nb"><span class="tex">T'</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+-180 &amp;= 65.648 + 2.4618\,T' \\
+2.4618\,T' &amp;= -245.648 \\
+T' &amp;\approx -99.78
+\end{aligned}</div></div>
+<p>So</p>
+<div class="eq"><div class="tex display">\frac{dT}{dt} \approx -99.78\ \text{K/s}</div></div>
 </div>
   </details>
 </div>
@@ -982,7 +1374,22 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Final wei
   <div class="prob-body"><p>A <span class="nb"><span class="tex">6\text{-ft}</span></span> tall person walks away from a <span class="nb"><span class="tex">20\text{-ft}</span></span> lamppost at <span class="nb"><span class="tex">3\text{ mph}</span>.</span> How fast is the tip of their shadow moving along the ground when they are <span class="nb"><span class="tex">15\text{ ft}</span></span> from the lamppost?</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>By similar triangles, <span class="nb"><span class="tex">\frac{s}{6} = \frac{x + s}{20} \implies s = \frac{3}{7}x</span>.</span> Tip position <span class="tex">D = x + s = \frac{10}{7}x \implies \dfrac{dD}{dt} = \dfrac{10}{7}(3) = \dfrac{30}{7} \approx 4.29\text{ mph}</span> (independent of the <span class="nb"><span class="tex">15\text{ ft}</span></span> distance!).</p>
+    <div class="sol"><p><em>Set up.</em> Let <span class="nb"><span class="tex">x</span></span> be the distance from the lamppost to the person and <span class="nb"><span class="tex">s</span></span> the length of the shadow, both in feet. The tip of the shadow is then at distance</p>
+<div class="eq"><div class="tex display">D = x + s</div></div>
+<p>from the lamppost.</p>
+<p><em>Similar triangles.</em> The lamppost with the ground out to the tip of the shadow forms a large right triangle, of height <span class="nb"><span class="tex">20</span></span> and base <span class="nb"><span class="tex">x + s</span>.</span> The person with the shadow forms a small one, of height <span class="nb"><span class="tex">6</span></span> and base <span class="nb"><span class="tex">s</span>.</span> The two triangles share the angle at the tip, so they are similar:</p>
+<div class="eq"><div class="tex display">\frac{s}{6} = \frac{x + s}{20}</div></div>
+<p><em>Solve for <span class="nb"><span class="tex">s</span>.</span></em> Cross-multiply:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+20s &amp;= 6x + 6s \\
+14s &amp;= 6x \\
+s &amp;= \frac{3}{7}\,x
+\end{aligned}</div></div>
+<p><em>The position of the tip.</em></p>
+<div class="eq"><div class="tex display">D = x + \frac{3}{7}\,x = \frac{10}{7}\,x</div></div>
+<p><em>Differentiate with respect to <span class="nb"><span class="tex">t</span>.</span></em> The person walks at <span class="nb"><span class="tex">\dfrac{dx}{dt} = 3</span></span> mph, so</p>
+<div class="eq"><div class="tex display">\frac{dD}{dt} = \frac{10}{7}\cdot\frac{dx}{dt} = \frac{10}{7}\cdot 3 = \frac{30}{7} \approx 4.29\ \text{mph}</div></div>
+<p>The distance <span class="nb"><span class="tex">x</span></span> has dropped out of the answer. The tip of the shadow moves at <span class="nb"><span class="tex">\frac{30}{7}</span></span> mph wherever the person is, so the <span class="nb"><span class="tex">15</span></span> ft in the question is not needed.</p>
 </div>
   </details>
 </div>

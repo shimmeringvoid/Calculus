@@ -627,7 +627,16 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
   <div class="prob-body"><p>Find the inverse function <span class="nb"><span class="tex">F^{-1}(x)</span></span> for <span class="nb"><span class="tex">F(x) = 3x - 5</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Set <span class="nb"><span class="tex">y = 3x - 5 \implies x = \dfrac{y + 5}{3}</span>,</span> so <span class="nb"><span class="tex">F^{-1}(x) = \dfrac{x + 5}{3}</span>.</span></p>
+    <div class="sol"><p>Write <span class="nb"><span class="tex">y = F(x)</span></span> and solve for <span class="nb"><span class="tex">x</span></span> in terms of <span class="nb"><span class="tex">y</span>.</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+y &amp;= 3x - 5 \\
+y + 5 &amp;= 3x \\
+x &amp;= \frac{y + 5}{3}
+\end{aligned}</div></div>
+<p>This formula takes an output <span class="nb"><span class="tex">y</span></span> of <span class="nb"><span class="tex">F</span></span> back to the input <span class="nb"><span class="tex">x</span></span> it came from, which is exactly what the inverse function does. Writing the input of the inverse as <span class="nb"><span class="tex">x</span></span> again,</p>
+<div class="eq"><div class="tex display">F^{-1}(x) = \frac{x + 5}{3}</div></div>
+<p><strong>Check.</strong> Applying <span class="nb"><span class="tex">F</span></span> to this result should return <span class="nb"><span class="tex">x</span>:</span></p>
+<div class="eq"><div class="tex display">F\big(F^{-1}(x)\big) = 3\cdot\frac{x + 5}{3} - 5 = (x + 5) - 5 = x</div></div>
 </div>
   </details>
 </div>
@@ -637,7 +646,10 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
   <div class="prob-body"><p>Let <span class="nb"><span class="tex">M(x) = 2 - x^2</span>.</span> Compute <span class="nb"><span class="tex">M\big(M(1)\big)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">M(1) = 2 - 1^2 = 1 \implies M\big(M(1)\big) = M(1) = 1.</span></p>
+    <div class="sol"><p>Work from the inside out. First find the inner value:</p>
+<div class="eq"><div class="tex display">M(1) = 2 - 1^2 = 1</div></div>
+<p>Then apply <span class="nb"><span class="tex">M</span></span> to that result:</p>
+<div class="eq"><div class="tex display">M\big(M(1)\big) = M(1) = 1</div></div>
 </div>
   </details>
 </div>
@@ -664,24 +676,51 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
 </ul>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Using <span class="nb"><span class="tex">g(-x) = g(x)</span></span> and <span class="nb"><span class="tex">f(-x) = -f(x)</span>:</span></p>
-<ul class="parts">
-<li>
-<p>(a) <span class="tex">N(-x) = (-f(x))g(x) = -N(x) \implies</span> <strong>odd</strong>.</p>
-</li>
-<li>
-<p>(b) <span class="tex">M(-x) = -f(x)g(x) + 1 \implies</span> <strong>neither</strong> (unless <span class="nb"><span class="tex">fg \equiv 0</span>).</span></p>
-</li>
-<li>
-<p>(c) <span class="tex">y(-x) = (-x)(-f(x))g(x) = x f(x)g(x) = y(x) \implies</span> <strong>even</strong>.</p>
-</li>
-<li>
-<p>(d) <span class="tex">f(f(-x)) = f(-f(x)) = -f(f(x)),</span> so <span class="tex">g(-f(f(x))) = g(f(f(x))),</span> and <span class="tex">(-f(x))^2 = f(x)^2 \implies</span> <strong>even</strong>.</p>
-</li>
-<li>
-<p>(e) <span class="tex">V(-x) = (-x)g(x) - (-f(x)) = -(x g(x) - f(x)) = -V(x) \implies</span> <strong>odd</strong>.</p>
-</li>
-</ul>
+    <div class="sol"><p>The two facts to use are</p>
+<div class="eq"><div class="tex display">g(-x) = g(x) \qquad\text{and}\qquad f(-x) = -f(x)</div></div>
+<p>In each part, replace <span class="nb"><span class="tex">x</span></span> by <span class="nb"><span class="tex">-x</span>,</span> simplify with these two facts, and compare the result with the original function.</p>
+<p><strong>(a)</strong> <span class="nb"><span class="tex">N(x) = f(x)g(x)</span></span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+N(-x) &amp;= f(-x)\,g(-x) \\
+&amp;= \big(-f(x)\big)\,g(x) \\
+&amp;= -N(x)
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">N</span></span> is <strong>odd</strong>.</p>
+<p><strong>(b)</strong> <span class="nb"><span class="tex">M(x) = f(x)g(x) + 1</span></span></p>
+<div class="eq"><div class="tex display">M(-x) = f(-x)\,g(-x) + 1 = -f(x)g(x) + 1</div></div>
+<p>Compare this with the two candidates:</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+M(x) = f(x)g(x) + 1 \\[4pt]
+-M(x) = -f(x)g(x) - 1
+\end{gathered}</div></div>
+<p>It matches neither, so <span class="nb"><span class="tex">M</span></span> is <strong>neither</strong> even nor odd.</p>
+<p>The one exception is when the product <span class="nb"><span class="tex">f(x)g(x)</span></span> is zero for every <span class="nb"><span class="tex">x</span>.</span> Then <span class="nb"><span class="tex">M(x) = 1</span></span> is a constant, and a constant function is even.</p>
+<p><strong>(c)</strong> <span class="nb"><span class="tex">y(x) = x\,f(x)g(x)</span></span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+y(-x) &amp;= (-x)\,f(-x)\,g(-x) \\
+&amp;= (-x)\big(-f(x)\big)\,g(x) \\
+&amp;= x\,f(x)g(x) \\
+&amp;= y(x)
+\end{aligned}</div></div>
+<p>The two minus signs cancel, so <span class="nb"><span class="tex">y</span></span> is <strong>even</strong>.</p>
+<p><strong>(d)</strong> <span class="tex">H(x) = g\big(f(f(x))\big) - g(x) + \big(f(x)\big)^2</span></p>
+<p>Take the three terms one at a time.</p>
+<p><em>First term.</em> The inner composition <span class="nb"><span class="tex">f(f(x))</span></span> is odd:</p>
+<div class="eq"><div class="tex display">f\big(f(-x)\big) = f\big(-f(x)\big) = -f\big(f(x)\big)</div></div>
+<p>An even function ignores a change of sign in its input, so</p>
+<div class="eq"><div class="tex display">g\big(f(f(-x))\big) = g\big(-f(f(x))\big) = g\big(f(f(x))\big)</div></div>
+<p><em>Second term.</em> <span class="nb"><span class="tex">g(-x) = g(x)</span>,</span> because <span class="nb"><span class="tex">g</span></span> is even.</p>
+<p><em>Third term.</em> Squaring removes the sign:</p>
+<div class="eq"><div class="tex display">\big(f(-x)\big)^2 = \big(-f(x)\big)^2 = \big(f(x)\big)^2</div></div>
+<p>All three terms are unchanged, so <span class="nb"><span class="tex">H(-x) = H(x)</span></span> and <span class="nb"><span class="tex">H</span></span> is <strong>even</strong>.</p>
+<p><strong>(e)</strong> <span class="nb"><span class="tex">V(x) = x\,g(x) - f(x)</span></span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+V(-x) &amp;= (-x)\,g(-x) - f(-x) \\
+&amp;= -x\,g(x) + f(x) \\
+&amp;= -\big(x\,g(x) - f(x)\big) \\
+&amp;= -V(x)
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">V</span></span> is <strong>odd</strong>.</p>
 </div>
   </details>
 </div>
@@ -698,7 +737,12 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
 <p>Find <span class="nb"><span class="tex">\displaystyle \lim_{x \to 2^-} f(x)</span>,</span> <span class="nb"><span class="tex">\displaystyle \lim_{x \to 2^+} f(x)</span>,</span> and state whether <span class="nb"><span class="tex">\displaystyle \lim_{x \to 2} f(x)</span></span> exists.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\lim_{x\to 2^-} f(x) = 2(2) + 1 = 5;</span> <span class="nb"><span class="tex">\lim_{x\to 2^+} f(x) = 7 - 2 = 5</span>.</span> Since both agree, <span class="nb"><span class="tex">\lim_{x\to 2} f(x) = 5</span>.</span></p>
+    <div class="sol"><p><em>From the left.</em> For <span class="nb"><span class="tex">x \lt 2</span></span> the function is <span class="nb"><span class="tex">f(x) = 2x + 1</span>,</span> so</p>
+<div class="eq"><div class="tex display">\lim_{x \to 2^-} f(x) = \lim_{x \to 2^-} (2x + 1) = 2(2) + 1 = 5</div></div>
+<p><em>From the right.</em> For <span class="nb"><span class="tex">x \gt 2</span></span> the function is <span class="nb"><span class="tex">f(x) = 7 - x</span>,</span> so</p>
+<div class="eq"><div class="tex display">\lim_{x \to 2^+} f(x) = \lim_{x \to 2^+} (7 - x) = 7 - 2 = 5</div></div>
+<p><em>The two-sided limit.</em> The one-sided limits agree, so the limit exists:</p>
+<div class="eq"><div class="tex display">\lim_{x \to 2} f(x) = 5</div></div>
 </div>
   </details>
 </div>
@@ -708,7 +752,14 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
   <div class="prob-body"><p>Suppose <span class="nb"><span class="tex">g</span></span> is an <strong>even</strong> function and <span class="nb"><span class="tex">\displaystyle \lim_{x \to 3^+} g(x) = 5</span>.</span> What can you deduce about <span class="nb"><span class="tex">\displaystyle \lim_{x \to -3^-} g(x)</span>?</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Reflecting <span class="nb"><span class="tex">x \to 3^+</span></span> across the <span class="nb"><span class="tex">y</span></span>-axis gives <span class="nb"><span class="tex">x \to -3^-</span>.</span> Since <span class="nb"><span class="tex">g</span></span> is even, <span class="nb"><span class="tex">\lim_{x\to -3^-} g(x) = 5</span>.</span></p>
+    <div class="sol"><p>As <span class="nb"><span class="tex">x</span></span> approaches <span class="nb"><span class="tex">-3</span></span> from the left, the number <span class="nb"><span class="tex">-x</span></span> approaches <span class="nb"><span class="tex">3</span></span> from the right. For example,</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x &amp;= -3.1,\ -3.01,\ -3.001 \qquad\text{gives}\qquad -x \\
+&amp;= 3.1,\ 3.01,\ 3.001
+\end{aligned}</div></div>
+<p>Because <span class="nb"><span class="tex">g</span></span> is even, <span class="nb"><span class="tex">g(x) = g(-x)</span>.</span> So the values of <span class="nb"><span class="tex">g</span></span> along the first approach are the same as its values along the second. Writing <span class="nb"><span class="tex">t = -x</span>,</span></p>
+<div class="eq"><div class="tex display">\lim_{x \to -3^-} g(x) = \lim_{x \to -3^-} g(-x) = \lim_{t \to 3^+} g(t) = 5</div></div>
+<p>Geometrically, the graph of an even function is its own mirror image in the <span class="nb"><span class="tex">y</span></span>-axis, and the reflection carries the approach <span class="nb"><span class="tex">x \to 3^+</span></span> to the approach <span class="nb"><span class="tex">x \to -3^-</span>.</span></p>
 </div>
   </details>
 </div>
@@ -718,7 +769,13 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
   <div class="prob-body"><p>Redo Problem 5 assuming <span class="nb"><span class="tex">g</span></span> is an <strong>odd</strong> function.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Since <span class="nb"><span class="tex">g</span></span> is odd, <span class="nb"><span class="tex">\lim_{x\to -3^-} g(x) = -5</span>.</span></p>
+    <div class="sol"><p>The approach is the same as in Exercise 5: as <span class="nb"><span class="tex">x \to -3^-</span>,</span> the number <span class="nb"><span class="tex">t = -x</span></span> tends to <span class="nb"><span class="tex">3</span></span> from the right.</p>
+<p>This time <span class="nb"><span class="tex">g</span></span> is odd, so <span class="nb"><span class="tex">g(x) = -g(-x)</span>,</span> and the reflected values change sign:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\lim_{x \to -3^-} g(x) &amp;= \lim_{x \to -3^-} \big(-g(-x)\big) \\
+&amp;= -\lim_{t \to 3^+} g(t) \\
+&amp;= -5
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -735,7 +792,10 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
   <div class="prob-body"><div class="eq"><div class="tex display">\lim_{x \to 2} \frac{x^2 - 4}{x - 2}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\lim_{x\to 2}\frac{(x-2)(x+2)}{x-2} = \lim_{x\to 2}(x+2) = 4.</span></p>
+    <div class="sol"><p>Substituting <span class="nb"><span class="tex">x = 2</span></span> gives <span class="nb"><span class="tex">\frac{0}{0}</span>,</span> which decides nothing. Factor the numerator first:</p>
+<div class="eq"><div class="tex display">\frac{x^2 - 4}{x - 2} = \frac{(x - 2)(x + 2)}{x - 2}</div></div>
+<p>A limit as <span class="nb"><span class="tex">x \to 2</span></span> looks only at values of <span class="nb"><span class="tex">x</span></span> near <span class="nb"><span class="tex">2</span>,</span> never at <span class="nb"><span class="tex">x = 2</span></span> itself. So <span class="nb"><span class="tex">x - 2 \neq 0</span>,</span> and the common factor cancels:</p>
+<div class="eq"><div class="tex display">\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = \lim_{x \to 2}\, (x + 2) = 4</div></div>
 </div>
   </details>
 </div>
@@ -745,7 +805,12 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
   <div class="prob-body"><div class="eq"><div class="tex display">\lim_{x \to 0} \frac{\sin(5x)}{3x}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\lim_{x\to 0}\frac{5}{3}\cdot\frac{\sin(5x)}{5x} = \frac{5}{3}(1) = \frac{5}{3}.</span></p>
+    <div class="sol"><p>The limit to aim for is</p>
+<div class="eq"><div class="tex display">\lim_{u \to 0} \frac{\sin u}{u} = 1</div></div>
+<p>Here the sine is of <span class="nb"><span class="tex">5x</span>,</span> so the denominator should be <span class="nb"><span class="tex">5x</span></span> as well. Multiply and divide by <span class="nb"><span class="tex">5</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{\sin(5x)}{3x} = \frac{5}{3}\cdot\frac{\sin(5x)}{5x}</div></div>
+<p>As <span class="nb"><span class="tex">x \to 0</span>,</span> the quantity <span class="nb"><span class="tex">u = 5x</span></span> tends to <span class="nb"><span class="tex">0</span></span> too, so the second factor tends to <span class="nb"><span class="tex">1</span>:</span></p>
+<div class="eq"><div class="tex display">\lim_{x \to 0} \frac{\sin(5x)}{3x} = \frac{5}{3}\cdot 1 = \frac{5}{3}</div></div>
 </div>
   </details>
 </div>
@@ -755,7 +820,10 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
   <div class="prob-body"><div class="eq"><div class="tex display">\lim_{x \to \infty} \frac{3x^2 - x + 1}{2x^2 + 5}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Divide top and bottom by <span class="nb"><span class="tex">x^2</span>:</span> <span class="nb"><span class="tex">\lim_{x\to\infty}\frac{3 - 1/x + 1/x^2}{2 + 5/x^2} = \frac{3}{2}</span>.</span></p>
+    <div class="sol"><p>Divide the numerator and the denominator by <span class="nb"><span class="tex">x^2</span>,</span> the highest power of <span class="nb"><span class="tex">x</span></span> in the denominator:</p>
+<div class="eq"><div class="tex display">\frac{3x^2 - x + 1}{2x^2 + 5} = \frac{3 - \dfrac{1}{x} + \dfrac{1}{x^2}}{2 + \dfrac{5}{x^2}}</div></div>
+<p>As <span class="nb"><span class="tex">x \to \infty</span>,</span> each of <span class="nb"><span class="tex">\frac{1}{x}</span>,</span> <span class="nb"><span class="tex">\frac{1}{x^2}</span></span> and <span class="nb"><span class="tex">\frac{5}{x^2}</span></span> tends to <span class="nb"><span class="tex">0</span>.</span> Therefore</p>
+<div class="eq"><div class="tex display">\lim_{x \to \infty} \frac{3x^2 - x + 1}{2x^2 + 5} = \frac{3 - 0 + 0}{2 + 0} = \frac{3}{2}</div></div>
 </div>
   </details>
 </div>
@@ -765,7 +833,14 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
   <div class="prob-body"><p>Use the Squeeze Theorem to evaluate <span class="nb"><span class="tex">\displaystyle \lim_{x \to 0} x^4 \cos\!\left(\frac{1}{x}\right)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Since <span class="nb"><span class="tex">-x^4 \le x^4\cos(1/x) \le x^4</span></span> and <span class="nb"><span class="tex">\lim_{x\to 0}(\pm x^4) = 0</span>,</span> the Squeeze Theorem gives <span class="nb"><span class="tex">0</span>.</span></p>
+    <div class="sol"><p>The cosine of any number lies between <span class="nb"><span class="tex">-1</span></span> and <span class="nb"><span class="tex">1</span>.</span> For <span class="nb"><span class="tex">x \neq 0</span>,</span></p>
+<div class="eq"><div class="tex display">-1 \le \cos\!\left(\frac{1}{x}\right) \le 1</div></div>
+<p>Multiply all three parts by <span class="nb"><span class="tex">x^4</span>.</span> It is positive when <span class="nb"><span class="tex">x \neq 0</span>,</span> so the inequalities keep their direction:</p>
+<div class="eq"><div class="tex display">-x^4 \le x^4\cos\!\left(\frac{1}{x}\right) \le x^4</div></div>
+<p>Both of the outer functions tend to <span class="nb"><span class="tex">0</span>:</span></p>
+<div class="eq"><div class="tex display">\lim_{x \to 0}\left(-x^4\right) = 0 \qquad\text{and}\qquad \lim_{x \to 0} x^4 = 0</div></div>
+<p>The function in the middle is trapped between them, so by the Squeeze Theorem</p>
+<div class="eq"><div class="tex display">\lim_{x \to 0} x^4\cos\!\left(\frac{1}{x}\right) = 0</div></div>
 </div>
   </details>
 </div>
@@ -782,7 +857,17 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
 <p>continuous at <span class="nb"><span class="tex">x = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Set left and right limits equal at <span class="nb"><span class="tex">x = 1</span>:</span> <span class="tex">a(1)^2 + 3 = 2(1) + 5 \implies a + 3 = 7 \implies a = 4.</span></p>
+    <div class="sol"><p>For <span class="nb"><span class="tex">f</span></span> to be continuous at <span class="nb"><span class="tex">x = 1</span>,</span> the limit from the left, the limit from the right and the value <span class="nb"><span class="tex">f(1)</span></span> must all be equal.</p>
+<p><em>From the left</em>, where <span class="nb"><span class="tex">f(x) = ax^2 + 3</span>:</span></p>
+<div class="eq"><div class="tex display">\lim_{x \to 1^-} f(x) = a(1)^2 + 3 = a + 3</div></div>
+<p><em>From the right</em>, where <span class="nb"><span class="tex">f(x) = 2x + 5</span>:</span></p>
+<div class="eq"><div class="tex display">\lim_{x \to 1^+} f(x) = 2(1) + 5 = 7</div></div>
+<p>The value <span class="nb"><span class="tex">f(1)</span></span> comes from the second formula too, so <span class="nb"><span class="tex">f(1) = 7</span>.</span></p>
+<p>Setting the left-hand limit equal to <span class="nb"><span class="tex">7</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+a + 3 &amp;= 7 \\
+a &amp;= 4
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -792,7 +877,15 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
   <div class="prob-body"><p>Classify the discontinuities of <span class="nb"><span class="tex">h(x) = \dfrac{x^2 - 9}{x^2 - 4x + 3}</span></span> as removable or infinite.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">h(x) = \frac{(x-3)(x+3)}{(x-3)(x-1)}</span>.</span> At <span class="nb"><span class="tex">x = 3</span>,</span> the <span class="nb"><span class="tex">(x-3)</span></span> cancels (<strong>removable discontinuity</strong>); at <span class="nb"><span class="tex">x = 1</span>,</span> the denominator is <span class="nb"><span class="tex">0</span></span> while the numerator is nonzero (<strong>infinite discontinuity</strong>).</p>
+    <div class="sol"><p>Factor the numerator and the denominator:</p>
+<div class="eq"><div class="tex display">h(x) = \frac{x^2 - 9}{x^2 - 4x + 3} = \frac{(x - 3)(x + 3)}{(x - 3)(x - 1)}</div></div>
+<p>The denominator is zero at <span class="nb"><span class="tex">x = 3</span></span> and at <span class="nb"><span class="tex">x = 1</span>,</span> so <span class="nb"><span class="tex">h</span></span> is undefined, and therefore discontinuous, at those two points.</p>
+<p><em>At <span class="nb"><span class="tex">x = 3</span>.</span></em> The factor <span class="nb"><span class="tex">x - 3</span></span> appears on top and bottom and cancels for <span class="nb"><span class="tex">x \neq 3</span>,</span> so the limit exists:</p>
+<div class="eq"><div class="tex display">\lim_{x \to 3} h(x) = \lim_{x \to 3} \frac{x + 3}{x - 1} = \frac{6}{2} = 3</div></div>
+<p>The graph has a hole at the point <span class="nb"><span class="tex">(3, 3)</span>.</span> This is a <strong>removable discontinuity</strong>: defining <span class="nb"><span class="tex">h(3) = 3</span></span> would repair it.</p>
+<p><em>At <span class="nb"><span class="tex">x = 1</span>.</span></em> Nothing cancels. The denominator tends to <span class="nb"><span class="tex">0</span></span> while the numerator does not:</p>
+<div class="eq"><div class="tex display">\lim_{x \to 1}\, (x - 3)(x + 3) = (-2)(4) = -8</div></div>
+<p>So <span class="nb"><span class="tex">\vert h(x) \vert</span></span> grows without bound as <span class="nb"><span class="tex">x \to 1</span>.</span> The line <span class="nb"><span class="tex">x = 1</span></span> is a vertical asymptote, and this is an <strong>infinite discontinuity</strong>.</p>
 </div>
   </details>
 </div>
@@ -802,7 +895,15 @@ plt.show()</code></pre><div class="out"><span class="lbl">Output</span>Squeeze l
   <div class="prob-body"><p>Use the Intermediate Value Theorem to show that the equation <span class="nb"><span class="tex">\cos x = x</span></span> has at least one solution in <span class="nb"><span class="tex">[0, \pi/2]</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Let <span class="nb"><span class="tex">p(x) = \cos x - x</span>,</span> which is continuous on <span class="nb"><span class="tex">[0, \pi/2]</span>.</span> Since <span class="nb"><span class="tex">p(0) = 1 \gt 0</span></span> and <span class="nb"><span class="tex">p(\pi/2) = -\pi/2 \lt 0</span>,</span> the IVT guarantees some <span class="nb"><span class="tex">c \in (0, \pi/2)</span></span> where <span class="nb"><span class="tex">p(c) = 0</span>,</span> i.e., <span class="nb"><span class="tex">\cos c = c</span>.</span></p>
+    <div class="sol"><p>Move everything to one side, so that a solution of the equation becomes a zero of a function. Let</p>
+<div class="eq"><div class="tex display">p(x) = \cos x - x</div></div>
+<p>A number <span class="nb"><span class="tex">c</span></span> satisfies <span class="nb"><span class="tex">\cos c = c</span></span> exactly when <span class="nb"><span class="tex">p(c) = 0</span>.</span></p>
+<p><em>Continuity.</em> <span class="nb"><span class="tex">p</span></span> is a difference of two continuous functions, so it is continuous on <span class="nb"><span class="tex">[0, \pi/2]</span>.</span></p>
+<p><em>Sign at the endpoints.</em></p>
+<div class="eq"><div class="tex display">p(0) = \cos 0 - 0 = 1 \gt 0</div></div>
+<div class="eq"><div class="tex display">p\!\left(\frac{\pi}{2}\right) = \cos\frac{\pi}{2} - \frac{\pi}{2} = -\frac{\pi}{2} \lt 0</div></div>
+<p><em>Conclusion.</em> The value <span class="nb"><span class="tex">0</span></span> lies between <span class="nb"><span class="tex">p(\pi/2)</span></span> and <span class="nb"><span class="tex">p(0)</span>.</span> By the Intermediate Value Theorem there is a number <span class="nb"><span class="tex">c</span></span> in <span class="nb"><span class="tex">(0, \pi/2)</span></span> with <span class="nb"><span class="tex">p(c) = 0</span>,</span> that is, with</p>
+<div class="eq"><div class="tex display">\cos c = c</div></div>
 </div>
   </details>
 </div>

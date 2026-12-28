@@ -302,7 +302,10 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Suppose <span class="tex">f'(1) = 2,\ g(2) = 1,\ g'(2) = 3.</span> Find <span class="nb"><span class="tex">(f \circ g)'(2)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f'(g(2))g'(2) = f'(1)(3) = 2(3) = 6.</span></p>
+    <div class="sol"><p>The Chain Rule says to evaluate the outer derivative at the inner value, then multiply by the inner derivative:</p>
+<div class="eq"><div class="tex display">(f \circ g)'(2) = f'\big(g(2)\big)\cdot g'(2)</div></div>
+<p>The inner value is <span class="nb"><span class="tex">g(2) = 1</span>,</span> so the outer derivative needed is <span class="nb"><span class="tex">f'(1) = 2</span>:</span></p>
+<div class="eq"><div class="tex display">(f \circ g)'(2) = f'(1)\cdot g'(2) = 2 \cdot 3 = 6</div></div>
 </div>
   </details>
 </div>
@@ -312,7 +315,10 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Suppose <span class="tex">h'(-9) = 11,\ k(0) = -9,\ k'(0) = -5.</span> Find <span class="nb"><span class="tex">(h \circ k)'(0)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">h'(k(0))k'(0) = h'(-9)(-5) = 11(-5) = -55.</span></p>
+    <div class="sol"><p>By the Chain Rule,</p>
+<div class="eq"><div class="tex display">(h \circ k)'(0) = h'\big(k(0)\big)\cdot k'(0)</div></div>
+<p>The inner value is <span class="nb"><span class="tex">k(0) = -9</span>,</span> so the outer derivative needed is <span class="nb"><span class="tex">h'(-9) = 11</span>:</span></p>
+<div class="eq"><div class="tex display">(h \circ k)'(0) = h'(-9)\cdot k'(0) = 11 \cdot (-5) = -55</div></div>
 </div>
   </details>
 </div>
@@ -322,7 +328,12 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Suppose <span class="tex">f'(-4) = -3,\ g(-2) = -4,</span> and <span class="nb"><span class="tex">(f \circ g)'(-2) = 12</span>.</span> Find <span class="nb"><span class="tex">g'(-2)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">12 = f'(g(-2))g'(-2) = (-3)g'(-2) \implies g'(-2) = -4.</span></p>
+    <div class="sol"><p>This time the Chain Rule is used backwards: the answer is known, and one of the factors is not.</p>
+<div class="eq"><div class="tex display">(f \circ g)'(-2) = f'\big(g(-2)\big)\cdot g'(-2)</div></div>
+<p>Since <span class="nb"><span class="tex">g(-2) = -4</span>,</span> the outer derivative is <span class="nb"><span class="tex">f'(-4) = -3</span>.</span> Substituting the known values:</p>
+<div class="eq"><div class="tex display">12 = (-3)\cdot g'(-2)</div></div>
+<p>Divide both sides by <span class="nb"><span class="tex">-3</span>:</span></p>
+<div class="eq"><div class="tex display">g'(-2) = \frac{12}{-3} = -4</div></div>
 </div>
   </details>
 </div>
@@ -332,7 +343,12 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Differentiate <span class="nb"><span class="tex">y = (3x^2 - 5x + 1)^8</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">y' = 8(3x^2 - 5x + 1)^7(6x - 5).</span></p>
+    <div class="sol"><p>Separate the function into an outer and an inner part:</p>
+<div class="eq"><div class="tex display">y = u^8 \qquad\text{where}\qquad u = 3x^2 - 5x + 1</div></div>
+<p>Differentiate each part:</p>
+<div class="eq"><div class="tex display">\frac{dy}{du} = 8u^7 \qquad\text{and}\qquad \frac{du}{dx} = 6x - 5</div></div>
+<p>Multiply, and put <span class="nb"><span class="tex">u</span></span> back in terms of <span class="nb"><span class="tex">x</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx} = 8\left(3x^2 - 5x + 1\right)^7 (6x - 5)</div></div>
 </div>
   </details>
 </div>
@@ -347,7 +363,15 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Suppose <span class="nb"><span class="tex">(\text{fi})' = \text{fo}</span></span> and <span class="nb"><span class="tex">(\text{fo})' = -\text{fi}</span>.</span> What is the derivative of <span class="nb"><span class="tex">\dfrac{\text{fi}}{\text{fo}}</span>?</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{\text{fo}(\text{fo}) - \text{fi}(-\text{fi})}{\text{fo}^2} = \dfrac{\text{fo}^2 + \text{fi}^2}{\text{fo}^2}.</span> <em>(Notice: if <span class="nb"><span class="tex">\text{fi}=\sin x,\ \text{fo}=\cos x</span>,</span> this gives <span class="nb"><span class="tex">\sec^2 x</span>!)</span></em></p>
+    <div class="sol"><p>The Quotient Rule for a top <span class="nb"><span class="tex">T</span></span> over a bottom <span class="nb"><span class="tex">B</span></span> is</p>
+<div class="eq"><div class="tex display">\left(\frac{T}{B}\right)' = \frac{B\,T' - T\,B'}{B^2}</div></div>
+<p>Here the top is <span class="nb"><span class="tex">\text{fi}</span></span> and the bottom is <span class="nb"><span class="tex">\text{fo}</span>,</span> with</p>
+<div class="eq"><div class="tex display">(\text{fi})' = \text{fo} \qquad\text{and}\qquad (\text{fo})' = -\text{fi}</div></div>
+<p>Substituting,</p>
+<div class="eq"><div class="tex display">\left(\frac{\text{fi}}{\text{fo}}\right)' = \frac{\text{fo}\cdot\text{fo} - \text{fi}\cdot(-\text{fi})}{\text{fo}^2} = \frac{\text{fo}^2 + \text{fi}^2}{\text{fo}^2}</div></div>
+<p><strong>A familiar special case.</strong> The functions <span class="nb"><span class="tex">\text{fi} = \sin x</span></span> and <span class="nb"><span class="tex">\text{fo} = \cos x</span></span> satisfy both conditions. For them the quotient is <span class="nb"><span class="tex">\tan x</span>,</span> and the formula gives</p>
+<div class="eq"><div class="tex display">\frac{\cos^2 x + \sin^2 x}{\cos^2 x} = \frac{1}{\cos^2 x} = \sec^2 x</div></div>
+<p>which is the derivative of <span class="nb"><span class="tex">\tan x</span>.</span></p>
 </div>
   </details>
 </div>
@@ -357,7 +381,10 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Suppose <span class="nb"><span class="tex">f'(x) = 3g(x)</span></span> and <span class="nb"><span class="tex">g'(x) = -2f(x)</span>.</span> Find <span class="nb"><span class="tex">\dfrac{d}{dx}\!\left(\dfrac{f(x)}{g(x)}\right)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{g(3g) - f(-2f)}{g^2} = \dfrac{3g^2 + 2f^2}{g^2}.</span></p>
+    <div class="sol"><p>Apply the Quotient Rule with top <span class="nb"><span class="tex">f</span></span> and bottom <span class="nb"><span class="tex">g</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\!\left(\frac{f}{g}\right) = \frac{g\,f' - f\,g'}{g^2}</div></div>
+<p>Replace the derivatives by what is given, <span class="nb"><span class="tex">f' = 3g</span></span> and <span class="nb"><span class="tex">g' = -2f</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\!\left(\frac{f}{g}\right) = \frac{g\,(3g) - f\,(-2f)}{g^2} = \frac{3g^2 + 2f^2}{g^2}</div></div>
 </div>
   </details>
 </div>
@@ -367,7 +394,16 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Suppose <span class="nb"><span class="tex">M'(x) = W(x) - M(x)</span></span> and <span class="nb"><span class="tex">W'(x) = M(x) - W(x)</span>.</span> Find <span class="nb"><span class="tex">\dfrac{d}{dx}\!\left(\dfrac{M(x)}{W(x)}\right)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{W(W - M) - M(M - W)}{W^2} = \dfrac{W^2 - M^2}{W^2}.</span></p>
+    <div class="sol"><p>Apply the Quotient Rule with top <span class="nb"><span class="tex">M</span></span> and bottom <span class="nb"><span class="tex">W</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\!\left(\frac{M}{W}\right) = \frac{W\,M' - M\,W'}{W^2}</div></div>
+<p>Replace the derivatives by what is given, <span class="nb"><span class="tex">M' = W - M</span></span> and <span class="nb"><span class="tex">W' = M - W</span>,</span> and expand the numerator:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+W\,M' - M\,W' &amp;= W\,(W - M) - M\,(M - W) \\
+&amp;= W^2 - WM - M^2 + MW \\
+&amp;= W^2 - M^2
+\end{aligned}</div></div>
+<p>The two middle terms cancel. Therefore</p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\!\left(\frac{M}{W}\right) = \frac{W^2 - M^2}{W^2}</div></div>
 </div>
   </details>
 </div>
@@ -377,7 +413,10 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Suppose <span class="tex">T(0) = 3,\ T'(0) = 5,\ B(0) = -2,\ B'(0) = -1.</span> Evaluate <span class="nb"><span class="tex">\left.\dfrac{d}{dx}\!\left(\dfrac{T(x)}{B(x)}\right)\right|_{x=0}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{B(0)T'(0) - T(0)B'(0)}{B(0)^2} = \dfrac{(-2)(5) - (3)(-1)}{4} = -\dfrac{7}{4}.</span></p>
+    <div class="sol"><p>The Quotient Rule, evaluated at <span class="nb"><span class="tex">x = 0</span>:</span></p>
+<div class="eq"><div class="tex display">\left.\frac{d}{dx}\!\left(\frac{T}{B}\right)\right|_{x=0} = \frac{B(0)\,T'(0) - T(0)\,B'(0)}{B(0)^2}</div></div>
+<p>Substitute the four given numbers:</p>
+<div class="eq"><div class="tex display">\frac{(-2)(5) - (3)(-1)}{(-2)^2} = \frac{-10 + 3}{4} = -\frac{7}{4}</div></div>
 </div>
   </details>
 </div>
@@ -387,7 +426,10 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Suppose <span class="tex">f(1) = -2,\ f'(1) = \frac{1}{3},\ g(1) = 3,\ g'(1) = \frac{1}{2}.</span> Let <span class="nb"><span class="tex">Q(x) = f(x)/g(x)</span>.</span> Find <span class="nb"><span class="tex">Q'(1)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">Q'(1) = \dfrac{3(1/3) - (-2)(1/2)}{3^2} = \dfrac{1 + 1}{9} = \dfrac{2}{9}.</span></p>
+    <div class="sol"><p>By the Quotient Rule,</p>
+<div class="eq"><div class="tex display">Q'(1) = \frac{g(1)\,f'(1) - f(1)\,g'(1)}{g(1)^2}</div></div>
+<p>Substitute the given values:</p>
+<div class="eq"><div class="tex display">Q'(1) = \frac{3\cdot\dfrac{1}{3} - (-2)\cdot\dfrac{1}{2}}{3^2} = \frac{1 + 1}{9} = \frac{2}{9}</div></div>
 </div>
   </details>
 </div>
@@ -397,7 +439,10 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Suppose <span class="tex">f(3) = 10,\ f'(3) = \frac{1}{4},\ g(3) = 20,\ g'(3) = -\frac{1}{5}.</span> Let <span class="nb"><span class="tex">R(x) = f(x)/g(x)</span>.</span> Find <span class="nb"><span class="tex">R'(3)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">R'(3) = \dfrac{20(1/4) - 10(-1/5)}{20^2} = \dfrac{5 + 2}{400} = \dfrac{7}{400}.</span></p>
+    <div class="sol"><p>By the Quotient Rule,</p>
+<div class="eq"><div class="tex display">R'(3) = \frac{g(3)\,f'(3) - f(3)\,g'(3)}{g(3)^2}</div></div>
+<p>Substitute the given values:</p>
+<div class="eq"><div class="tex display">R'(3) = \frac{20\cdot\dfrac{1}{4} - 10\cdot\left(-\dfrac{1}{5}\right)}{20^2} = \frac{5 + 2}{400} = \frac{7}{400}</div></div>
 </div>
   </details>
 </div>
@@ -412,7 +457,14 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Derive <span class="nb"><span class="tex">\dfrac{d}{dx}(\cot x) = -\csc^2 x</span></span> using <span class="nb"><span class="tex">\cot x = \dfrac{\cos x}{\sin x}</span></span> and the Quotient Rule.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{\sin x(-\sin x) - \cos x(\cos x)}{\sin^2 x} = \dfrac{-(\sin^2 x + \cos^2 x)}{\sin^2 x} = -\csc^2 x.</span></p>
+    <div class="sol"><p>Write <span class="nb"><span class="tex">\cot x</span></span> as a quotient, with top <span class="nb"><span class="tex">\cos x</span></span> and bottom <span class="nb"><span class="tex">\sin x</span>.</span> Their derivatives are</p>
+<div class="eq"><div class="tex display">(\cos x)' = -\sin x \qquad\text{and}\qquad (\sin x)' = \cos x</div></div>
+<p>Apply the Quotient Rule:</p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\!\left(\frac{\cos x}{\sin x}\right) = \frac{\sin x\,(-\sin x) - \cos x\,(\cos x)}{\sin^2 x}</div></div>
+<p>Factor <span class="nb"><span class="tex">-1</span></span> out of the numerator and use <span class="nb"><span class="tex">\sin^2 x + \cos^2 x = 1</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{-\left(\sin^2 x + \cos^2 x\right)}{\sin^2 x} = \frac{-1}{\sin^2 x}</div></div>
+<p>Since <span class="nb"><span class="tex">\csc x = \dfrac{1}{\sin x}</span>,</span> this is</p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\,(\cot x) = -\csc^2 x</div></div>
 </div>
   </details>
 </div>
@@ -422,7 +474,15 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Differentiate <span class="nb"><span class="tex">f(x) = \csc(x^2)</span></span> using the Chain Rule.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f'(x) = -\csc(x^2)\cot(x^2)\cdot 2x = -2x\csc(x^2)\cot(x^2).</span></p>
+    <div class="sol"><p>Separate the function into an outer and an inner part:</p>
+<div class="eq"><div class="tex display">f = \csc u \qquad\text{where}\qquad u = x^2</div></div>
+<p>Differentiate each part:</p>
+<div class="eq"><div class="tex display">\frac{df}{du} = -\csc u \cot u \qquad\text{and}\qquad \frac{du}{dx} = 2x</div></div>
+<p>Multiply, and put <span class="nb"><span class="tex">u = x^2</span></span> back:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f'(x) &amp;= -\csc\!\left(x^2\right)\cot\!\left(x^2\right)\cdot 2x \\
+&amp;= -2x\,\csc\!\left(x^2\right)\cot\!\left(x^2\right)
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -437,7 +497,12 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Find the slope of the line <span class="nb"><span class="tex">2x - 3y = 7</span></span> using implicit differentiation.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">2 - 3y' = 0 \implies y' = \dfrac{2}{3}</span>.</span></p>
+    <div class="sol"><p>Treat <span class="nb"><span class="tex">y</span></span> as a function of <span class="nb"><span class="tex">x</span></span> and write <span class="nb"><span class="tex">y'</span></span> for <span class="nb"><span class="tex">\dfrac{dy}{dx}</span>.</span> Every time a term containing <span class="nb"><span class="tex">y</span></span> is differentiated, the Chain Rule contributes a factor of <span class="nb"><span class="tex">y'</span>.</span></p>
+<p>Differentiate both sides of <span class="nb"><span class="tex">2x - 3y = 7</span></span> with respect to <span class="nb"><span class="tex">x</span>:</span></p>
+<div class="eq"><div class="tex display">2 - 3y' = 0</div></div>
+<p>Solve for <span class="nb"><span class="tex">y'</span>:</span></p>
+<div class="eq"><div class="tex display">y' = \frac{2}{3}</div></div>
+<p>The slope is <span class="nb"><span class="tex">\frac{2}{3}</span></span> at every point, as it must be for a straight line. Solving the equation for <span class="nb"><span class="tex">y</span></span> gives <span class="nb"><span class="tex">y = \frac{2}{3}x - \frac{7}{3}</span>,</span> which shows the same slope.</p>
 </div>
   </details>
 </div>
@@ -447,7 +512,12 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Find the slope of the tangent line to the circle <span class="nb"><span class="tex">x^2 + y^2 = 25</span></span> at <span class="nb"><span class="tex">(-3, 4)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">2x + 2yy' = 0 \implies y' = -\dfrac{x}{y} = -\dfrac{-3}{4} = \dfrac{3}{4}.</span></p>
+    <div class="sol"><p>Differentiate both sides of <span class="nb"><span class="tex">x^2 + y^2 = 25</span></span> with respect to <span class="nb"><span class="tex">x</span>,</span> writing <span class="nb"><span class="tex">y'</span></span> for <span class="nb"><span class="tex">\dfrac{dy}{dx}</span>.</span> The Chain Rule turns <span class="nb"><span class="tex">y^2</span></span> into <span class="nb"><span class="tex">2y\,y'</span>:</span></p>
+<div class="eq"><div class="tex display">2x + 2y\,y' = 0</div></div>
+<p>Solve for <span class="nb"><span class="tex">y'</span>:</span></p>
+<div class="eq"><div class="tex display">y' = -\frac{x}{y}</div></div>
+<p>At the point <span class="nb"><span class="tex">(-3, 4)</span>:</span></p>
+<div class="eq"><div class="tex display">y' = -\frac{-3}{4} = \frac{3}{4}</div></div>
 </div>
   </details>
 </div>
@@ -457,7 +527,14 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Find <span class="nb"><span class="tex">\dfrac{dy}{dx}</span></span> at <span class="nb"><span class="tex">(5, -4)</span></span> on the ellipse <span class="nb"><span class="tex">\dfrac{x^2}{25} + \dfrac{y^2}{16} = 2</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{2x}{25} + \dfrac{2y}{16}y' = 0 \implies \dfrac{10}{25} - \dfrac{8}{16}y' = 0 \implies y' = \dfrac{4}{5}.</span></p>
+    <div class="sol"><p>Differentiate both sides of <span class="nb"><span class="tex">\dfrac{x^2}{25} + \dfrac{y^2}{16} = 2</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{2x}{25} + \frac{2y}{16}\,y' = 0</div></div>
+<p>Substitute <span class="nb"><span class="tex">x = 5</span></span> and <span class="nb"><span class="tex">y = -4</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{10}{25} + \frac{-8}{16}\,y' = 0</div></div>
+<p>which simplifies to</p>
+<div class="eq"><div class="tex display">\frac{2}{5} - \frac{1}{2}\,y' = 0</div></div>
+<p>Solve for <span class="nb"><span class="tex">y'</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{1}{2}\,y' = \frac{2}{5} \qquad\Longrightarrow\qquad y' = \frac{4}{5}</div></div>
 </div>
   </details>
 </div>
@@ -467,7 +544,14 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Find <span class="nb"><span class="tex">\dfrac{dy}{dx}</span></span> at <span class="nb"><span class="tex">(-5, 4)</span></span> on the hyperbola <span class="nb"><span class="tex">\dfrac{3x^2}{25} - \dfrac{y^2}{16} = 2</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{6x}{25} - \dfrac{2y}{16}y' = 0 \implies -\dfrac{30}{25} - \dfrac{8}{16}y' = 0 \implies y' = -\dfrac{12}{5}.</span></p>
+    <div class="sol"><p>Differentiate both sides of <span class="nb"><span class="tex">\dfrac{3x^2}{25} - \dfrac{y^2}{16} = 2</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{6x}{25} - \frac{2y}{16}\,y' = 0</div></div>
+<p>Substitute <span class="nb"><span class="tex">x = -5</span></span> and <span class="nb"><span class="tex">y = 4</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{-30}{25} - \frac{8}{16}\,y' = 0</div></div>
+<p>which simplifies to</p>
+<div class="eq"><div class="tex display">-\frac{6}{5} - \frac{1}{2}\,y' = 0</div></div>
+<p>Solve for <span class="nb"><span class="tex">y'</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{1}{2}\,y' = -\frac{6}{5} \qquad\Longrightarrow\qquad y' = -\frac{12}{5}</div></div>
 </div>
   </details>
 </div>
@@ -477,7 +561,19 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Find <span class="nb"><span class="tex">\dfrac{dy}{dx}</span></span> at <span class="nb"><span class="tex">(1, 1)</span></span> on <span class="nb"><span class="tex">x^3 y - 5xy = -4</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">(3x^2 y + x^3 y') - 5(y + xy') = 0.</span> At <span class="nb"><span class="tex">(1,1)</span>:</span> <span class="tex">(3 + y') - 5(1 + y') = 0 \implies -2 - 4y' = 0 \implies y' = -\dfrac{1}{2}.</span></p>
+    <div class="sol"><p>Both terms on the left of <span class="nb"><span class="tex">x^3 y - 5xy = -4</span></span> are products, so each needs the Product Rule:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\frac{d}{dx}\left(x^3 y\right) &amp;= 3x^2\,y + x^3\,y' \\
+\frac{d}{dx}\left(5xy\right) &amp;= 5y + 5x\,y'
+\end{aligned}</div></div>
+<p>The derivative of the right side, <span class="nb"><span class="tex">-4</span>,</span> is <span class="nb"><span class="tex">0</span>.</span> So</p>
+<div class="eq"><div class="tex display">3x^2\,y + x^3\,y' - 5y - 5x\,y' = 0</div></div>
+<p>Substitute <span class="nb"><span class="tex">x = 1</span></span> and <span class="nb"><span class="tex">y = 1</span></span> before solving, which keeps the algebra short:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+3 + y' - 5 - 5y' &amp;= 0 \\
+-2 - 4y' &amp;= 0 \\
+y' &amp;= -\frac{1}{2}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -487,7 +583,16 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Find <span class="nb"><span class="tex">\dfrac{dy}{dx}</span></span> at <span class="nb"><span class="tex">(-1, 1)</span></span> on <span class="nb"><span class="tex">x^2 - y^4 = x^3 + y^5</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">2x - 4y^3 y' = 3x^2 + 5y^4 y'.</span> At <span class="nb"><span class="tex">(-1,1)</span>:</span> <span class="tex">-2 - 4y' = 3 + 5y' \implies y' = -\dfrac{5}{9}.</span></p>
+    <div class="sol"><p>Differentiate both sides of <span class="nb"><span class="tex">x^2 - y^4 = x^3 + y^5</span>:</span></p>
+<div class="eq"><div class="tex display">2x - 4y^3\,y' = 3x^2 + 5y^4\,y'</div></div>
+<p>Substitute <span class="nb"><span class="tex">x = -1</span></span> and <span class="nb"><span class="tex">y = 1</span>:</span></p>
+<div class="eq"><div class="tex display">-2 - 4y' = 3 + 5y'</div></div>
+<p>Collect the <span class="nb"><span class="tex">y'</span></span> terms on one side:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+-2 - 3 &amp;= 5y' + 4y' \\
+-5 &amp;= 9y' \\
+y' &amp;= -\frac{5}{9}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -497,7 +602,17 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Find <span class="nb"><span class="tex">\dfrac{dy}{dx}</span></span> at <span class="nb"><span class="tex">\left(\frac{\pi}{4}, -\frac{\pi}{4}\right)</span></span> on <span class="nb"><span class="tex">\cos(x + y) - xy = 1 + \dfrac{\pi^2}{16}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">-\sin(x+y)(1+y') - (y + xy') = 0.</span> At <span class="nb"><span class="tex">(\frac{\pi}{4}, -\frac{\pi}{4})</span>:</span> <span class="tex">0 - (-\frac{\pi}{4} + \frac{\pi}{4}y') = 0 \implies y' = 1.</span></p>
+    <div class="sol"><p>Differentiate both sides of <span class="nb"><span class="tex">\cos(x + y) - xy = 1 + \dfrac{\pi^2}{16}</span>.</span> The right side is a constant, so its derivative is <span class="nb"><span class="tex">0</span>.</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\frac{d}{dx}\,\cos(x + y) &amp;= -\sin(x + y)\,(1 + y') \\
+\frac{d}{dx}\,(xy) &amp;= y + x\,y'
+\end{aligned}</div></div>
+<p>Together,</p>
+<div class="eq"><div class="tex display">-\sin(x + y)\,(1 + y') - (y + x\,y') = 0</div></div>
+<p>At the point <span class="nb"><span class="tex">\left(\frac{\pi}{4}, -\frac{\pi}{4}\right)</span></span> the sum is <span class="nb"><span class="tex">x + y = 0</span>,</span> and <span class="nb"><span class="tex">\sin 0 = 0</span>,</span> so the whole first term vanishes. What is left is</p>
+<div class="eq"><div class="tex display">-\left(-\frac{\pi}{4} + \frac{\pi}{4}\,y'\right) = 0</div></div>
+<p>Solve for <span class="nb"><span class="tex">y'</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{\pi}{4}\,y' = \frac{\pi}{4} \qquad\Longrightarrow\qquad y' = 1</div></div>
 </div>
   </details>
 </div>
@@ -507,7 +622,16 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Find <span class="nb"><span class="tex">\dfrac{dy}{dx}</span></span> at <span class="nb"><span class="tex">\left(\pi, \frac{1}{4}\right)</span></span> on <span class="nb"><span class="tex">\cos(xy) = \sin(xy)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">-\sin(xy)(y + xy') = \cos(xy)(y + xy') \implies (\cos(xy) + \sin(xy))(y + xy') = 0.</span> At <span class="nb"><span class="tex">(\pi, \frac{1}{4})</span>,</span> <span class="nb"><span class="tex">\cos(\pi/4)+\sin(\pi/4) \neq 0</span>,</span> so <span class="tex">y + xy' = 0 \implies y' = -\dfrac{y}{x} = -\dfrac{1}{4\pi}.</span></p>
+    <div class="sol"><p>Differentiate both sides of <span class="nb"><span class="tex">\cos(xy) = \sin(xy)</span>.</span> The inner function is <span class="nb"><span class="tex">xy</span>,</span> whose derivative is <span class="nb"><span class="tex">y + x\,y'</span></span> by the Product Rule.</p>
+<div class="eq"><div class="tex display">-\sin(xy)\,(y + x\,y') = \cos(xy)\,(y + x\,y')</div></div>
+<p>Move everything to one side and factor out <span class="nb"><span class="tex">y + x\,y'</span>:</span></p>
+<div class="eq"><div class="tex display">\big(\cos(xy) + \sin(xy)\big)\,(y + x\,y') = 0</div></div>
+<p>At the point <span class="nb"><span class="tex">\left(\pi, \frac{1}{4}\right)</span></span> the product is <span class="nb"><span class="tex">xy = \frac{\pi}{4}</span>,</span> and the first factor is not zero:</p>
+<div class="eq"><div class="tex display">\cos\frac{\pi}{4} + \sin\frac{\pi}{4} = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2} = \sqrt{2}</div></div>
+<p>So the second factor must be zero:</p>
+<div class="eq"><div class="tex display">y + x\,y' = 0 \qquad\Longrightarrow\qquad y' = -\frac{y}{x}</div></div>
+<p>At <span class="nb"><span class="tex">\left(\pi, \frac{1}{4}\right)</span>:</span></p>
+<div class="eq"><div class="tex display">y' = -\frac{1/4}{\pi} = -\frac{1}{4\pi}</div></div>
 </div>
   </details>
 </div>
@@ -517,7 +641,15 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Find <span class="nb"><span class="tex">\dfrac{dy}{dx}</span></span> at <span class="nb"><span class="tex">(1, 1)</span></span> on <span class="nb"><span class="tex">\dfrac{x}{y} = \sin\!\left(\dfrac{\pi x y}{2}\right)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{y - xy'}{y^2} = \cos\!\left(\dfrac{\pi xy}{2}\right)\cdot\dfrac{\pi}{2}(y + xy').</span> At <span class="nb"><span class="tex">(1,1)</span>,</span> <span class="tex">\cos(\pi/2) = 0 \implies 1 - y' = 0 \implies y' = 1.</span></p>
+    <div class="sol"><p>Differentiate both sides of <span class="nb"><span class="tex">\dfrac{x}{y} = \sin\!\left(\dfrac{\pi x y}{2}\right)</span>.</span></p>
+<p><em>Left side</em>, by the Quotient Rule:</p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\!\left(\frac{x}{y}\right) = \frac{y - x\,y'}{y^2}</div></div>
+<p><em>Right side</em>, by the Chain Rule, with inner function <span class="nb"><span class="tex">\dfrac{\pi x y}{2}</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\,\sin\!\left(\frac{\pi x y}{2}\right) = \cos\!\left(\frac{\pi x y}{2}\right)\cdot\frac{\pi}{2}\,(y + x\,y')</div></div>
+<p>Setting the two equal,</p>
+<div class="eq"><div class="tex display">\frac{y - x\,y'}{y^2} = \cos\!\left(\frac{\pi x y}{2}\right)\cdot\frac{\pi}{2}\,(y + x\,y')</div></div>
+<p>At the point <span class="nb"><span class="tex">(1, 1)</span></span> the cosine is <span class="nb"><span class="tex">\cos\frac{\pi}{2} = 0</span>,</span> so the entire right side is <span class="nb"><span class="tex">0</span>.</span> The left side becomes</p>
+<div class="eq"><div class="tex display">\frac{1 - y'}{1} = 0 \qquad\Longrightarrow\qquad y' = 1</div></div>
 </div>
   </details>
 </div>
@@ -527,7 +659,13 @@ Differentiate term-by-term using the Product Rule and Chain Rule:</li></ol>
   <div class="prob-body"><p>Find <span class="nb"><span class="tex">\dfrac{dy}{dx}</span></span> at <span class="nb"><span class="tex">(0, 0)</span></span> on <span class="nb"><span class="tex">\sin(x^2) - \cos(y) = x + y - 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">2x\cos(x^2) + \sin(y)\,y' = 1 + y'.</span> At <span class="nb"><span class="tex">(0,0)</span>:</span> <span class="nb"><span class="tex">0 + 0 = 1 + y' \implies y' = -1</span>.</span></p>
+    <div class="sol"><p>Differentiate both sides of <span class="nb"><span class="tex">\sin\!\left(x^2\right) - \cos y = x + y - 1</span>:</span></p>
+<div class="eq"><div class="tex display">2x\cos\!\left(x^2\right) + \sin(y)\,y' = 1 + y'</div></div>
+<p>The second term on the left comes from <span class="nb"><span class="tex">\dfrac{d}{dx}(-\cos y) = \sin(y)\,y'</span>.</span></p>
+<p>Substitute <span class="nb"><span class="tex">x = 0</span></span> and <span class="nb"><span class="tex">y = 0</span>.</span> Both terms on the left vanish, because <span class="nb"><span class="tex">2x = 0</span></span> and <span class="nb"><span class="tex">\sin 0 = 0</span>:</span></p>
+<div class="eq"><div class="tex display">0 + 0 = 1 + y'</div></div>
+<p>Therefore</p>
+<div class="eq"><div class="tex display">y' = -1</div></div>
 </div>
   </details>
 </div>

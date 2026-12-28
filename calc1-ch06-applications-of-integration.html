@@ -275,8 +275,21 @@ About y-axis (Washer): 8*pi</div>
   <div class="prob-body"><p>Use Cavalieri’s Principle to derive the volume of a right-circular cone of base radius <span class="nb"><span class="tex">R</span></span> and height <span class="nb"><span class="tex">h</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Place the cone’s apex at <span class="nb"><span class="tex">x = 0</span></span> and base at <span class="nb"><span class="tex">x = h</span>.</span> By similar triangles, the slice radius at <span class="nb"><span class="tex">x</span></span> is <span class="nb"><span class="tex">r = \frac{R}{h}x</span>,</span> so <span class="nb"><span class="tex">A(x) = \pi\frac{R^2}{h^2}x^2</span>:</span></p>
-<div class="eq"><div class="tex display">V = \int_0^h \pi\frac{R^2}{h^2}x^2\,dx = \pi\frac{R^2}{h^2}\cdot\frac{h^3}{3} = \frac{1}{3}\pi R^2 h</div></div>
+    <div class="sol"><p><em>Set up.</em> Lay the cone on its side along the <span class="nb"><span class="tex">x</span></span>-axis, with its tip at <span class="nb"><span class="tex">x = 0</span></span> and its base at <span class="nb"><span class="tex">x = h</span>.</span> Cavalieri’s Principle says the volume is the integral of the cross-sectional areas:</p>
+<div class="eq"><div class="tex display">V = \int_0^h A(x)\,dx</div></div>
+<p><em>The radius of the slice at <span class="nb"><span class="tex">x</span>.</span></em> Each slice is a circular disk. Its radius <span class="nb"><span class="tex">r</span></span> grows in proportion to the distance <span class="nb"><span class="tex">x</span></span> from the tip, reaching <span class="nb"><span class="tex">R</span></span> when <span class="nb"><span class="tex">x = h</span>.</span> By similar triangles,</p>
+<div class="eq"><div class="tex display">\frac{r}{x} = \frac{R}{h} \qquad\Longrightarrow\qquad r = \frac{R}{h}\,x</div></div>
+<p><em>The area of the slice.</em></p>
+<div class="eq"><div class="tex display">A(x) = \pi r^2 = \pi\,\frac{R^2}{h^2}\,x^2</div></div>
+<p><em>Integrate.</em> The factor <span class="nb"><span class="tex">\pi\dfrac{R^2}{h^2}</span></span> is a constant and comes outside:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+V &amp;= \pi\,\frac{R^2}{h^2}\int_0^h x^2\,dx \\
+&amp;= \pi\,\frac{R^2}{h^2}\left[\frac{x^3}{3}\right]_0^h \\
+&amp;= \pi\,\frac{R^2}{h^2}\cdot\frac{h^3}{3}
+\end{aligned}</div></div>
+<p>Cancelling <span class="nb"><span class="tex">h^2</span>,</span></p>
+<div class="eq"><div class="tex display">V = \frac{1}{3}\,\pi R^2 h</div></div>
+<p>A cone has one third of the volume of the cylinder with the same base and height.</p>
 </div>
   </details>
 </div>
@@ -286,7 +299,18 @@ About y-axis (Washer): 8*pi</div>
   <div class="prob-body"><p>Compute the volume of a solid with cross-sectional area <span class="nb"><span class="tex">A(x) = \left|\cos\!\left(\dfrac{\pi x}{2}\right)\right|</span></span> on <span class="nb"><span class="tex">[0, 2]</span>.</span> <em>(Hint: use symmetry to double the integral on <span class="nb"><span class="tex">[0, 1]</span>.)</span></em></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">V = 2\int_0^1 \cos\!\left(\frac{\pi x}{2}\right)dx = 2\left[\frac{2}{\pi}\sin\!\left(\frac{\pi x}{2}\right)\right]_0^1 = \dfrac{4}{\pi}.</span></p>
+    <div class="sol"><p><em>Set up.</em> The volume is the integral of the cross-sectional area:</p>
+<div class="eq"><div class="tex display">V = \int_0^2 \left\vert \cos\!\left(\frac{\pi x}{2}\right) \right\vert dx</div></div>
+<p><em>Use the symmetry.</em> The cosine is positive on <span class="nb"><span class="tex">[0, 1)</span></span> and negative on <span class="nb"><span class="tex">(1, 2]</span>,</span> and the absolute value makes the second half a mirror image of the first. So the absolute value can be dropped on <span class="nb"><span class="tex">[0, 1]</span></span> and the result doubled:</p>
+<div class="eq"><div class="tex display">V = 2\int_0^1 \cos\!\left(\frac{\pi x}{2}\right)dx</div></div>
+<p><em>Find an antiderivative.</em> Dividing by the inner derivative <span class="nb"><span class="tex">\frac{\pi}{2}</span>,</span></p>
+<div class="eq"><div class="tex display">\int \cos\!\left(\frac{\pi x}{2}\right)dx = \frac{2}{\pi}\sin\!\left(\frac{\pi x}{2}\right) + C</div></div>
+<p><em>Evaluate.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+V &amp;= 2\left[\frac{2}{\pi}\sin\!\left(\frac{\pi x}{2}\right)\right]_0^1 \\
+&amp;= 2\cdot\frac{2}{\pi}\left(\sin\frac{\pi}{2} - \sin 0\right) \\
+&amp;= \frac{4}{\pi}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -296,7 +320,15 @@ About y-axis (Washer): 8*pi</div>
   <div class="prob-body"><p>Compute the volume of a solid with cross-sectional area <span class="tex">A(x) = \pi\big(3 + 2\cos(2\pi x)\big)</span> on <span class="nb"><span class="tex">[0, 3]</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">V = \pi\left[3x + \frac{\sin(2\pi x)}{\pi}\right]_0^3 = 9\pi.</span></p>
+    <div class="sol"><p><em>Set up.</em></p>
+<div class="eq"><div class="tex display">V = \int_0^3 \pi\big(3 + 2\cos(2\pi x)\big)\,dx</div></div>
+<p><em>Find an antiderivative.</em> For the cosine term, divide by the inner derivative <span class="nb"><span class="tex">2\pi</span>:</span></p>
+<div class="eq"><div class="tex display">\int \big(3 + 2\cos(2\pi x)\big)\,dx = 3x + \frac{\sin(2\pi x)}{\pi} + C</div></div>
+<p><em>Evaluate.</em></p>
+<div class="eq"><div class="tex display">V = \pi\left[3x + \frac{\sin(2\pi x)}{\pi}\right]_0^3</div></div>
+<p>At the upper limit <span class="nb"><span class="tex">\sin(6\pi) = 0</span>,</span> and at the lower limit <span class="nb"><span class="tex">\sin 0 = 0</span>,</span> so only the first term contributes:</p>
+<div class="eq"><div class="tex display">V = \pi\,(9 - 0) = 9\pi</div></div>
+<p>The cosine term completes three full periods on <span class="nb"><span class="tex">[0, 3]</span></span> and averages out to nothing.</p>
 </div>
   </details>
 </div>
@@ -311,7 +343,15 @@ About y-axis (Washer): 8*pi</div>
   <div class="prob-body"><p><em>(Disk)</em> Revolve the region under <span class="nb"><span class="tex">y = x^3</span></span> on <span class="nb"><span class="tex">[1, 2]</span></span> about the <span class="nb"><span class="tex">x</span></span>-axis.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">V = \pi\int_1^2 (x^3)^2\,dx = \pi\left[\frac{x^7}{7}\right]_1^2 = \dfrac{127\pi}{7}.</span></p>
+    <div class="sol"><p><em>Set up.</em> A slice perpendicular to the <span class="nb"><span class="tex">x</span></span>-axis is a disk whose radius is the height of the curve, <span class="nb"><span class="tex">y = x^3</span>.</span> Its area is</p>
+<div class="eq"><div class="tex display">A(x) = \pi\left(x^3\right)^2 = \pi x^6</div></div>
+<p><em>Integrate from <span class="nb"><span class="tex">x = 1</span></span> to <span class="nb"><span class="tex">x = 2</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+V &amp;= \pi\int_1^2 x^6\,dx \\
+&amp;= \pi\left[\frac{x^7}{7}\right]_1^2 \\
+&amp;= \pi\left(\frac{128}{7} - \frac{1}{7}\right) \\
+&amp;= \frac{127\pi}{7}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -321,7 +361,10 @@ About y-axis (Washer): 8*pi</div>
   <div class="prob-body"><p><em>(Disk)</em> Revolve the region bounded by the <span class="nb"><span class="tex">y</span></span>-axis and <span class="nb"><span class="tex">x = y^3</span></span> on <span class="nb"><span class="tex">[0, 1]</span></span> about the <span class="nb"><span class="tex">y</span></span>-axis.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">V = \pi\int_0^1 (y^3)^2\,dy = \dfrac{\pi}{7}</span>.</span></p>
+    <div class="sol"><p><em>Set up.</em> The region is revolved about the <span class="nb"><span class="tex">y</span></span>-axis, so slice perpendicular to that axis and integrate with respect to <span class="nb"><span class="tex">y</span>.</span> Each slice is a disk whose radius is the horizontal distance from the axis to the curve, <span class="nb"><span class="tex">x = y^3</span>.</span> Its area is</p>
+<div class="eq"><div class="tex display">A(y) = \pi\left(y^3\right)^2 = \pi y^6</div></div>
+<p><em>Integrate from <span class="nb"><span class="tex">y = 0</span></span> to <span class="nb"><span class="tex">y = 1</span>.</span></em></p>
+<div class="eq"><div class="tex display">V = \pi\int_0^1 y^6\,dy = \pi\left[\frac{y^7}{7}\right]_0^1 = \frac{\pi}{7}</div></div>
 </div>
   </details>
 </div>
@@ -331,8 +374,20 @@ About y-axis (Washer): 8*pi</div>
   <div class="prob-body"><p><em>(Disk — Ellipsoid)</em> Revolve the ellipse <span class="nb"><span class="tex">\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1</span></span> about the <span class="nb"><span class="tex">x</span></span>-axis to find the volume of the resulting ellipsoid.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Solving for <span class="nb"><span class="tex">y^2 = b^2\left(1 - \frac{x^2}{a^2}\right)</span></span> on <span class="nb"><span class="tex">[-a, a]</span>:</span></p>
-<div class="eq"><div class="tex display">V = \pi b^2 \int_{-a}^{a}\left(1 - \frac{x^2}{a^2}\right)dx = \pi b^2\left[x - \frac{x^3}{3a^2}\right]_{-a}^{a} = \frac{4}{3}\pi a b^2</div></div>
+    <div class="sol"><p><em>Set up.</em> A slice perpendicular to the <span class="nb"><span class="tex">x</span></span>-axis is a disk of radius <span class="nb"><span class="tex">y</span>,</span> so its area is <span class="nb"><span class="tex">\pi y^2</span>.</span> The ellipse gives <span class="nb"><span class="tex">y^2</span></span> directly:</p>
+<div class="eq"><div class="tex display">\frac{y^2}{b^2} = 1 - \frac{x^2}{a^2} \qquad\Longrightarrow\qquad y^2 = b^2\left(1 - \frac{x^2}{a^2}\right)</div></div>
+<p>The ellipse runs from <span class="nb"><span class="tex">x = -a</span></span> to <span class="nb"><span class="tex">x = a</span>,</span> so</p>
+<div class="eq"><div class="tex display">V = \pi\int_{-a}^{a} y^2\,dx = \pi b^2\int_{-a}^{a}\left(1 - \frac{x^2}{a^2}\right)dx</div></div>
+<p><em>Find an antiderivative.</em></p>
+<div class="eq"><div class="tex display">\int\left(1 - \frac{x^2}{a^2}\right)dx = x - \frac{x^3}{3a^2} + C</div></div>
+<p><em>Evaluate at the two limits.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\text{at } x = a: &amp;\qquad a - \frac{a^3}{3a^2} = a - \frac{a}{3} = \frac{2a}{3} \\
+\text{at } x = -a: &amp;\qquad -a + \frac{a}{3} = -\frac{2a}{3}
+\end{aligned}</div></div>
+<p>Their difference is <span class="nb"><span class="tex">\dfrac{4a}{3}</span>.</span> Therefore</p>
+<div class="eq"><div class="tex display">V = \pi b^2\cdot\frac{4a}{3} = \frac{4}{3}\,\pi a b^2</div></div>
+<p><strong>Check.</strong> When <span class="nb"><span class="tex">a = b = r</span></span> the ellipsoid is a sphere, and the formula gives <span class="nb"><span class="tex">\frac{4}{3}\pi r^3</span>.</span></p>
 </div>
   </details>
 </div>
@@ -342,8 +397,31 @@ About y-axis (Washer): 8*pi</div>
   <div class="prob-body"><p><em>(Shell)</em> Revolve the finite region bounded by <span class="nb"><span class="tex">y = \sin(x^2)</span></span> and <span class="nb"><span class="tex">y = -\sin(x^2)</span></span> on <span class="nb"><span class="tex">[0, \sqrt{\pi}]</span></span> about the <span class="nb"><span class="tex">y</span></span>-axis.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Shell height <span class="nb"><span class="tex">2\sin(x^2)</span>,</span> radius <span class="nb"><span class="tex">x</span>:</span> <span class="tex">V = 2\pi\int_0^{\sqrt{\pi}} 2x\sin(x^2)\,dx.</span> Let <span class="nb"><span class="tex">u = x^2</span></span> <span class="nb">(<span class="tex">u: 0 \to \pi</span>),</span> <span class="nb"><span class="tex">du = 2x\,dx</span>:</span></p>
-<div class="eq"><div class="tex display">V = 2\pi\int_0^{\pi}\sin u\,du = 2\pi(2) = 4\pi</div></div>
+    <div class="sol"><p><em>Set up.</em> The region is revolved about the <span class="nb"><span class="tex">y</span></span>-axis and is described by functions of <span class="nb"><span class="tex">x</span>,</span> so use cylindrical shells. On <span class="nb"><span class="tex">[0, \sqrt{\pi}]</span></span> the quantity <span class="nb"><span class="tex">x^2</span></span> runs from <span class="nb"><span class="tex">0</span></span> to <span class="nb"><span class="tex">\pi</span>,</span> so <span class="nb"><span class="tex">\sin\!\left(x^2\right) \ge 0</span></span> and the upper curve is <span class="nb"><span class="tex">y = \sin\!\left(x^2\right)</span>.</span></p>
+<p>A shell at position <span class="nb"><span class="tex">x</span></span> has</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\text{radius} = x \\[4pt]
+\text{height} = \sin\!\left(x^2\right) - \left(-\sin\!\left(x^2\right)\right) = 2\sin\!\left(x^2\right)
+\end{gathered}</div></div>
+<p><em>The shell integral.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+V &amp;= \int_0^{\sqrt{\pi}} 2\pi\,(\text{radius})(\text{height})\,dx \\
+&amp;= 2\pi\int_0^{\sqrt{\pi}} 2x\sin\!\left(x^2\right)dx
+\end{aligned}</div></div>
+<p><em>Substitute.</em> The factor <span class="nb"><span class="tex">2x</span></span> is exactly the derivative of <span class="nb"><span class="tex">x^2</span>.</span> Let</p>
+<div class="eq"><div class="tex display">u = x^2 \qquad\Longrightarrow\qquad du = 2x\,dx</div></div>
+<p>The limits change too:</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+x = 0 \;\Longrightarrow\; u = 0 \\[4pt]
+x = \sqrt{\pi} \;\Longrightarrow\; u = \pi
+\end{gathered}</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+V &amp;= 2\pi\int_0^{\pi} \sin u\,du \\
+&amp;= 2\pi\Big[-\cos u\Big]_0^{\pi} \\
+&amp;= 2\pi\,\big((1) - (-1)\big) \\
+&amp;= 4\pi
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -353,8 +431,20 @@ About y-axis (Washer): 8*pi</div>
   <div class="prob-body"><p><em>(Washer)</em> Revolve the region bounded by <span class="nb"><span class="tex">y = \sqrt{x}</span></span> and <span class="nb"><span class="tex">y = x^2</span></span> on <span class="nb"><span class="tex">[0, 1]</span></span> about the <span class="nb"><span class="tex">x</span></span>-axis.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Outer radius <span class="nb"><span class="tex">\sqrt{x}</span>,</span> inner radius <span class="nb"><span class="tex">x^2</span>:</span></p>
-<div class="eq"><div class="tex display">V = \pi\int_0^1 \big((\sqrt{x})^2 - (x^2)^2\big)\,dx = \pi\left[\frac{x^2}{2} - \frac{x^5}{5}\right]_0^1 = \frac{3\pi}{10}</div></div>
+    <div class="sol"><p><em>Set up.</em> On <span class="nb"><span class="tex">[0, 1]</span></span> the curve <span class="nb"><span class="tex">y = \sqrt{x}</span></span> lies above <span class="nb"><span class="tex">y = x^2</span>.</span> A slice perpendicular to the <span class="nb"><span class="tex">x</span></span>-axis is a washer with</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\text{outer radius} = \sqrt{x} \\[4pt]
+\text{inner radius} = x^2
+\end{gathered}</div></div>
+<p><em>The area of the washer</em> is the area of the outer disk minus the area of the hole:</p>
+<div class="eq"><div class="tex display">A(x) = \pi\left(\sqrt{x}\right)^2 - \pi\left(x^2\right)^2 = \pi\left(x - x^4\right)</div></div>
+<p><em>Integrate from <span class="nb"><span class="tex">x = 0</span></span> to <span class="nb"><span class="tex">x = 1</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+V &amp;= \pi\int_0^1 \left(x - x^4\right)dx \\
+&amp;= \pi\left[\frac{x^2}{2} - \frac{x^5}{5}\right]_0^1 \\
+&amp;= \pi\left(\frac{1}{2} - \frac{1}{5}\right) \\
+&amp;= \frac{3\pi}{10}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>

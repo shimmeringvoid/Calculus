@@ -509,7 +509,17 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><p>Compute <span class="nb"><span class="tex">\displaystyle \int (6x^2 - 4x + 5)\,dx</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">2x^3 - 2x^2 + 5x + C</span>.</span></p>
+    <div class="sol"><p>Integrate one term at a time, using the Power Rule for antiderivatives,</p>
+<div class="eq"><div class="tex display">\int x^n\,dx = \frac{x^{n+1}}{n+1} + C \qquad (n \neq -1)</div></div>
+<p>The three terms give</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int 6x^2\,dx &amp;= 6\cdot\frac{x^3}{3} = 2x^3 \\
+\int -4x\,dx &amp;= -4\cdot\frac{x^2}{2} = -2x^2 \\
+\int 5\,dx &amp;= 5x
+\end{aligned}</div></div>
+<p>Add them, with a single constant of integration:</p>
+<div class="eq"><div class="tex display">\int \left(6x^2 - 4x + 5\right)dx = 2x^3 - 2x^2 + 5x + C</div></div>
+<p><strong>Check.</strong> Differentiating the answer gives <span class="nb"><span class="tex">6x^2 - 4x + 5</span>,</span> the original integrand.</p>
 </div>
   </details>
 </div>
@@ -519,7 +529,21 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><p><em>(Original HW 5.1 #11)</em> Suppose <span class="nb"><span class="tex">F(\pi/2) = 1</span></span> and <span class="tex">F'(x) = 6x^5 - 7\csc^2(7x).</span> Find <span class="nb"><span class="tex">F(x)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">F(x) = x^6 + \cot(7x) + C</span>.</span> Since <span class="nb"><span class="tex">\cot(7\pi/2) = 0</span>,</span> <span class="tex">F(\pi/2) = (\pi/2)^6 + C = 1 \implies F(x) = x^6 + \cot(7x) + 1 - \left(\dfrac{\pi}{2}\right)^6.</span></p>
+    <div class="sol"><p><em>Step 1: find the general antiderivative.</em> The first term is a power:</p>
+<div class="eq"><div class="tex display">\int 6x^5\,dx = x^6</div></div>
+<p>For the second term, recall that <span class="nb"><span class="tex">\dfrac{d}{dx}\cot u = -\csc^2 u</span>.</span> With the Chain Rule,</p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\cot(7x) = -7\csc^2(7x)</div></div>
+<p>which is exactly the second term of <span class="nb"><span class="tex">F'(x)</span>.</span> So</p>
+<div class="eq"><div class="tex display">F(x) = x^6 + \cot(7x) + C</div></div>
+<p><em>Step 2: use the condition <span class="nb"><span class="tex">F(\pi/2) = 1</span></span> to find <span class="nb"><span class="tex">C</span>.</span></em> The cotangent needed is</p>
+<div class="eq"><div class="tex display">\cot\frac{7\pi}{2} = \frac{\cos(7\pi/2)}{\sin(7\pi/2)} = \frac{0}{-1} = 0</div></div>
+<p>So the condition reads</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\left(\frac{\pi}{2}\right)^6 + 0 + C = 1 \\[4pt]
+\Longrightarrow\quad C = 1 - \left(\frac{\pi}{2}\right)^6
+\end{gathered}</div></div>
+<p><em>Step 3: write the answer.</em></p>
+<div class="eq"><div class="tex display">F(x) = x^6 + \cot(7x) + 1 - \left(\frac{\pi}{2}\right)^6</div></div>
 </div>
   </details>
 </div>
@@ -534,7 +558,28 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><p><em>(Original HW 5.2 #1)</em> Find the area bounded by <span class="nb"><span class="tex">f(x) = 3x + 2</span>,</span> the <span class="nb"><span class="tex">x</span></span>-axis, <span class="nb"><span class="tex">x = 1</span>,</span> and <span class="nb"><span class="tex">x = 3</span></span> using the <strong>limit definition</strong> of the definite integral.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\Delta x = \frac{2}{n},\ x_i = 1 + \frac{2i}{n} \implies f(x_i)\Delta x = \left(5 + \frac{6i}{n}\right)\frac{2}{n} = \frac{10}{n} + \frac{12i}{n^2}.</span> Summing <span class="nb"><span class="tex">i=1..n</span>:</span> <span class="tex">10 + \frac{12}{n^2}\cdot\frac{n(n+1)}{2} = 16 + \frac{6}{n} \to 16.</span></p>
+    <div class="sol"><p>The function <span class="nb"><span class="tex">f(x) = 3x + 2</span></span> is positive on <span class="nb"><span class="tex">[1, 3]</span>,</span> so the area is the definite integral, defined as a limit of Riemann sums:</p>
+<div class="eq"><div class="tex display">\int_1^3 (3x + 2)\,dx = \lim_{n \to \infty} \sum_{i=1}^{n} f(x_i)\,\Delta x</div></div>
+<p><em>Step 1: cut <span class="nb"><span class="tex">[1, 3]</span></span> into <span class="nb"><span class="tex">n</span></span> equal pieces.</em> Each has width</p>
+<div class="eq"><div class="tex display">\Delta x = \frac{3 - 1}{n} = \frac{2}{n}</div></div>
+<p>and the right endpoint of the <span class="nb"><span class="tex">i</span></span>th piece is</p>
+<div class="eq"><div class="tex display">x_i = 1 + i\,\Delta x = 1 + \frac{2i}{n}</div></div>
+<p><em>Step 2: the height of the <span class="nb"><span class="tex">i</span></span>th rectangle.</em></p>
+<div class="eq"><div class="tex display">f(x_i) = 3\left(1 + \frac{2i}{n}\right) + 2 = 5 + \frac{6i}{n}</div></div>
+<p><em>Step 3: the area of the <span class="nb"><span class="tex">i</span></span>th rectangle.</em></p>
+<div class="eq"><div class="tex display">f(x_i)\,\Delta x = \left(5 + \frac{6i}{n}\right)\frac{2}{n} = \frac{10}{n} + \frac{12\,i}{n^2}</div></div>
+<p><em>Step 4: add up the <span class="nb"><span class="tex">n</span></span> rectangles.</em> Two sums are needed:</p>
+<div class="eq"><div class="tex display">\sum_{i=1}^{n} 1 = n \qquad\text{and}\qquad \sum_{i=1}^{n} i = \frac{n(n + 1)}{2}</div></div>
+<p>With them,</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\sum_{i=1}^{n} f(x_i)\,\Delta x &amp;= \frac{10}{n}\cdot n + \frac{12}{n^2}\cdot\frac{n(n + 1)}{2} \\
+&amp;= 10 + \frac{6(n + 1)}{n} \\
+&amp;= 16 + \frac{6}{n}
+\end{aligned}</div></div>
+<p><em>Step 5: let <span class="nb"><span class="tex">n \to \infty</span>.</span></em> The term <span class="nb"><span class="tex">\frac{6}{n}</span></span> tends to <span class="nb"><span class="tex">0</span>,</span> so</p>
+<div class="eq"><div class="tex display">\text{Area} = \lim_{n \to \infty}\left(16 + \frac{6}{n}\right) = 16</div></div>
+<p><strong>Check by geometry.</strong> The region is a trapezoid of width <span class="nb"><span class="tex">2</span></span> with parallel sides <span class="nb"><span class="tex">f(1) = 5</span></span> and <span class="nb"><span class="tex">f(3) = 11</span>:</span></p>
+<div class="eq"><div class="tex display">\text{Area} = \frac{5 + 11}{2}\cdot 2 = 16</div></div>
 </div>
   </details>
 </div>
@@ -544,7 +589,20 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><p>Given <span class="nb"><span class="tex">\int_1^5 f(x)\,dx = 12</span></span> and <span class="nb"><span class="tex">\int_1^3 f(x)\,dx = 5</span>,</span> find <span class="nb"><span class="tex">\int_3^5 f(x)\,dx</span></span> and <span class="nb"><span class="tex">\int_5^1 2f(x)\,dx</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\int_3^5 f(x)\,dx = 12 - 5 = 7;</span> <span class="tex">\int_5^1 2f(x)\,dx = -2(12) = -24.</span></p>
+    <div class="sol"><p><em>The first integral.</em> An integral over <span class="nb"><span class="tex">[1, 5]</span></span> splits at <span class="nb"><span class="tex">x = 3</span>:</span></p>
+<div class="eq"><div class="tex display">\int_1^5 f(x)\,dx = \int_1^3 f(x)\,dx + \int_3^5 f(x)\,dx</div></div>
+<p>Substitute the two known values and solve for the third:</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+12 = 5 + \int_3^5 f(x)\,dx \\[4pt]
+\Longrightarrow\quad \int_3^5 f(x)\,dx = 7
+\end{gathered}</div></div>
+<p><em>The second integral.</em> Two properties are used. A constant factor comes out of the integral, and reversing the limits changes the sign:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_5^1 2f(x)\,dx &amp;= 2\int_5^1 f(x)\,dx \\
+&amp;= -2\int_1^5 f(x)\,dx \\
+&amp;= -2(12) \\
+&amp;= -24
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -559,7 +617,16 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><p>Evaluate <span class="nb"><span class="tex">\displaystyle \int_0^{\pi} (2\sin x + 3)\,dx</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\big[-2\cos x + 3x\big]_0^\pi = (2 + 3\pi) - (-2) = 4 + 3\pi.</span></p>
+    <div class="sol"><p><em>Find an antiderivative.</em></p>
+<div class="eq"><div class="tex display">\int (2\sin x + 3)\,dx = -2\cos x + 3x + C</div></div>
+<p><em>Evaluate it at the two limits and subtract.</em></p>
+<div class="eq"><div class="tex display">\int_0^{\pi} (2\sin x + 3)\,dx = \Big[-2\cos x + 3x\Big]_0^{\pi}</div></div>
+<p>At the upper limit, <span class="nb"><span class="tex">\cos\pi = -1</span>:</span></p>
+<div class="eq"><div class="tex display">-2(-1) + 3\pi = 2 + 3\pi</div></div>
+<p>At the lower limit, <span class="nb"><span class="tex">\cos 0 = 1</span>:</span></p>
+<div class="eq"><div class="tex display">-2(1) + 3(0) = -2</div></div>
+<p>Subtracting,</p>
+<div class="eq"><div class="tex display">(2 + 3\pi) - (-2) = 4 + 3\pi</div></div>
 </div>
   </details>
 </div>
@@ -569,7 +636,15 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><p><em>(Symmetry)</em> Without finding an antiderivative, evaluate <span class="nb"><span class="tex">\displaystyle \int_{-2}^{2} \frac{x^3 + x\cos x}{\cos^2 x + 1}\,dx</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>The integrand is an <strong>odd</strong> function integrated over the symmetric interval <span class="nb"><span class="tex">[-2, 2]</span>,</span> so the integral is <strong><span class="nb"><span class="tex">0</span></span></strong>.</p>
+    <div class="sol"><p>Call the integrand <span class="nb"><span class="tex">f(x)</span>,</span> and replace <span class="nb"><span class="tex">x</span></span> by <span class="nb"><span class="tex">-x</span>.</span> Because <span class="nb"><span class="tex">\cos(-x) = \cos x</span>,</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f(-x) &amp;= \frac{(-x)^3 + (-x)\cos(-x)}{\cos^2(-x) + 1} \\
+&amp;= \frac{-x^3 - x\cos x}{\cos^2 x + 1} \\
+&amp;= -f(x)
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">f</span></span> is an <strong>odd</strong> function. It is also continuous on <span class="nb"><span class="tex">[-2, 2]</span>,</span> because its denominator <span class="nb"><span class="tex">\cos^2 x + 1</span></span> is never less than <span class="nb"><span class="tex">1</span>.</span></p>
+<p>For an odd function, the area below the axis on one side of the origin cancels the area above the axis on the other side. Over an interval that is symmetric about <span class="nb"><span class="tex">0</span>,</span></p>
+<div class="eq"><div class="tex display">\int_{-2}^{2} f(x)\,dx = 0</div></div>
 </div>
   </details>
 </div>
@@ -579,7 +654,19 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><p><em>(Leibniz Integral Rule)</em> Compute <span class="nb"><span class="tex">\displaystyle \frac{d}{dx}\int_{x}^{x^3} \sqrt{t^2 + 1}\,dt</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>By the Leibniz Integral Rule: <span class="tex">\sqrt{x^6 + 1}\cdot 3x^2 - \sqrt{x^2 + 1}\cdot 1 = 3x^2\sqrt{x^6 + 1} - \sqrt{x^2 + 1}.</span></p>
+    <div class="sol"><p>When both limits of integration depend on <span class="nb"><span class="tex">x</span>,</span> the derivative is</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;\frac{d}{dx}\int_{a(x)}^{b(x)} g(t)\,dt \\
+&amp;\qquad= g\big(b(x)\big)\,b'(x) - g\big(a(x)\big)\,a'(x)
+\end{aligned}</div></div>
+<p>Here</p>
+<div class="eq"><div class="tex display">g(t) = \sqrt{t^2 + 1}, \qquad b(x) = x^3, \qquad a(x) = x</div></div>
+<p><em>The upper limit</em> contributes</p>
+<div class="eq"><div class="tex display">g\!\left(x^3\right)\cdot\frac{d}{dx}\,x^3 = \sqrt{x^6 + 1}\cdot 3x^2</div></div>
+<p><em>The lower limit</em> contributes</p>
+<div class="eq"><div class="tex display">g(x)\cdot\frac{d}{dx}\,x = \sqrt{x^2 + 1}\cdot 1</div></div>
+<p>Subtracting the second from the first,</p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\int_{x}^{x^3} \sqrt{t^2 + 1}\,dt = 3x^2\sqrt{x^6 + 1} - \sqrt{x^2 + 1}</div></div>
 </div>
   </details>
 </div>
@@ -594,7 +681,18 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><div class="eq"><div class="tex display">\int x(x^2 - 2)^{15}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Let <span class="tex">u = x^2 - 2,\ \frac{1}{2}du = x\,dx \implies \dfrac{1}{2}\cdot\dfrac{u^{16}}{16} + C = \dfrac{(x^2 - 2)^{16}}{32} + C.</span></p>
+    <div class="sol"><p><em>Choose the substitution.</em> The factor <span class="nb"><span class="tex">x</span></span> is, up to a constant, the derivative of the inside <span class="nb"><span class="tex">x^2 - 2</span>.</span> Let</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+u = x^2 - 2 \\[4pt]
+\Longrightarrow\quad du = 2x\,dx \\[4pt]
+\Longrightarrow\quad x\,dx = \frac{1}{2}\,du
+\end{gathered}</div></div>
+<p><em>Rewrite the integral in terms of <span class="nb"><span class="tex">u</span>.</span></em></p>
+<div class="eq"><div class="tex display">\int x\left(x^2 - 2\right)^{15}dx = \frac{1}{2}\int u^{15}\,du</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\frac{1}{2}\cdot\frac{u^{16}}{16} + C = \frac{u^{16}}{32} + C</div></div>
+<p><em>Return to <span class="nb"><span class="tex">x</span>.</span></em></p>
+<div class="eq"><div class="tex display">\int x\left(x^2 - 2\right)^{15}dx = \frac{\left(x^2 - 2\right)^{16}}{32} + C</div></div>
 </div>
   </details>
 </div>
@@ -604,7 +702,16 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><div class="eq"><div class="tex display">\int x^3 \cos(x^4 - 2)\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Let <span class="tex">u = x^4 - 2,\ \frac{1}{4}du = x^3\,dx \implies \dfrac{\sin(x^4 - 2)}{4} + C.</span></p>
+    <div class="sol"><p><em>Choose the substitution.</em> The factor <span class="nb"><span class="tex">x^3</span></span> is, up to a constant, the derivative of the inside <span class="nb"><span class="tex">x^4 - 2</span>.</span> Let</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+u = x^4 - 2 \\[4pt]
+\Longrightarrow\quad du = 4x^3\,dx \\[4pt]
+\Longrightarrow\quad x^3\,dx = \frac{1}{4}\,du
+\end{gathered}</div></div>
+<p><em>Rewrite the integral in terms of <span class="nb"><span class="tex">u</span>.</span></em></p>
+<div class="eq"><div class="tex display">\int x^3\cos\!\left(x^4 - 2\right)dx = \frac{1}{4}\int \cos u\,du</div></div>
+<p><em>Integrate, and return to <span class="nb"><span class="tex">x</span>.</span></em></p>
+<div class="eq"><div class="tex display">\frac{1}{4}\sin u + C = \frac{\sin\!\left(x^4 - 2\right)}{4} + C</div></div>
 </div>
   </details>
 </div>
@@ -614,7 +721,22 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><div class="eq"><div class="tex display">\int_0^1 \frac{x^3}{\sqrt{x^4 + 2}}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Let <span class="nb"><span class="tex">u = x^4 + 2</span></span> <span class="nb">(<span class="tex">u: 2 \to 3</span>),</span> <span class="tex">\frac{1}{4}du = x^3\,dx \implies \frac{1}{4}\int_2^3 u^{-1/2}\,du = \dfrac{1}{2}\left(\sqrt{3} - \sqrt{2}\right).</span></p>
+    <div class="sol"><p><em>Choose the substitution.</em></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+u = x^4 + 2 \\[4pt]
+\Longrightarrow\quad du = 4x^3\,dx \\[4pt]
+\Longrightarrow\quad x^3\,dx = \frac{1}{4}\,du
+\end{gathered}</div></div>
+<p><em>Change the limits.</em> This is a definite integral, so the limits change along with the variable:</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+x = 0 \;\Longrightarrow\; u = 2 \\[4pt]
+x = 1 \;\Longrightarrow\; u = 3
+\end{gathered}</div></div>
+<p><em>Rewrite the integral in terms of <span class="nb"><span class="tex">u</span>.</span></em></p>
+<div class="eq"><div class="tex display">\int_0^1 \frac{x^3}{\sqrt{x^4 + 2}}\,dx = \frac{1}{4}\int_2^3 u^{-1/2}\,du</div></div>
+<p><em>Integrate.</em> An antiderivative of <span class="nb"><span class="tex">u^{-1/2}</span></span> is <span class="nb"><span class="tex">2u^{1/2} = 2\sqrt{u}</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{1}{4}\Big[2\sqrt{u}\,\Big]_2^3 = \frac{1}{2}\left(\sqrt{3} - \sqrt{2}\right)</div></div>
+<p>Because the limits were changed, there is no need to return to <span class="nb"><span class="tex">x</span>.</span> The value is about <span class="nb"><span class="tex">0.1589</span>.</span></p>
 </div>
   </details>
 </div>
@@ -624,7 +746,17 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><div class="eq"><div class="tex display">\int_{-1}^{1} (2x + 1)(x^2 + x + 1)^2\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Let <span class="nb"><span class="tex">u = x^2 + x + 1</span></span> <span class="nb">(<span class="tex">u: 1 \to 3</span>),</span> <span class="tex">du = (2x+1)\,dx \implies \left[\frac{u^3}{3}\right]_1^3 = \dfrac{26}{3}.</span></p>
+    <div class="sol"><p><em>Choose the substitution.</em> The factor <span class="nb"><span class="tex">2x + 1</span></span> is exactly the derivative of <span class="nb"><span class="tex">x^2 + x + 1</span>.</span> Let</p>
+<div class="eq"><div class="tex display">u = x^2 + x + 1 \qquad\Longrightarrow\qquad du = (2x + 1)\,dx</div></div>
+<p><em>Change the limits.</em></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+x = -1 \;\Longrightarrow\; u = 1 - 1 + 1 = 1 \\[4pt]
+x = 1 \;\Longrightarrow\; u = 1 + 1 + 1 = 3
+\end{gathered}</div></div>
+<p><em>Rewrite the integral in terms of <span class="nb"><span class="tex">u</span>.</span></em></p>
+<div class="eq"><div class="tex display">\int_{-1}^{1} (2x + 1)\left(x^2 + x + 1\right)^2 dx = \int_1^3 u^2\,du</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\left[\frac{u^3}{3}\right]_1^3 = \frac{27}{3} - \frac{1}{3} = \frac{26}{3}</div></div>
 </div>
   </details>
 </div>
@@ -634,7 +766,28 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><div class="eq"><div class="tex display">\int_0^{\pi/2} \sin(2x)\sqrt{\cos(2x) + 2}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Let <span class="nb"><span class="tex">u = \cos(2x) + 2</span></span> <span class="nb">(<span class="tex">u: 3 \to 1</span>),</span> <span class="tex">-\frac{1}{2}du = \sin(2x)\,dx \implies \frac{1}{2}\int_1^3 u^{1/2}\,du = \frac{1}{3}(3\sqrt{3} - 1) = \sqrt{3} - \dfrac{1}{3}.</span></p>
+    <div class="sol"><p><em>Choose the substitution.</em> The factor <span class="nb"><span class="tex">\sin(2x)</span></span> is, up to a constant, the derivative of the expression under the root. Let</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+u = \cos(2x) + 2 \\[4pt]
+\Longrightarrow\quad du = -2\sin(2x)\,dx \\[4pt]
+\Longrightarrow\quad \sin(2x)\,dx = -\frac{1}{2}\,du
+\end{gathered}</div></div>
+<p><em>Change the limits.</em></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+x = 0 \;\Longrightarrow\; u = \cos 0 + 2 = 3 \\[4pt]
+x = \frac{\pi}{2} \;\Longrightarrow\; u = \cos\pi + 2 = 1
+\end{gathered}</div></div>
+<p><em>Rewrite the integral in terms of <span class="nb"><span class="tex">u</span>.</span></em> The new limits run from <span class="nb"><span class="tex">3</span></span> down to <span class="nb"><span class="tex">1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;\int_0^{\pi/2} \sin(2x)\sqrt{\cos(2x) + 2}\;dx \\
+&amp;\qquad= -\frac{1}{2}\int_3^1 \sqrt{u}\,du
+\end{aligned}</div></div>
+<p>Reversing the limits removes the minus sign:</p>
+<div class="eq"><div class="tex display">-\frac{1}{2}\int_3^1 \sqrt{u}\,du = \frac{1}{2}\int_1^3 u^{1/2}\,du</div></div>
+<p><em>Integrate.</em> An antiderivative of <span class="nb"><span class="tex">u^{1/2}</span></span> is <span class="nb"><span class="tex">\frac{2}{3}u^{3/2}</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{1}{2}\left[\frac{2}{3}\,u^{3/2}\right]_1^3 = \frac{1}{3}\left(3^{3/2} - 1^{3/2}\right) = \frac{1}{3}\left(3\sqrt{3} - 1\right)</div></div>
+<p>Multiplying out,</p>
+<div class="eq"><div class="tex display">\int_0^{\pi/2} \sin(2x)\sqrt{\cos(2x) + 2}\;dx = \sqrt{3} - \frac{1}{3}</div></div>
 </div>
   </details>
 </div>
@@ -649,7 +802,32 @@ assert sp.simplify(G_prime - 2*x*sp.sin(x**4)) == 0</code></pre><div class="out"
   <div class="prob-body"><p>Approximate <span class="nb"><span class="tex">\displaystyle \int_0^2 \frac{1}{1 + x^2}\,dx</span></span> using the Trapezoidal Rule <span class="nb"><span class="tex">T_4</span></span> <span class="nb">(<span class="tex">n = 4</span>).</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">\Delta x = 0.5</span>,</span> nodes <span class="nb"><span class="tex">0, 0.5, 1, 1.5, 2</span>:</span> <span class="tex">T_4 = \frac{0.5}{2}\left(1 + 2\cdot\frac{4}{5} + 2\cdot\frac{1}{2} + 2\cdot\frac{4}{13} + \frac{1}{5}\right) \approx 1.1038</span> <em>(exact <span class="nb"><span class="tex">\arctan(2) \approx 1.1071</span>)</span></em>.</p>
+    <div class="sol"><p><em>The subintervals.</em> With <span class="nb"><span class="tex">n = 4</span></span> on <span class="nb"><span class="tex">[0, 2]</span>,</span></p>
+<div class="eq"><div class="tex display">\Delta x = \frac{2 - 0}{4} = 0.5</div></div>
+<p>so the nodes are <span class="nb"><span class="tex">0,\ 0.5,\ 1,\ 1.5,\ 2</span>.</span></p>
+<p><em>The function values at the nodes</em>, for <span class="nb"><span class="tex">f(x) = \dfrac{1}{1 + x^2}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f(0) &amp;= \frac{1}{1} = 1 \\
+f(0.5) &amp;= \frac{1}{1.25} = \frac{4}{5} \\
+f(1) &amp;= \frac{1}{2} \\
+f(1.5) &amp;= \frac{1}{3.25} = \frac{4}{13} \\
+f(2) &amp;= \frac{1}{5}
+\end{aligned}</div></div>
+<p><em>The Trapezoidal Rule.</em> The two end values are counted once and the interior values twice:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+T_4 = \frac{\Delta x}{2}\Big[&amp;f(0) + 2f(0.5) + 2f(1) \\
+&amp;+ 2f(1.5) + f(2)\Big]
+\end{aligned}</div></div>
+<p>Substituting,</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+T_4 &amp;= \frac{0.5}{2}\left[1 + 2\cdot\frac{4}{5} + 2\cdot\frac{1}{2} + 2\cdot\frac{4}{13} + \frac{1}{5}\right] \\
+&amp;= \frac{1}{4}\left[1 + \frac{8}{5} + 1 + \frac{8}{13} + \frac{1}{5}\right] \\
+&amp;= \frac{1}{4}\cdot\frac{287}{65} \\
+&amp;= \frac{287}{260} \approx 1.1038
+\end{aligned}</div></div>
+<p><em>Compare with the exact value.</em> An antiderivative of <span class="nb"><span class="tex">\dfrac{1}{1 + x^2}</span></span> is <span class="nb"><span class="tex">\arctan x</span>,</span> so the integral is exactly</p>
+<div class="eq"><div class="tex display">\arctan 2 \approx 1.1071</div></div>
+<p>Four trapezoids already give the answer to within about <span class="nb"><span class="tex">0.003</span>.</span></p>
 </div>
   </details>
 </div>

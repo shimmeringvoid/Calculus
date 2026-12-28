@@ -1,5 +1,29 @@
 # Changelog
 
+## Exercise solutions set out in full
+
+The solutions to the exercises were written the way a printed answer key
+writes them: one line each, with every step packed into a chain of small
+inline formulas. They are now set out with room to read. Each solution goes
+one step at a time. Every computation stands on a line of its own, a long
+chain of equalities runs down the page with one equality on each row, and a
+sentence between the steps says what is being done and why. Many solutions
+also gained a check of the answer, or a sentence on what the answer means.
+
+No answer has changed. Every step of every solution was recomputed by
+computer algebra.
+
+Calculus I is done: chapters 1 to 6, 97 solutions. Calculus II and III follow.
+
+In the solutions files each solution now starts at a heading of its own,
+`### Exercise 7`, under the same section headings as the exercises, in place
+of one numbered item for each solution. `tools/build_site.py` reads both
+forms.
+
+On a phone, the panel that holds a solution has a little less padding, which
+leaves more room for its formulas. No displayed formula in a Calculus I
+solution needs sideways scrolling on a phone.
+
 ## A picture for link previews
 
 When the home page is shared on a social network or in a message, the
