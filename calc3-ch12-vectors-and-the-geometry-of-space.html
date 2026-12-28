@@ -383,7 +383,13 @@
   <div class="prob-body"><p>Find the <span class="nb"><span class="tex">x</span></span>-component of the unit vector in the direction of <span class="nb"><span class="tex">\mathbf{v} = \langle -5, 3 \rangle</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">|\mathbf{v}| = \sqrt{34} \implies u_x = -\dfrac{5}{\sqrt{34}}</span>.</span></p>
+    <div class="sol"><p>A unit vector in the direction of <span class="nb"><span class="tex">\mathbf{v}</span></span> is <span class="nb"><span class="tex">\mathbf{v}</span></span> divided by its own length.</p>
+<p><em>The length.</em></p>
+<div class="eq"><div class="tex display">\vert \mathbf{v} \vert = \sqrt{(-5)^2 + 3^2} = \sqrt{25 + 9} = \sqrt{34}</div></div>
+<p><em>The unit vector.</em></p>
+<div class="eq"><div class="tex display">\mathbf{u} = \frac{\mathbf{v}}{\vert \mathbf{v} \vert} = \left\langle -\frac{5}{\sqrt{34}},\ \frac{3}{\sqrt{34}} \right\rangle</div></div>
+<p><em>Its <span class="nb"><span class="tex">x</span></span>-component.</em></p>
+<div class="eq"><div class="tex display">u_x = -\frac{5}{\sqrt{34}} \approx -0.857</div></div>
 </div>
   </details>
 </div>
@@ -393,7 +399,16 @@
   <div class="prob-body"><p>Given <span class="nb"><span class="tex">\mathbf{A} = \langle 7, 2 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle -2, -3 \rangle</span>,</span> find the <span class="nb"><span class="tex">x</span></span>-component of <span class="nb"><span class="tex">\operatorname{proj}_{\mathbf{B}}(\mathbf{A})</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\operatorname{proj}_{\mathbf{B}}(\mathbf{A}) = \dfrac{-20}{13}\langle -2, -3 \rangle = \left\langle \dfrac{40}{13},\ \dfrac{60}{13} \right\rangle \implies x</span>-component is <span class="nb"><span class="tex">\dfrac{40}{13}</span>.</span></p>
+    <div class="sol"><p>The projection of <span class="nb"><span class="tex">\mathbf{A}</span></span> onto <span class="nb"><span class="tex">\mathbf{B}</span></span> is a multiple of <span class="nb"><span class="tex">\mathbf{B}</span>:</span></p>
+<div class="eq"><div class="tex display">\operatorname{proj}_{\mathbf{B}}(\mathbf{A}) = \frac{\mathbf{A}\cdot\mathbf{B}}{\mathbf{B}\cdot\mathbf{B}}\;\mathbf{B}</div></div>
+<p><em>The two dot products.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{A}\cdot\mathbf{B} &amp;= (7)(-2) + (2)(-3) = -14 - 6 = -20 \\
+\mathbf{B}\cdot\mathbf{B} &amp;= (-2)^2 + (-3)^2 = 4 + 9 = 13
+\end{aligned}</div></div>
+<p><em>The projection.</em></p>
+<div class="eq"><div class="tex display">\operatorname{proj}_{\mathbf{B}}(\mathbf{A}) = -\frac{20}{13}\,\langle -2, -3 \rangle = \left\langle \frac{40}{13},\ \frac{60}{13} \right\rangle</div></div>
+<p><em>Its <span class="nb"><span class="tex">x</span></span>-component</em> is <span class="nb"><span class="tex">\dfrac{40}{13}</span>.</span></p>
 </div>
   </details>
 </div>
@@ -403,7 +418,33 @@
   <div class="prob-body"><p>Given <span class="nb"><span class="tex">\mathbf{A} = \langle 1, -2, 5 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle -3, 1, 2 \rangle</span>,</span> find <span class="nb"><span class="tex">\mathbf{B} \times \mathbf{A}</span></span> and <span class="nb"><span class="tex">\cos\theta</span></span> (where <span class="nb"><span class="tex">\theta</span></span> is the angle between <span class="nb"><span class="tex">\mathbf{A}</span></span> and <span class="nb"><span class="tex">\mathbf{B}</span>).</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">\mathbf{B} \times \mathbf{A} = \langle 9, 17, 5 \rangle</span></span> <em>(magnitude <span class="nb"><span class="tex">\sqrt{395}</span>)</span></em>; <span class="nb"><span class="tex">\mathbf{A}\cdot\mathbf{B} = 5</span>,</span> <span class="nb"><span class="tex">|\mathbf{A}|=\sqrt{30}</span>,</span> <span class="tex">|\mathbf{B}|=\sqrt{14} \implies \cos\theta = \dfrac{5}{\sqrt{420}} = \dfrac{5}{2\sqrt{105}}.</span></p>
+    <div class="sol"><p><strong>The cross product.</strong> Write <span class="nb"><span class="tex">\mathbf{B} \times \mathbf{A}</span></span> as a determinant, with <span class="nb"><span class="tex">\mathbf{B}</span></span> in the second row and <span class="nb"><span class="tex">\mathbf{A}</span></span> in the third:</p>
+<div class="eq"><div class="tex display">\mathbf{B} \times \mathbf{A} =
+\begin{vmatrix}
+\mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\
+-3 &amp; 1 &amp; 2 \\
+1 &amp; -2 &amp; 5
+\end{vmatrix}</div></div>
+<p>Expand along the first row, one component at a time:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{i}: &amp;\quad (1)(5) - (2)(-2) = 5 + 4 = 9 \\
+\mathbf{j}: &amp;\quad -\big[(-3)(5) - (2)(1)\big] = -(-17) = 17 \\
+\mathbf{k}: &amp;\quad (-3)(-2) - (1)(1) = 6 - 1 = 5
+\end{aligned}</div></div>
+<p>So</p>
+<div class="eq"><div class="tex display">\mathbf{B} \times \mathbf{A} = \langle 9, 17, 5 \rangle</div></div>
+<p><strong>The cosine of the angle.</strong> Use</p>
+<div class="eq"><div class="tex display">\cos\theta = \frac{\mathbf{A}\cdot\mathbf{B}}{\vert \mathbf{A} \vert\,\vert \mathbf{B} \vert}</div></div>
+<p>The three ingredients are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{A}\cdot\mathbf{B} &amp;= (1)(-3) + (-2)(1) + (5)(2) = 5 \\
+\vert \mathbf{A} \vert &amp;= \sqrt{1 + 4 + 25} = \sqrt{30} \\
+\vert \mathbf{B} \vert &amp;= \sqrt{9 + 1 + 4} = \sqrt{14}
+\end{aligned}</div></div>
+<p>Since <span class="nb"><span class="tex">\sqrt{30}\,\sqrt{14} = \sqrt{420} = 2\sqrt{105}</span>,</span></p>
+<div class="eq"><div class="tex display">\cos\theta = \frac{5}{\sqrt{420}} = \frac{5}{2\sqrt{105}} \approx 0.244</div></div>
+<p><strong>Check.</strong> The length of the cross product is <span class="nb"><span class="tex">\vert \mathbf{A} \vert\,\vert \mathbf{B} \vert \sin\theta</span>,</span> so the two results must fit together. Here <span class="tex">\vert \mathbf{B} \times \mathbf{A} \vert^2 = 81 + 289 + 25 = 395,</span> and</p>
+<div class="eq"><div class="tex display">\cos^2\theta + \sin^2\theta = \frac{25}{420} + \frac{395}{420} = 1</div></div>
 </div>
   </details>
 </div>
@@ -413,7 +454,27 @@
   <div class="prob-body"><p>Find the area of the parallelogram spanned by <span class="nb"><span class="tex">\mathbf{A} = \langle -6, 0, 3 \rangle</span></span> and <span class="nb"><span class="tex">\mathbf{B} = \langle 2, 2, 4 \rangle</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{A} \times \mathbf{B} = \langle -6, 30, -12 \rangle \implies \text{Area} = \sqrt{1080} = 6\sqrt{30}.</span></p>
+    <div class="sol"><p>The area of the parallelogram spanned by two vectors is the length of their cross product.</p>
+<p><em>The cross product.</em></p>
+<div class="eq"><div class="tex display">\mathbf{A} \times \mathbf{B} =
+\begin{vmatrix}
+\mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\
+-6 &amp; 0 &amp; 3 \\
+2 &amp; 2 &amp; 4
+\end{vmatrix}</div></div>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{i}: &amp;\quad (0)(4) - (3)(2) = -6 \\
+\mathbf{j}: &amp;\quad -\big[(-6)(4) - (3)(2)\big] = -(-30) = 30 \\
+\mathbf{k}: &amp;\quad (-6)(2) - (0)(2) = -12
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">\mathbf{A} \times \mathbf{B} = \langle -6, 30, -12 \rangle</div></div>
+<p><em>Its length.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\vert \mathbf{A} \times \mathbf{B} \vert &amp;= \sqrt{36 + 900 + 144} \\
+&amp;= \sqrt{1080} \\
+&amp;= \sqrt{36\cdot 30} = 6\sqrt{30}
+\end{aligned}</div></div>
+<p>The area is <span class="nb"><span class="tex">6\sqrt{30} \approx 32.86</span>.</span></p>
 </div>
   </details>
 </div>
@@ -423,7 +484,18 @@
   <div class="prob-body"><p>Find the distance from <span class="nb"><span class="tex">P(-2, 1, 5)</span></span> to the plane <span class="nb"><span class="tex">2x + 3y - 2z = 6</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">D = \dfrac{|2(-2) + 3(1) - 2(5) - 6|}{\sqrt{4 + 9 + 4}} = \dfrac{17}{\sqrt{17}} = \sqrt{17}.</span></p>
+    <div class="sol"><p>The distance from a point <span class="nb"><span class="tex">(x_0, y_0, z_0)</span></span> to the plane <span class="nb"><span class="tex">ax + by + cz = d</span></span> is</p>
+<div class="eq"><div class="tex display">D = \frac{\vert a x_0 + b y_0 + c z_0 - d \vert}{\sqrt{a^2 + b^2 + c^2}}</div></div>
+<p><em>The numerator</em>, with the point <span class="nb"><span class="tex">(-2, 1, 5)</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\vert 2(-2) + 3(1) - 2(5) - 6 \vert &amp;= \vert -4 + 3 - 10 - 6 \vert \\
+&amp;= \vert -17 \vert \\
+&amp;= 17
+\end{aligned}</div></div>
+<p><em>The denominator</em>, the length of the normal vector <span class="nb"><span class="tex">\langle 2, 3, -2 \rangle</span>:</span></p>
+<div class="eq"><div class="tex display">\sqrt{4 + 9 + 4} = \sqrt{17}</div></div>
+<p><em>The distance.</em></p>
+<div class="eq"><div class="tex display">D = \frac{17}{\sqrt{17}} = \sqrt{17} \approx 4.12</div></div>
 </div>
   </details>
 </div>
@@ -433,7 +505,18 @@
   <div class="prob-body"><p>Determine the angle between the planes <span class="nb"><span class="tex">x - 2y - 2z = 5</span></span> and <span class="nb"><span class="tex">2x + 4y - 3z = 8</span>.</span> Are they parallel, orthogonal, or neither?</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{n}_1 \cdot \mathbf{n}_2 = (1)(2) + (-2)(4) + (-2)(-3) = 0 \implies \theta = \frac{\pi}{2}</span> (<strong>orthogonal / perpendicular</strong>).</p>
+    <div class="sol"><p>The angle between two planes is the angle between their normal vectors. Read the normals from the coefficients:</p>
+<div class="eq"><div class="tex display">\mathbf{n}_1 = \langle 1, -2, -2 \rangle \qquad\text{and}\qquad \mathbf{n}_2 = \langle 2, 4, -3 \rangle</div></div>
+<p><em>Their dot product.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{n}_1\cdot\mathbf{n}_2 &amp;= (1)(2) + (-2)(4) + (-2)(-3) \\
+&amp;= 2 - 8 + 6 \\
+&amp;= 0
+\end{aligned}</div></div>
+<p>A dot product of zero means the normals are perpendicular. So the angle between the planes is</p>
+<div class="eq"><div class="tex display">\theta = \frac{\pi}{2}</div></div>
+<p>and the planes are <strong>orthogonal</strong>.</p>
+<p>They are not parallel: that would require one normal to be a multiple of the other, and <span class="nb"><span class="tex">\langle 2, 4, -3 \rangle</span></span> is not a multiple of <span class="nb"><span class="tex">\langle 1, -2, -2 \rangle</span>.</span></p>
 </div>
   </details>
 </div>
@@ -443,7 +526,25 @@
   <div class="prob-body"><p>Find the intersection point of the line <span class="tex">\mathbf{r}(t) = \langle 2 - t,\ 1 - t,\ 2 + 5t \rangle</span> with the plane <span class="nb"><span class="tex">3x + y - 2z = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">3(2 - t) + (1 - t) - 2(2 + 5t) = 1 \implies 3 - 14t = 1 \implies t = \dfrac{1}{7},</span> giving <span class="nb"><span class="tex">\left(\dfrac{13}{7},\ \dfrac{6}{7},\ \dfrac{19}{7}\right)</span>.</span></p>
+    <div class="sol"><p>A point of the line has coordinates</p>
+<div class="eq"><div class="tex display">x = 2 - t, \qquad y = 1 - t, \qquad z = 2 + 5t</div></div>
+<p><em>Substitute them into the equation of the plane</em> <span class="nb"><span class="tex">3x + y - 2z = 1</span>:</span></p>
+<div class="eq"><div class="tex display">3(2 - t) + (1 - t) - 2(2 + 5t) = 1</div></div>
+<p><em>Solve for <span class="nb"><span class="tex">t</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+6 - 3t + 1 - t - 4 - 10t &amp;= 1 \\
+3 - 14t &amp;= 1 \\
+t &amp;= \frac{1}{7}
+\end{aligned}</div></div>
+<p><em>Find the point.</em> Put <span class="nb"><span class="tex">t = \dfrac{1}{7}</span></span> back into the line:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x &amp;= 2 - \frac{1}{7} = \frac{13}{7} \\[4pt]
+y &amp;= 1 - \frac{1}{7} = \frac{6}{7} \\[4pt]
+z &amp;= 2 + \frac{5}{7} = \frac{19}{7}
+\end{aligned}</div></div>
+<p>The line meets the plane at <span class="nb"><span class="tex">\left(\dfrac{13}{7},\ \dfrac{6}{7},\ \dfrac{19}{7}\right)</span>.</span></p>
+<p><strong>Check.</strong> The point satisfies the equation of the plane:</p>
+<div class="eq"><div class="tex display">3\cdot\frac{13}{7} + \frac{6}{7} - 2\cdot\frac{19}{7} = \frac{39 + 6 - 38}{7} = 1</div></div>
 </div>
   </details>
 </div>
@@ -453,7 +554,16 @@
   <div class="prob-body"><p>Find the equation of the plane through <span class="nb"><span class="tex">(1, 2, 1)</span></span> perpendicular to the line <span class="tex">\mathbf{r}(t) = \langle 3 + 2t,\ -7 - t,\ 2 + 5t \rangle.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Normal <span class="tex">\mathbf{n} = \langle 2, -1, 5 \rangle \implies 2(x - 1) - (y - 2) + 5(z - 1) = 0 \implies 2x - y + 5z = 5.</span></p>
+    <div class="sol"><p>A plane perpendicular to a line has the line’s direction vector as its normal. The direction of the line is given by the coefficients of <span class="nb"><span class="tex">t</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{n} = \langle 2, -1, 5 \rangle</div></div>
+<p><em>Write the plane through <span class="nb"><span class="tex">(1, 2, 1)</span></span> with this normal.</em></p>
+<div class="eq"><div class="tex display">2(x - 1) - (y - 2) + 5(z - 1) = 0</div></div>
+<p><em>Simplify.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+2x - 2 - y + 2 + 5z - 5 &amp;= 0 \\
+2x - y + 5z &amp;= 5
+\end{aligned}</div></div>
+<p><strong>Check.</strong> The point <span class="nb"><span class="tex">(1, 2, 1)</span></span> gives <span class="nb"><span class="tex">2 - 2 + 5 = 5</span>.</span></p>
 </div>
   </details>
 </div>
@@ -463,7 +573,16 @@
   <div class="prob-body"><p>Find the equation of the plane through <span class="nb"><span class="tex">(1, 1, -3)</span></span> parallel to <span class="nb"><span class="tex">4x + 3y - 2z = 7</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">4(x - 1) + 3(y - 1) - 2(z + 3) = 0 \implies 4x + 3y - 2z = 13.</span></p>
+    <div class="sol"><p>Parallel planes have the same normal vector. So the new plane has normal</p>
+<div class="eq"><div class="tex display">\mathbf{n} = \langle 4, 3, -2 \rangle</div></div>
+<p><em>Write the plane through <span class="nb"><span class="tex">(1, 1, -3)</span></span> with this normal.</em></p>
+<div class="eq"><div class="tex display">4(x - 1) + 3(y - 1) - 2(z + 3) = 0</div></div>
+<p><em>Simplify.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+4x - 4 + 3y - 3 - 2z - 6 &amp;= 0 \\
+4x + 3y - 2z &amp;= 13
+\end{aligned}</div></div>
+<p><strong>Check.</strong> The point <span class="nb"><span class="tex">(1, 1, -3)</span></span> gives <span class="nb"><span class="tex">4 + 3 + 6 = 13</span>.</span></p>
 </div>
   </details>
 </div>
@@ -473,7 +592,34 @@
   <div class="prob-body"><p>Find the volume of the tetrahedron with vertices <span class="nb"><span class="tex">(0,0,0)</span>,</span> <span class="nb"><span class="tex">(5,-1,0)</span>,</span> <span class="nb"><span class="tex">(-2,1,1)</span>,</span> and <span class="nb"><span class="tex">(1,3,2)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{u} = \langle 5,-1,0 \rangle,\ \mathbf{v} = \langle -2,1,1 \rangle,\ \mathbf{w} = \langle 1,3,2 \rangle \implies \mathbf{v}\times\mathbf{w} = \langle -1, 5, -7 \rangle \implies V = \dfrac{|-5 - 5 + 0|}{6} = \dfrac{5}{3}.</span></p>
+    <div class="sol"><p>One vertex is the origin, so the three edges that leave it are the position vectors of the other vertices:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{u} &amp;= \langle 5, -1, 0 \rangle \\
+\mathbf{v} &amp;= \langle -2, 1, 1 \rangle \\
+\mathbf{w} &amp;= \langle 1, 3, 2 \rangle
+\end{aligned}</div></div>
+<p>The volume of the tetrahedron is one sixth of the volume of the box these edges span:</p>
+<div class="eq"><div class="tex display">V = \frac{1}{6}\,\big\vert\, \mathbf{u}\cdot(\mathbf{v} \times \mathbf{w}) \,\big\vert</div></div>
+<p><em>The cross product.</em></p>
+<div class="eq"><div class="tex display">\mathbf{v} \times \mathbf{w} =
+\begin{vmatrix}
+\mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\
+-2 &amp; 1 &amp; 1 \\
+1 &amp; 3 &amp; 2
+\end{vmatrix}</div></div>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{i}: &amp;\quad (1)(2) - (1)(3) = -1 \\
+\mathbf{j}: &amp;\quad -\big[(-2)(2) - (1)(1)\big] = -(-5) = 5 \\
+\mathbf{k}: &amp;\quad (-2)(3) - (1)(1) = -7
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">\mathbf{v} \times \mathbf{w} = \langle -1, 5, -7 \rangle</div></div>
+<p><em>The triple product.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{u}\cdot(\mathbf{v} \times \mathbf{w}) &amp;= (5)(-1) + (-1)(5) + (0)(-7) \\
+&amp;= -10
+\end{aligned}</div></div>
+<p><em>The volume.</em></p>
+<div class="eq"><div class="tex display">V = \frac{\vert -10 \vert}{6} = \frac{5}{3}</div></div>
 </div>
   </details>
 </div>

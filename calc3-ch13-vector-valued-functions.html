@@ -362,7 +362,23 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Speed = 5
   <div class="prob-body"><p>Find the exact arc length of <span class="nb"><span class="tex">\mathbf{r}(t) = \left\langle t,\ t^2,\ \dfrac{2}{3}t^3 \right\rangle</span></span> for <span class="nb"><span class="tex">0 \le t \le 3</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{r}'(t) = \langle 1, 2t, 2t^2 \rangle \implies |\mathbf{r}'(t)| = \sqrt{1 + 4t^2 + 4t^4} = 1 + 2t^2.</span> Thus <span class="tex">L = \int_0^3 (1 + 2t^2)\,dt = \left[t + \frac{2}{3}t^3\right]_0^3 = 21.</span></p>
+    <div class="sol"><p>The arc length of a curve <span class="nb"><span class="tex">\mathbf{r}(t)</span></span> is the integral of its speed:</p>
+<div class="eq"><div class="tex display">L = \int_a^b \vert \mathbf{r}'(t) \vert\,dt</div></div>
+<p><em>The velocity.</em></p>
+<div class="eq"><div class="tex display">\mathbf{r}'(t) = \left\langle 1,\ 2t,\ 2t^2 \right\rangle</div></div>
+<p><em>The speed.</em></p>
+<div class="eq"><div class="tex display">\vert \mathbf{r}'(t) \vert = \sqrt{1 + 4t^2 + 4t^4}</div></div>
+<p>The expression under the root is a perfect square:</p>
+<div class="eq"><div class="tex display">1 + 4t^2 + 4t^4 = \left(1 + 2t^2\right)^2</div></div>
+<p>So the root disappears:</p>
+<div class="eq"><div class="tex display">\vert \mathbf{r}'(t) \vert = 1 + 2t^2</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+L &amp;= \int_0^3 \left(1 + 2t^2\right)dt \\
+&amp;= \left[t + \frac{2}{3}\,t^3\right]_0^3 \\
+&amp;= 3 + 18 \\
+&amp;= 21
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -372,7 +388,54 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Speed = 5
   <div class="prob-body"><p>For the helix <span class="tex">\mathbf{r}(t) = \langle 4\cos t,\ 4\sin t,\ 3t \rangle,</span> compute the speed <span class="nb"><span class="tex">|\mathbf{v}(t)|</span>,</span> curvature <span class="nb"><span class="tex">\kappa</span>,</span> and torsion <span class="nb"><span class="tex">\tau</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Speed <span class="nb"><span class="tex">= \sqrt{16 + 9} = 5</span>;</span> <span class="nb"><span class="tex">\kappa = \dfrac{4}{4^2 + 3^2} = \dfrac{4}{25}</span>;</span> <span class="nb"><span class="tex">\tau = \dfrac{3}{4^2 + 3^2} = \dfrac{3}{25}</span>.</span></p>
+    <div class="sol"><p>All three quantities come from the first three derivatives of <span class="nb"><span class="tex">\mathbf{r}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{v} = \mathbf{r}' &amp;= \langle -4\sin t,\ 4\cos t,\ 3 \rangle \\
+\mathbf{a} = \mathbf{r}'' &amp;= \langle -4\cos t,\ -4\sin t,\ 0 \rangle \\
+\mathbf{r}''' &amp;= \langle 4\sin t,\ -4\cos t,\ 0 \rangle
+\end{aligned}</div></div>
+<p><strong>Speed.</strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\vert \mathbf{v} \vert &amp;= \sqrt{16\sin^2 t + 16\cos^2 t + 9} \\
+&amp;= \sqrt{16 + 9} \\
+&amp;= 5
+\end{aligned}</div></div>
+<p><strong>Curvature.</strong> Use</p>
+<div class="eq"><div class="tex display">\kappa = \frac{\vert \mathbf{v} \times \mathbf{a} \vert}{\vert \mathbf{v} \vert^3}</div></div>
+<p>The cross product is</p>
+<div class="eq"><div class="tex display">\mathbf{v} \times \mathbf{a} =
+\begin{vmatrix}
+\mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\
+-4\sin t &amp; 4\cos t &amp; 3 \\
+-4\cos t &amp; -4\sin t &amp; 0
+\end{vmatrix}</div></div>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{i}: &amp;\quad (4\cos t)(0) - (3)(-4\sin t) \\
+&amp;\quad = 12\sin t \\[4pt]
+\mathbf{j}: &amp;\quad -\big[(-4\sin t)(0) - (3)(-4\cos t)\big] \\
+&amp;\quad = -12\cos t \\[4pt]
+\mathbf{k}: &amp;\quad 16\sin^2 t + 16\cos^2 t = 16
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">\mathbf{v} \times \mathbf{a} = \langle 12\sin t,\ -12\cos t,\ 16 \rangle</div></div>
+<p>Its length is</p>
+<div class="eq"><div class="tex display">\vert \mathbf{v} \times \mathbf{a} \vert = \sqrt{144 + 256} = \sqrt{400} = 20</div></div>
+<p>Therefore</p>
+<div class="eq"><div class="tex display">\kappa = \frac{20}{5^3} = \frac{20}{125} = \frac{4}{25}</div></div>
+<p><strong>Torsion.</strong> Use</p>
+<div class="eq"><div class="tex display">\tau = \frac{(\mathbf{v} \times \mathbf{a})\cdot\mathbf{r}'''}{\vert \mathbf{v} \times \mathbf{a} \vert^2}</div></div>
+<p>The numerator is</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;(\mathbf{v} \times \mathbf{a})\cdot\mathbf{r}''' \\
+&amp;\qquad= (12\sin t)(4\sin t) \\
+&amp;\qquad\quad + (-12\cos t)(-4\cos t) + (16)(0) \\
+&amp;\qquad= 48\sin^2 t + 48\cos^2 t \\
+&amp;\qquad= 48
+\end{aligned}</div></div>
+<p>Therefore</p>
+<div class="eq"><div class="tex display">\tau = \frac{48}{20^2} = \frac{48}{400} = \frac{3}{25}</div></div>
+<p><strong>A shortcut for helices.</strong> For the helix <span class="nb"><span class="tex">\langle a\cos t,\ a\sin t,\ bt \rangle</span></span> the same computation gives</p>
+<div class="eq"><div class="tex display">\kappa = \frac{a}{a^2 + b^2} \qquad\text{and}\qquad \tau = \frac{b}{a^2 + b^2}</div></div>
+<p>With <span class="nb"><span class="tex">a = 4</span></span> and <span class="nb"><span class="tex">b = 3</span></span> these are <span class="nb"><span class="tex">\dfrac{4}{25}</span></span> and <span class="nb"><span class="tex">\dfrac{3}{25}</span>,</span> in agreement. Speed, curvature and torsion are all constant: a helix bends and twists at the same rate everywhere.</p>
 </div>
   </details>
 </div>
@@ -382,8 +445,39 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Speed = 5
   <div class="prob-body"><p>For <span class="nb"><span class="tex">\mathbf{r}(t) = \langle t^2,\ 2t,\ \ln t \rangle</span></span> at <span class="nb"><span class="tex">t = 1</span>,</span> compute the tangential and normal components of acceleration <span class="nb"><span class="tex">a_T</span></span> and <span class="nb"><span class="tex">a_N</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>At <span class="nb"><span class="tex">t = 1</span>:</span> <span class="nb"><span class="tex">\mathbf{v}(1) = \langle 2, 2, 1 \rangle</span></span> <span class="nb">(<span class="tex">|\mathbf{v}| = 3</span>),</span> <span class="nb"><span class="tex">\mathbf{a}(1) = \langle 2, 0, -1 \rangle</span>.</span><br/>
-<span class="tex">a_T = \dfrac{\mathbf{v}\cdot\mathbf{a}}{|\mathbf{v}|} = \dfrac{4 + 0 - 1}{3} = 1;</span> <span class="nb"><span class="tex">\mathbf{v}\times\mathbf{a} = \langle -2, 4, -4 \rangle</span></span> <span class="nb">(<span class="tex">|\mathbf{v}\times\mathbf{a}| = 6</span>)</span> <span class="nb"><span class="tex">\implies a_N = \dfrac{6}{3} = 2</span>.</span></p>
+    <div class="sol"><p><em>Velocity and acceleration.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{v}(t) &amp;= \left\langle 2t,\ 2,\ \frac{1}{t} \right\rangle \\[4pt]
+\mathbf{a}(t) &amp;= \left\langle 2,\ 0,\ -\frac{1}{t^2} \right\rangle
+\end{aligned}</div></div>
+<p><em>Their values at <span class="nb"><span class="tex">t = 1</span>.</span></em></p>
+<div class="eq"><div class="tex display">\mathbf{v} = \langle 2, 2, 1 \rangle \qquad\text{and}\qquad \mathbf{a} = \langle 2, 0, -1 \rangle</div></div>
+<p><em>The speed.</em></p>
+<div class="eq"><div class="tex display">\vert \mathbf{v} \vert = \sqrt{4 + 4 + 1} = 3</div></div>
+<p><strong>Tangential component.</strong> This is the part of the acceleration along the direction of motion:</p>
+<div class="eq"><div class="tex display">a_T = \frac{\mathbf{v}\cdot\mathbf{a}}{\vert \mathbf{v} \vert} = \frac{(2)(2) + (2)(0) + (1)(-1)}{3} = \frac{3}{3} = 1</div></div>
+<p><strong>Normal component.</strong> This is the part perpendicular to the motion:</p>
+<div class="eq"><div class="tex display">a_N = \frac{\vert \mathbf{v} \times \mathbf{a} \vert}{\vert \mathbf{v} \vert}</div></div>
+<p>The cross product is</p>
+<div class="eq"><div class="tex display">\mathbf{v} \times \mathbf{a} =
+\begin{vmatrix}
+\mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\
+2 &amp; 2 &amp; 1 \\
+2 &amp; 0 &amp; -1
+\end{vmatrix}</div></div>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{i}: &amp;\quad (2)(-1) - (1)(0) = -2 \\
+\mathbf{j}: &amp;\quad -\big[(2)(-1) - (1)(2)\big] = -(-4) = 4 \\
+\mathbf{k}: &amp;\quad (2)(0) - (2)(2) = -4
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">\mathbf{v} \times \mathbf{a} = \langle -2, 4, -4 \rangle</div></div>
+<p>Its length is <span class="nb"><span class="tex">\sqrt{4 + 16 + 16} = 6</span>,</span> so</p>
+<div class="eq"><div class="tex display">a_N = \frac{6}{3} = 2</div></div>
+<p><strong>Check.</strong> The two components are perpendicular, so their squares must add up to <span class="nb"><span class="tex">\vert \mathbf{a} \vert^2</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+a_T^2 + a_N^2 = 1 + 4 = 5 \\[4pt]
+\vert \mathbf{a} \vert^2 = 4 + 0 + 1 = 5
+\end{gathered}</div></div>
 </div>
   </details>
 </div>
@@ -393,7 +487,23 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Speed = 5
   <div class="prob-body"><p>A particle has acceleration <span class="nb"><span class="tex">\mathbf{a}(t) = \langle 0, 0, -10 \rangle</span>,</span> initial velocity <span class="nb"><span class="tex">\mathbf{v}(0) = \langle 3, 4, 20 \rangle</span>,</span> and initial position <span class="nb"><span class="tex">\mathbf{r}(0) = \langle 0, 0, 0 \rangle</span>.</span> Find <span class="nb"><span class="tex">\mathbf{r}(t)</span></span> and when it hits the plane <span class="nb"><span class="tex">z = 0</span></span> again.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{v}(t) = \langle 3, 4, 20 - 10t \rangle,</span> <span class="tex">\mathbf{r}(t) = \langle 3t, 4t, 20t - 5t^2 \rangle.</span> Hits <span class="nb"><span class="tex">z = 0</span></span> at <span class="nb"><span class="tex">t = 4</span></span> (position <span class="nb"><span class="tex">(12, 16, 0)</span>).</span></p>
+    <div class="sol"><p><strong>Velocity.</strong> Integrate the acceleration, one component at a time:</p>
+<div class="eq"><div class="tex display">\mathbf{v}(t) = \langle C_1,\ C_2,\ -10t + C_3 \rangle</div></div>
+<p>At <span class="nb"><span class="tex">t = 0</span></span> this must equal <span class="nb"><span class="tex">\langle 3, 4, 20 \rangle</span>,</span> so <span class="nb"><span class="tex">C_1 = 3</span>,</span> <span class="nb"><span class="tex">C_2 = 4</span></span> and <span class="nb"><span class="tex">C_3 = 20</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{v}(t) = \langle 3,\ 4,\ 20 - 10t \rangle</div></div>
+<p><strong>Position.</strong> Integrate the velocity:</p>
+<div class="eq"><div class="tex display">\mathbf{r}(t) = \langle 3t + D_1,\ 4t + D_2,\ 20t - 5t^2 + D_3 \rangle</div></div>
+<p>At <span class="nb"><span class="tex">t = 0</span></span> this must equal <span class="nb"><span class="tex">\langle 0, 0, 0 \rangle</span>,</span> so all three constants are zero:</p>
+<div class="eq"><div class="tex display">\mathbf{r}(t) = \langle 3t,\ 4t,\ 20t - 5t^2 \rangle</div></div>
+<p><strong>Return to the plane <span class="nb"><span class="tex">z = 0</span>.</span></strong> Set the third component equal to zero and factor:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+20t - 5t^2 &amp;= 0 \\
+5t\,(4 - t) &amp;= 0
+\end{aligned}</div></div>
+<p>The solutions are <span class="nb"><span class="tex">t = 0</span>,</span> the moment of launch, and <span class="nb"><span class="tex">t = 4</span>.</span> So the particle returns to the plane at</p>
+<div class="eq"><div class="tex display">t = 4</div></div>
+<p>At that moment its position is</p>
+<div class="eq"><div class="tex display">\mathbf{r}(4) = \langle 12,\ 16,\ 0 \rangle</div></div>
 </div>
   </details>
 </div>

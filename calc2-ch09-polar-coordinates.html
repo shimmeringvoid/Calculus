@@ -483,7 +483,16 @@ plt.axis('equal'); plt.grid(True, alpha=0.4); plt.show()</code></pre><div class=
   <div class="prob-body"><p>Convert the polar point <span class="nb"><span class="tex">(r, \theta) = \left(4, \dfrac{5\pi}{6}\right)</span></span> to Cartesian <span class="nb"><span class="tex">(x, y)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">x = 4\cos(5\pi/6) = -2\sqrt{3}</span>,</span> <span class="tex">y = 4\sin(5\pi/6) = 2 \implies (-2\sqrt{3},\ 2).</span></p>
+    <div class="sol"><p>A polar point <span class="nb"><span class="tex">(r, \theta)</span></span> has Cartesian coordinates</p>
+<div class="eq"><div class="tex display">x = r\cos\theta \qquad\text{and}\qquad y = r\sin\theta</div></div>
+<p>The angle <span class="nb"><span class="tex">\dfrac{5\pi}{6}</span></span> is in the second quadrant, with reference angle <span class="nb"><span class="tex">\dfrac{\pi}{6}</span>.</span> There the cosine is negative and the sine is positive:</p>
+<div class="eq"><div class="tex display">\cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2} \qquad\text{and}\qquad \sin\frac{5\pi}{6} = \frac{1}{2}</div></div>
+<p>With <span class="nb"><span class="tex">r = 4</span>,</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x &amp;= 4\left(-\frac{\sqrt{3}}{2}\right) = -2\sqrt{3} \\[4pt]
+y &amp;= 4\cdot\frac{1}{2} = 2
+\end{aligned}</div></div>
+<p>The point is <span class="nb"><span class="tex">(x, y) = \left(-2\sqrt{3},\ 2\right)</span>.</span></p>
 </div>
   </details>
 </div>
@@ -493,7 +502,18 @@ plt.axis('equal'); plt.grid(True, alpha=0.4); plt.show()</code></pre><div class=
   <div class="prob-body"><p>Convert the Cartesian equation <span class="nb"><span class="tex">x^2 + y^2 = 6y</span></span> to polar form and identify the curve.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">r^2 = 6r\sin\theta \implies r = 6\sin\theta</span></span> (a circle of radius <span class="nb"><span class="tex">3</span></span> centered at <span class="nb"><span class="tex">(0, 3)</span>).</span></p>
+    <div class="sol"><p><em>Convert.</em> Replace <span class="nb"><span class="tex">x^2 + y^2</span></span> by <span class="nb"><span class="tex">r^2</span>,</span> and <span class="nb"><span class="tex">y</span></span> by <span class="nb"><span class="tex">r\sin\theta</span>:</span></p>
+<div class="eq"><div class="tex display">r^2 = 6r\sin\theta</div></div>
+<p>Divide both sides by <span class="nb"><span class="tex">r</span>:</span></p>
+<div class="eq"><div class="tex display">r = 6\sin\theta</div></div>
+<p>Nothing is lost by dividing. The only point with <span class="nb"><span class="tex">r = 0</span></span> is the origin, and the new equation still passes through it, at <span class="nb"><span class="tex">\theta = 0</span>.</span></p>
+<p><em>Identify the curve.</em> Go back to the Cartesian equation and complete the square in <span class="nb"><span class="tex">y</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x^2 + y^2 - 6y &amp;= 0 \\
+x^2 + \left(y^2 - 6y + 9\right) &amp;= 9 \\
+x^2 + (y - 3)^2 &amp;= 3^2
+\end{aligned}</div></div>
+<p>The curve is a <strong>circle of radius <span class="nb"><span class="tex">3</span></span> centered at <span class="nb"><span class="tex">(0, 3)</span></span></strong>. It sits on top of the <span class="nb"><span class="tex">x</span></span>-axis, touching it at the origin.</p>
 </div>
   </details>
 </div>
@@ -508,7 +528,19 @@ plt.axis('equal'); plt.grid(True, alpha=0.4); plt.show()</code></pre><div class=
   <div class="prob-body"><p>Find the total area enclosed by the cardioid <span class="nb"><span class="tex">r = 1 + \cos\theta</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">A = \dfrac{1}{2}\int_0^{2\pi}(1 + \cos\theta)^2\,d\theta = \dfrac{1}{2}\int_0^{2\pi}\left(1 + 2\cos\theta + \frac{1 + \cos 2\theta}{2}\right)d\theta = \dfrac{3\pi}{2}.</span></p>
+    <div class="sol"><p>The area enclosed by a polar curve is</p>
+<div class="eq"><div class="tex display">A = \frac{1}{2}\int_\alpha^\beta r^2\,d\theta</div></div>
+<p>The cardioid is traced once as <span class="nb"><span class="tex">\theta</span></span> runs from <span class="nb"><span class="tex">0</span></span> to <span class="nb"><span class="tex">2\pi</span>.</span></p>
+<p><em>Expand <span class="nb"><span class="tex">r^2</span>.</span></em></p>
+<div class="eq"><div class="tex display">(1 + \cos\theta)^2 = 1 + 2\cos\theta + \cos^2\theta</div></div>
+<p><em>Integrate each term over <span class="nb"><span class="tex">[0, 2\pi]</span>.</span></em> The middle term is a full period of the cosine and integrates to zero. For the last term use <span class="nb"><span class="tex">\cos^2\theta = \dfrac{1 + \cos 2\theta}{2}</span>;</span> the <span class="nb"><span class="tex">\cos 2\theta</span></span> part also integrates to zero.</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_0^{2\pi} 1\,d\theta &amp;= 2\pi \\[4pt]
+\int_0^{2\pi} 2\cos\theta\,d\theta &amp;= 0 \\[4pt]
+\int_0^{2\pi} \cos^2\theta\,d\theta &amp;= \pi
+\end{aligned}</div></div>
+<p><em>Add, and take half.</em></p>
+<div class="eq"><div class="tex display">A = \frac{1}{2}\,(2\pi + 0 + \pi) = \frac{3\pi}{2}</div></div>
 </div>
   </details>
 </div>
@@ -518,7 +550,20 @@ plt.axis('equal'); plt.grid(True, alpha=0.4); plt.show()</code></pre><div class=
   <div class="prob-body"><p>Find the area of <strong>one petal</strong> of the 3-petal rose <span class="nb"><span class="tex">r = 2\sin(3\theta)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>One petal spans <span class="nb"><span class="tex">[0, \pi/3]</span>:</span> <span class="tex">A = \dfrac{1}{2}\int_0^{\pi/3} 4\sin^2(3\theta)\,d\theta = \int_0^{\pi/3}(1 - \cos 6\theta)\,d\theta = \dfrac{\pi}{3}.</span></p>
+    <div class="sol"><p><em>Find where one petal begins and ends.</em> A petal starts and stops at the origin, where <span class="nb"><span class="tex">r = 0</span>:</span></p>
+<div class="eq"><div class="tex display">2\sin(3\theta) = 0 \qquad\Longrightarrow\qquad 3\theta = 0,\ \pi,\ 2\pi,\ \ldots</div></div>
+<p>The first two solutions are <span class="nb"><span class="tex">\theta = 0</span></span> and <span class="nb"><span class="tex">\theta = \dfrac{\pi}{3}</span>.</span> Between them <span class="nb"><span class="tex">r</span></span> is positive, so this interval traces one petal.</p>
+<p><em>Set up the area.</em></p>
+<div class="eq"><div class="tex display">A = \frac{1}{2}\int_0^{\pi/3} \big(2\sin(3\theta)\big)^2\,d\theta = 2\int_0^{\pi/3} \sin^2(3\theta)\,d\theta</div></div>
+<p><em>Lower the power.</em> The identity <span class="nb"><span class="tex">\sin^2 u = \dfrac{1 - \cos 2u}{2}</span></span> with <span class="nb"><span class="tex">u = 3\theta</span></span> gives</p>
+<div class="eq"><div class="tex display">2\sin^2(3\theta) = 1 - \cos(6\theta)</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A &amp;= \int_0^{\pi/3} \big(1 - \cos(6\theta)\big)\,d\theta \\
+&amp;= \left[\theta - \frac{\sin(6\theta)}{6}\right]_0^{\pi/3} \\
+&amp;= \frac{\pi}{3} - \frac{\sin(2\pi)}{6} \\
+&amp;= \frac{\pi}{3}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -528,7 +573,18 @@ plt.axis('equal'); plt.grid(True, alpha=0.4); plt.show()</code></pre><div class=
   <div class="prob-body"><p>Find the exact arc length of the logarithmic spiral <span class="nb"><span class="tex">r = e^\theta</span></span> for <span class="nb"><span class="tex">0 \le \theta \le \ln 2</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">r' = e^\theta \implies L = \int_0^{\ln 2} \sqrt{e^{2\theta} + e^{2\theta}}\,d\theta = \sqrt{2}\big[e^\theta\big]_0^{\ln 2} = \sqrt{2}(2 - 1) = \sqrt{2}.</span></p>
+    <div class="sol"><p>The arc length of a polar curve is</p>
+<div class="eq"><div class="tex display">L = \int_\alpha^\beta \sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2}\;d\theta</div></div>
+<p><em>The derivative.</em> For <span class="nb"><span class="tex">r = e^\theta</span></span> the derivative is <span class="nb"><span class="tex">\dfrac{dr}{d\theta} = e^\theta</span></span> as well.</p>
+<p><em>The integrand.</em></p>
+<div class="eq"><div class="tex display">\sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2} = \sqrt{e^{2\theta} + e^{2\theta}} = \sqrt{2e^{2\theta}} = \sqrt{2}\,e^\theta</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+L &amp;= \sqrt{2}\int_0^{\ln 2} e^\theta\,d\theta \\
+&amp;= \sqrt{2}\,\Big[e^\theta\Big]_0^{\ln 2} \\
+&amp;= \sqrt{2}\,(2 - 1) \\
+&amp;= \sqrt{2}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -538,7 +594,24 @@ plt.axis('equal'); plt.grid(True, alpha=0.4); plt.show()</code></pre><div class=
   <div class="prob-body"><p><em>(Folium of Descartes)</em> For <span class="nb"><span class="tex">x^3 + y^3 = 3axy</span></span> with <span class="nb"><span class="tex">a = 2</span>,</span> the loop in Quadrant I is traced in polar coordinates for <span class="nb"><span class="tex">0 \le \theta \le \frac{\pi}{2}</span></span> by <span class="nb"><span class="tex">r(\theta) = \dfrac{6\sin\theta\cos\theta}{\sin^3\theta + \cos^3\theta}</span>.</span> Using the general loop-area formula <span class="nb"><span class="tex">A = \frac{3}{2}a^2</span></span> (derived in Lecture 9.2 via <span class="nb"><span class="tex">u = \tan\theta</span>),</span> find the exact area of the loop.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>With <span class="nb"><span class="tex">a = 2</span>,</span> <span class="nb"><span class="tex">A = \dfrac{3}{2}(2)^2 = 6</span>.</span> <em>(Verify via <span class="nb"><span class="tex">u = \tan\theta</span>:</span> <span class="tex">\frac{1}{2}\int_0^\infty \frac{36u^2}{(1+u^3)^2}\,du = 6\left[-\frac{1}{1+u^3}\right]_0^\infty = 6.</span>)</em></p>
+    <div class="sol"><p><em>Use the formula.</em> With <span class="nb"><span class="tex">a = 2</span>,</span></p>
+<div class="eq"><div class="tex display">A = \frac{3}{2}\,a^2 = \frac{3}{2}\cdot 4 = 6</div></div>
+<p><em>Verify it directly.</em> The area of the loop is</p>
+<div class="eq"><div class="tex display">A = \frac{1}{2}\int_0^{\pi/2} r^2\,d\theta</div></div>
+<p>where</p>
+<div class="eq"><div class="tex display">r^2 = \frac{36\sin^2\theta\cos^2\theta}{\left(\sin^3\theta + \cos^3\theta\right)^2}</div></div>
+<p>Divide the numerator and the denominator of <span class="nb"><span class="tex">r^2</span></span> by <span class="nb"><span class="tex">\cos^6\theta</span>.</span> In the numerator this leaves <span class="nb"><span class="tex">\tan^2\theta\sec^2\theta</span>,</span> and in the denominator <span class="nb"><span class="tex">\left(\tan^3\theta + 1\right)^2</span>:</span></p>
+<div class="eq"><div class="tex display">r^2 = \frac{36\tan^2\theta\,\sec^2\theta}{\left(1 + \tan^3\theta\right)^2}</div></div>
+<p>Now substitute <span class="nb"><span class="tex">u = \tan\theta</span>,</span> so that <span class="nb"><span class="tex">du = \sec^2\theta\,d\theta</span>.</span> As <span class="nb"><span class="tex">\theta</span></span> runs from <span class="nb"><span class="tex">0</span></span> to <span class="nb"><span class="tex">\dfrac{\pi}{2}</span>,</span> <span class="nb"><span class="tex">u</span></span> runs from <span class="nb"><span class="tex">0</span></span> to <span class="nb"><span class="tex">\infty</span>:</span></p>
+<div class="eq"><div class="tex display">A = \frac{1}{2}\int_0^\infty \frac{36u^2}{\left(1 + u^3\right)^2}\,du = 18\int_0^\infty \frac{u^2}{\left(1 + u^3\right)^2}\,du</div></div>
+<p>One more substitution finishes it. Let <span class="nb"><span class="tex">w = 1 + u^3</span>,</span> so that <span class="nb"><span class="tex">dw = 3u^2\,du</span></span> and <span class="nb"><span class="tex">w</span></span> runs from <span class="nb"><span class="tex">1</span></span> to <span class="nb"><span class="tex">\infty</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A &amp;= 18\cdot\frac{1}{3}\int_1^\infty \frac{dw}{w^2} \\
+&amp;= 6\left[-\frac{1}{w}\right]_1^\infty \\
+&amp;= 6\,(0 + 1) \\
+&amp;= 6
+\end{aligned}</div></div>
+<p>The direct computation agrees with the formula.</p>
 </div>
   </details>
 </div>
@@ -553,7 +626,17 @@ plt.axis('equal'); plt.grid(True, alpha=0.4); plt.show()</code></pre><div class=
   <div class="prob-body"><p>Identify the eccentricity <span class="nb"><span class="tex">e</span>,</span> conic type, and directrix of <span class="nb"><span class="tex">r = \dfrac{12}{3 + 6\cos\theta}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Divide numerator and denominator by <span class="nb"><span class="tex">3</span>:</span> <span class="nb"><span class="tex">r = \dfrac{4}{1 + 2\cos\theta}</span>.</span> Thus <strong><span class="nb"><span class="tex">e = 2 \gt 1</span></span></strong> (<strong>hyperbola</strong>), and <span class="nb"><span class="tex">ed = 4 \implies</span></span> directrix at <strong><span class="nb"><span class="tex">x = 2</span></span></strong>.</p>
+    <div class="sol"><p>The standard polar form of a conic with a focus at the origin is</p>
+<div class="eq"><div class="tex display">r = \frac{ed}{1 + e\cos\theta}</div></div>
+<p>where <span class="nb"><span class="tex">e</span></span> is the eccentricity and the directrix is the vertical line <span class="nb"><span class="tex">x = d</span>.</span></p>
+<p><em>Put the equation in standard form.</em> The denominator must start with <span class="nb"><span class="tex">1</span>,</span> so divide the numerator and the denominator by <span class="nb"><span class="tex">3</span>:</span></p>
+<div class="eq"><div class="tex display">r = \frac{12}{3 + 6\cos\theta} = \frac{4}{1 + 2\cos\theta}</div></div>
+<p><em>Read off the eccentricity.</em> The coefficient of <span class="nb"><span class="tex">\cos\theta</span></span> is</p>
+<div class="eq"><div class="tex display">e = 2</div></div>
+<p>Since <span class="nb"><span class="tex">e \gt 1</span>,</span> the conic is a <strong>hyperbola</strong>.</p>
+<p><em>Find the directrix.</em> The numerator is <span class="nb"><span class="tex">ed</span>:</span></p>
+<div class="eq"><div class="tex display">ed = 4 \qquad\Longrightarrow\qquad d = \frac{4}{2} = 2</div></div>
+<p>The directrix is the line <strong><span class="nb"><span class="tex">x = 2</span></span></strong>.</p>
 </div>
   </details>
 </div>

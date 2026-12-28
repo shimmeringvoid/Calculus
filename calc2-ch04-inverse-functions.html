@@ -375,10 +375,34 @@ With <span class="nb"><span class="tex">u = \tan x</span></span> (limits <span c
 </ul>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">x = \dfrac{y + 6}{3}</span>.</span><br/>
-(b) <span class="nb"><span class="tex">y - 1 = x^{-1} \implies x = \dfrac{1}{y - 1}</span>.</span><br/>
-(c) <span class="tex">y(x - a) = 1 \implies x = \dfrac{1 + ay}{y}.</span><br/>
-(d) <strong>Not invertible</strong> on <span class="nb"><span class="tex">\mathbb{R}</span></span> unless its domain is restricted (e.g., to <span class="nb"><span class="tex">x \ge 0</span>).</span></p>
+    <div class="sol"><p>In each part, solve the equation for <span class="nb"><span class="tex">x</span></span> in terms of <span class="nb"><span class="tex">y</span>.</span> If that can be done in exactly one way, the result is the inverse function <span class="nb"><span class="tex">x = g^{-1}(y)</span>.</span></p>
+<p><strong>(a)</strong> <span class="nb"><span class="tex">y = 3x - 6</span></span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+y + 6 &amp;= 3x \\
+x &amp;= \frac{y + 6}{3}
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">g^{-1}(y) = \dfrac{y + 6}{3}</span>.</span></p>
+<p><strong>(b)</strong> <span class="nb"><span class="tex">y = 1 + x^{-1}</span></span></p>
+<p>Move the <span class="nb"><span class="tex">1</span></span> across, then take reciprocals of both sides:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+y - 1 &amp;= \frac{1}{x} \\
+x &amp;= \frac{1}{y - 1}
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">g^{-1}(y) = \dfrac{1}{y - 1}</span>,</span> defined for <span class="nb"><span class="tex">y \neq 1</span>.</span></p>
+<p><strong>(c)</strong> <span class="nb"><span class="tex">y = \dfrac{1}{x - a}</span></span></p>
+<p>Take reciprocals of both sides, then add <span class="nb"><span class="tex">a</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x - a &amp;= \frac{1}{y} \\
+x &amp;= a + \frac{1}{y}
+\end{aligned}</div></div>
+<p>As a single fraction,</p>
+<div class="eq"><div class="tex display">g^{-1}(y) = \frac{1 + ay}{y}</div></div>
+<p>defined for <span class="nb"><span class="tex">y \neq 0</span>.</span></p>
+<p><strong>(d)</strong> <span class="nb"><span class="tex">y = x^2 - 1</span></span></p>
+<p>Solving for <span class="nb"><span class="tex">x</span></span> gives two answers, not one:</p>
+<div class="eq"><div class="tex display">x^2 = y + 1 \qquad\Longrightarrow\qquad x = \pm\sqrt{y + 1}</div></div>
+<p>For example, <span class="nb"><span class="tex">x = 1</span></span> and <span class="nb"><span class="tex">x = -1</span></span> both give <span class="nb"><span class="tex">y = 0</span>.</span> The function is not one-to-one on the whole real line, so it has <strong>no inverse</strong> there.</p>
+<p>It becomes invertible if its domain is restricted. On <span class="nb"><span class="tex">x \ge 0</span>,</span> for instance, the inverse is <span class="nb"><span class="tex">x = \sqrt{y + 1}</span>.</span></p>
 </div>
   </details>
 </div>
@@ -388,7 +412,17 @@ With <span class="nb"><span class="tex">u = \tan x</span></span> (limits <span c
   <div class="prob-body"><p>Suppose <span class="nb"><span class="tex">f</span></span> is increasing with <span class="nb"><span class="tex">f(2) = 3</span></span> and <span class="nb"><span class="tex">f(3) = 5</span>.</span> What can you say about <span class="nb"><span class="tex">f^{-1}(4)</span>?</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Since <span class="nb"><span class="tex">f</span></span> is increasing, <span class="nb"><span class="tex">f^{-1}</span></span> is increasing with <span class="nb"><span class="tex">f^{-1}(3) = 2</span></span> and <span class="nb"><span class="tex">f^{-1}(5) = 3</span>,</span> so <span class="nb"><span class="tex">2 \lt f^{-1}(4) \lt 3</span>.</span></p>
+    <div class="sol"><p>The two given values of <span class="nb"><span class="tex">f</span></span> are two values of the inverse, read backwards:</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+f(2) = 3 \quad\Longrightarrow\quad f^{-1}(3) = 2 \\[4pt]
+f(3) = 5 \quad\Longrightarrow\quad f^{-1}(5) = 3
+\end{gathered}</div></div>
+<p>The inverse of an increasing function is itself increasing. Since <span class="nb"><span class="tex">3 \lt 4 \lt 5</span>,</span></p>
+<div class="eq"><div class="tex display">f^{-1}(3) \lt f^{-1}(4) \lt f^{-1}(5)</div></div>
+<p>that is,</p>
+<div class="eq"><div class="tex display">2 \lt f^{-1}(4) \lt 3</div></div>
+<p>So <span class="nb"><span class="tex">f^{-1}(4)</span></span> is some number strictly between <span class="nb"><span class="tex">2</span></span> and <span class="nb"><span class="tex">3</span>.</span> Nothing more precise can be said without knowing more about <span class="nb"><span class="tex">f</span>.</span></p>
+<p>This assumes that <span class="nb"><span class="tex">4</span></span> is a value of <span class="nb"><span class="tex">f</span></span> at all. It is whenever <span class="nb"><span class="tex">f</span></span> is continuous, by the Intermediate Value Theorem.</p>
 </div>
   </details>
 </div>
@@ -398,7 +432,16 @@ With <span class="nb"><span class="tex">u = \tan x</span></span> (limits <span c
   <div class="prob-body"><p>For which real numbers <span class="nb"><span class="tex">m</span></span> is <span class="nb"><span class="tex">y = mx + x^3</span></span> invertible on <span class="nb"><span class="tex">(-\infty, \infty)</span>?</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">y' = m + 3x^2 \ge 0</span></span> for all <span class="nb"><span class="tex">x</span></span> iff <strong><span class="nb"><span class="tex">m \ge 0</span></span></strong> (strictly increasing for all <span class="nb"><span class="tex">m \ge 0</span>,</span> since <span class="nb"><span class="tex">y' = 0</span></span> at most at the single point <span class="nb"><span class="tex">x = 0</span></span> when <span class="nb"><span class="tex">m = 0</span>).</span></p>
+    <div class="sol"><p>A function is invertible on the whole real line exactly when it is one-to-one there. Look at the derivative:</p>
+<div class="eq"><div class="tex display">y' = m + 3x^2</div></div>
+<p><em>If <span class="nb"><span class="tex">m \gt 0</span>.</span></em> Then <span class="nb"><span class="tex">y' \ge m \gt 0</span></span> for every <span class="nb"><span class="tex">x</span>.</span> The function is strictly increasing, so it is one-to-one.</p>
+<p><em>If <span class="nb"><span class="tex">m = 0</span>.</span></em> Then <span class="nb"><span class="tex">y = x^3</span></span> and <span class="nb"><span class="tex">y' = 3x^2</span>,</span> which is zero only at the single point <span class="nb"><span class="tex">x = 0</span></span> and positive everywhere else. The function is still strictly increasing, so it is one-to-one.</p>
+<p><em>If <span class="nb"><span class="tex">m \lt 0</span>.</span></em> Factor the function:</p>
+<div class="eq"><div class="tex display">y = x\left(x^2 + m\right)</div></div>
+<p>It is zero at three different points,</p>
+<div class="eq"><div class="tex display">x = 0 \qquad\text{and}\qquad x = \pm\sqrt{-m}</div></div>
+<p>Three inputs share the output <span class="nb"><span class="tex">0</span>,</span> so the function is not one-to-one.</p>
+<p><strong>Conclusion.</strong> The function is invertible on <span class="nb"><span class="tex">(-\infty, \infty)</span></span> exactly when <span class="nb"><span class="tex">m \ge 0</span>.</span></p>
 </div>
   </details>
 </div>
@@ -408,7 +451,12 @@ With <span class="nb"><span class="tex">u = \tan x</span></span> (limits <span c
   <div class="prob-body"><p>Find <span class="nb"><span class="tex">\dfrac{dx}{dy}</span></span> for <span class="nb"><span class="tex">y = \sin x</span></span> at <span class="nb"><span class="tex">x = \dfrac{\pi}{6}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{dx}{dy} = \dfrac{1}{dy/dx} = \dfrac{1}{\cos(\pi/6)} = \dfrac{2}{\sqrt{3}}.</span></p>
+    <div class="sol"><p>The derivative of an inverse function is the reciprocal of the derivative of the original function:</p>
+<div class="eq"><div class="tex display">\frac{dx}{dy} = \frac{1}{dy/dx}</div></div>
+<p>Here <span class="nb"><span class="tex">y = \sin x</span>,</span> so <span class="nb"><span class="tex">\dfrac{dy}{dx} = \cos x</span>.</span> At <span class="nb"><span class="tex">x = \dfrac{\pi}{6}</span>,</span></p>
+<div class="eq"><div class="tex display">\frac{dy}{dx} = \cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}</div></div>
+<p>Taking the reciprocal,</p>
+<div class="eq"><div class="tex display">\frac{dx}{dy} = \frac{2}{\sqrt{3}} = \frac{2\sqrt{3}}{3} \approx 1.155</div></div>
 </div>
   </details>
 </div>
@@ -423,7 +471,14 @@ With <span class="nb"><span class="tex">u = \tan x</span></span> (limits <span c
   <div class="prob-body"><p>We know <span class="nb"><span class="tex">\sin \pi = 0</span>,</span> so why is <span class="nb"><span class="tex">\sin^{-1}(0) \neq \pi</span>?</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>The principal branch of <span class="nb"><span class="tex">\sin^{-1}</span></span> has range <span class="nb"><span class="tex">\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]</span>,</span> and <span class="nb"><span class="tex">\pi</span></span> lies outside that interval.</p>
+    <div class="sol"><p>The sine function is not one-to-one. Infinitely many angles have sine equal to <span class="nb"><span class="tex">0</span>:</span></p>
+<div class="eq"><div class="tex display">\sin 0 = 0, \qquad \sin\pi = 0, \qquad \sin 2\pi = 0, \qquad \ldots</div></div>
+<p>An inverse function must return a single value, so one of these angles has to be chosen. The choice is made by restricting the sine to the interval</p>
+<div class="eq"><div class="tex display">-\frac{\pi}{2} \le x \le \frac{\pi}{2}</div></div>
+<p>on which it is one-to-one. The function <span class="nb"><span class="tex">\sin^{-1}</span></span> is the inverse of that restricted sine, and its values always lie in that interval.</p>
+<p>The only angle in <span class="nb"><span class="tex">\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]</span></span> whose sine is <span class="nb"><span class="tex">0</span></span> is <span class="nb"><span class="tex">0</span></span> itself. So</p>
+<div class="eq"><div class="tex display">\sin^{-1}(0) = 0</div></div>
+<p>The angle <span class="nb"><span class="tex">\pi</span></span> also has sine <span class="nb"><span class="tex">0</span>,</span> but it lies outside the interval, so <span class="nb"><span class="tex">\sin^{-1}</span></span> never returns it.</p>
 </div>
   </details>
 </div>
@@ -433,7 +488,23 @@ With <span class="nb"><span class="tex">u = \tan x</span></span> (limits <span c
   <div class="prob-body"><p>For <span class="nb"><span class="tex">x = \sin^{-1} y</span>,</span> find all points on the graph where <span class="nb"><span class="tex">\dfrac{dx}{dy} = 2</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{dx}{dy} = \dfrac{1}{\sqrt{1 - y^2}} = 2 \implies 1 - y^2 = \frac{1}{4} \implies y = \pm\dfrac{\sqrt{3}}{2},\ x = \pm\dfrac{\pi}{3}.</span></p>
+    <div class="sol"><p>The derivative of the inverse sine is</p>
+<div class="eq"><div class="tex display">\frac{dx}{dy} = \frac{1}{\sqrt{1 - y^2}}</div></div>
+<p>Set it equal to <span class="nb"><span class="tex">2</span></span> and solve for <span class="nb"><span class="tex">y</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\frac{1}{\sqrt{1 - y^2}} &amp;= 2 \\
+\sqrt{1 - y^2} &amp;= \frac{1}{2} \\
+1 - y^2 &amp;= \frac{1}{4} \\
+y^2 &amp;= \frac{3}{4} \\
+y &amp;= \pm\frac{\sqrt{3}}{2}
+\end{aligned}</div></div>
+<p>The matching values of <span class="nb"><span class="tex">x</span></span> are</p>
+<div class="eq"><div class="tex display">x = \sin^{-1}\!\left(\pm\frac{\sqrt{3}}{2}\right) = \pm\frac{\pi}{3}</div></div>
+<p>So there are two points on the graph of <span class="nb"><span class="tex">x = \sin^{-1} y</span></span> with slope <span class="nb"><span class="tex">2</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+(y, x) = \left(\frac{\sqrt{3}}{2},\ \frac{\pi}{3}\right) \\[4pt]
+(y, x) = \left(-\frac{\sqrt{3}}{2},\ -\frac{\pi}{3}\right)
+\end{gathered}</div></div>
 </div>
   </details>
 </div>
@@ -443,7 +514,13 @@ With <span class="nb"><span class="tex">u = \tan x</span></span> (limits <span c
   <div class="prob-body"><p>Find the slope <span class="nb"><span class="tex">\dfrac{dx}{dy}</span></span> of <span class="nb"><span class="tex">x = \tan^{-1} y</span></span> at <span class="nb"><span class="tex">y = 0</span></span> and at <span class="nb"><span class="tex">y = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">\dfrac{dx}{dy} = \dfrac{1}{1 + y^2}</span>,</span> giving <span class="nb"><span class="tex">1</span></span> at <span class="nb"><span class="tex">y = 0</span></span> and <span class="nb"><span class="tex">\dfrac{1}{2}</span></span> at <span class="nb"><span class="tex">y = 1</span>.</span></p>
+    <div class="sol"><p>The derivative of the inverse tangent is</p>
+<div class="eq"><div class="tex display">\frac{dx}{dy} = \frac{1}{1 + y^2}</div></div>
+<p><em>At <span class="nb"><span class="tex">y = 0</span>.</span></em></p>
+<div class="eq"><div class="tex display">\frac{dx}{dy} = \frac{1}{1 + 0} = 1</div></div>
+<p><em>At <span class="nb"><span class="tex">y = 1</span>.</span></em></p>
+<div class="eq"><div class="tex display">\frac{dx}{dy} = \frac{1}{1 + 1} = \frac{1}{2}</div></div>
+<p>The graph is steepest at the origin and flattens as <span class="nb"><span class="tex">y</span></span> grows.</p>
 </div>
   </details>
 </div>
@@ -461,8 +538,21 @@ With <span class="nb"><span class="tex">u = \tan x</span></span> (limits <span c
 </ul>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <strong>False</strong> — they differ by a constant: <span class="nb"><span class="tex">\sin^{-1} y = -\cos^{-1} y + \frac{\pi}{2}</span>.</span><br/>
-(b) <strong>True</strong> — the inverse of any odd one-to-one function is odd.</p>
+    <div class="sol"><p><strong>(a) False.</strong> The first half of the statement is correct. The two derivatives are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\frac{d}{dy}\,\sin^{-1} y &amp;= \frac{1}{\sqrt{1 - y^2}} \\[4pt]
+\frac{d}{dy}\left(-\cos^{-1} y\right) &amp;= -\left(-\frac{1}{\sqrt{1 - y^2}}\right) = \frac{1}{\sqrt{1 - y^2}}
+\end{aligned}</div></div>
+<p>But two functions with the same derivative need not be equal. They can differ by a constant, and these two do:</p>
+<div class="eq"><div class="tex display">\sin^{-1} y = -\cos^{-1} y + \frac{\pi}{2}</div></div>
+<p>A single value shows the difference. At <span class="nb"><span class="tex">y = 0</span>,</span></p>
+<div class="eq"><div class="tex display">\sin^{-1}(0) = 0 \qquad\text{but}\qquad -\cos^{-1}(0) = -\frac{\pi}{2}</div></div>
+<p><strong>(b) True.</strong> Let <span class="nb"><span class="tex">x = \sin^{-1} y</span>,</span> so that <span class="nb"><span class="tex">\sin x = y</span></span> and <span class="nb"><span class="tex">x</span></span> lies in <span class="nb"><span class="tex">\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]</span>.</span></p>
+<p>The sine is an odd function, so</p>
+<div class="eq"><div class="tex display">\sin(-x) = -\sin x = -y</div></div>
+<p>The angle <span class="nb"><span class="tex">-x</span></span> also lies in <span class="nb"><span class="tex">\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]</span>,</span> so it is the value that <span class="nb"><span class="tex">\sin^{-1}</span></span> returns for the input <span class="nb"><span class="tex">-y</span>:</span></p>
+<div class="eq"><div class="tex display">\sin^{-1}(-y) = -x = -\sin^{-1} y</div></div>
+<p>That is the definition of an odd function. The same argument shows that the inverse of any odd one-to-one function is odd.</p>
 </div>
   </details>
 </div>
@@ -472,7 +562,15 @@ With <span class="nb"><span class="tex">u = \tan x</span></span> (limits <span c
   <div class="prob-body"><p>Find <span class="nb"><span class="tex">\dfrac{d^2x}{dy^2}</span></span> for <span class="nb"><span class="tex">x = \sin^{-1} y</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{d}{dy}(1 - y^2)^{-1/2} = -\frac{1}{2}(1 - y^2)^{-3/2}(-2y) = \dfrac{y}{(1 - y^2)^{3/2}}.</span></p>
+    <div class="sol"><p><em>First derivative.</em> Write it with a negative exponent, ready for the Chain Rule:</p>
+<div class="eq"><div class="tex display">\frac{dx}{dy} = \frac{1}{\sqrt{1 - y^2}} = \left(1 - y^2\right)^{-1/2}</div></div>
+<p><em>Second derivative.</em> The outer function is a power and the inner function is <span class="nb"><span class="tex">1 - y^2</span>,</span> whose derivative is <span class="nb"><span class="tex">-2y</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\frac{d^2x}{dy^2} &amp;= -\frac{1}{2}\left(1 - y^2\right)^{-3/2}\cdot(-2y) \\
+&amp;= y\left(1 - y^2\right)^{-3/2}
+\end{aligned}</div></div>
+<p>Written as a fraction,</p>
+<div class="eq"><div class="tex display">\frac{d^2x}{dy^2} = \frac{y}{\left(1 - y^2\right)^{3/2}}</div></div>
 </div>
   </details>
 </div>
@@ -482,7 +580,12 @@ With <span class="nb"><span class="tex">u = \tan x</span></span> (limits <span c
   <div class="prob-body"><p>Differentiate <span class="nb"><span class="tex">z = (\sin^{-1} x)^2</span></span> with respect to <span class="nb"><span class="tex">x</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{dz}{dx} = 2\sin^{-1}(x) \cdot \dfrac{1}{\sqrt{1 - x^2}} = \dfrac{2\sin^{-1} x}{\sqrt{1 - x^2}}.</span></p>
+    <div class="sol"><p>Separate the function into an outer and an inner part:</p>
+<div class="eq"><div class="tex display">z = u^2 \qquad\text{where}\qquad u = \sin^{-1} x</div></div>
+<p>Differentiate each part:</p>
+<div class="eq"><div class="tex display">\frac{dz}{du} = 2u \qquad\text{and}\qquad \frac{du}{dx} = \frac{1}{\sqrt{1 - x^2}}</div></div>
+<p>Multiply, and put <span class="nb"><span class="tex">u = \sin^{-1} x</span></span> back:</p>
+<div class="eq"><div class="tex display">\frac{dz}{dx} = 2\sin^{-1} x\cdot\frac{1}{\sqrt{1 - x^2}} = \frac{2\sin^{-1} x}{\sqrt{1 - x^2}}</div></div>
 </div>
   </details>
 </div>

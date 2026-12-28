@@ -456,7 +456,33 @@ Optimal interface x1 = 1.362650 | n1*sin(t1) = 0.80620091 | n2*sin(t2) = 0.80620
   <div class="prob-body"><p>For <span class="tex">f(x, y, z) = xy^2 - 4x^2 y + z^2,</span> find <span class="nb"><span class="tex">\nabla f(1, -1, 2)</span></span> and the directional derivative <span class="nb"><span class="tex">D_{\mathbf{u}} f(1, -1, 2)</span></span> in the direction of <span class="nb"><span class="tex">\mathbf{v} = \langle 6, 2, 3 \rangle</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\nabla f = \langle y^2 - 8xy,\ 2xy - 4x^2,\ 2z \rangle \implies \nabla f(1, -1, 2) = \langle 9, -6, 4 \rangle.</span> Unit vector <span class="tex">\mathbf{u} = \frac{1}{7}\langle 6, 2, 3 \rangle \implies D_{\mathbf{u}} f = \dfrac{54 - 12 + 12}{7} = \dfrac{54}{7}.</span></p>
+    <div class="sol"><p><strong>The gradient.</strong> Differentiate <span class="nb"><span class="tex">f</span></span> with respect to each variable in turn, treating the other two as constants:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f_x &amp;= y^2 - 8xy \\
+f_y &amp;= 2xy - 4x^2 \\
+f_z &amp;= 2z
+\end{aligned}</div></div>
+<p>Evaluate each one at the point <span class="nb"><span class="tex">(1, -1, 2)</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f_x &amp;= (-1)^2 - 8(1)(-1) = 1 + 8 = 9 \\
+f_y &amp;= 2(1)(-1) - 4(1)^2 = -2 - 4 = -6 \\
+f_z &amp;= 2(2) = 4
+\end{aligned}</div></div>
+<p>So</p>
+<div class="eq"><div class="tex display">\nabla f(1, -1, 2) = \langle 9, -6, 4 \rangle</div></div>
+<p><strong>The directional derivative.</strong> The direction must be given by a unit vector, so divide <span class="nb"><span class="tex">\mathbf{v}</span></span> by its length:</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\vert \mathbf{v} \vert = \sqrt{36 + 4 + 9} = \sqrt{49} = 7 \\[4pt]
+\mathbf{u} = \frac{\mathbf{v}}{\vert \mathbf{v} \vert} = \left\langle \frac{6}{7},\ \frac{2}{7},\ \frac{3}{7} \right\rangle
+\end{gathered}</div></div>
+<p>The directional derivative is the dot product of the gradient with <span class="nb"><span class="tex">\mathbf{u}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+D_{\mathbf{u}} f &amp;= \nabla f\cdot\mathbf{u} \\
+&amp;= \frac{(9)(6) + (-6)(2) + (4)(3)}{7} \\
+&amp;= \frac{54 - 12 + 12}{7} \\
+&amp;= \frac{54}{7}
+\end{aligned}</div></div>
+<p>The value is about <span class="nb"><span class="tex">7.71</span>.</span></p>
 </div>
   </details>
 </div>
@@ -466,7 +492,21 @@ Optimal interface x1 = 1.362650 | n1*sin(t1) = 0.80620091 | n2*sin(t2) = 0.80620
   <div class="prob-body"><p>Find the equation of the tangent plane to the ellipsoid <span class="nb"><span class="tex">x^2 + 2y^2 + 3z^2 = 6</span></span> at <span class="nb"><span class="tex">(1, 1, 1)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\nabla F(1, 1, 1) = \langle 2, 4, 6 \rangle \implies 2(x - 1) + 4(y - 1) + 6(z - 1) = 0 \implies x + 2y + 3z = 6.</span></p>
+    <div class="sol"><p>Write the ellipsoid as a level surface <span class="nb"><span class="tex">F(x, y, z) = 6</span></span> of the function</p>
+<div class="eq"><div class="tex display">F(x, y, z) = x^2 + 2y^2 + 3z^2</div></div>
+<p>The gradient of <span class="nb"><span class="tex">F</span></span> is perpendicular to the level surface at every point, so it serves as the normal vector of the tangent plane.</p>
+<p><em>The gradient.</em></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\nabla F = \langle 2x,\ 4y,\ 6z \rangle \\[4pt]
+\nabla F(1, 1, 1) = \langle 2, 4, 6 \rangle
+\end{gathered}</div></div>
+<p><em>The plane through <span class="nb"><span class="tex">(1, 1, 1)</span></span> with this normal.</em></p>
+<div class="eq"><div class="tex display">2(x - 1) + 4(y - 1) + 6(z - 1) = 0</div></div>
+<p><em>Simplify.</em> Multiply out, then divide by <span class="nb"><span class="tex">2</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+2x + 4y + 6z &amp;= 12 \\
+x + 2y + 3z &amp;= 6
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -476,7 +516,38 @@ Optimal interface x1 = 1.362650 | n1*sin(t1) = 0.80620091 | n2*sin(t2) = 0.80620
   <div class="prob-body"><p>Find and classify all critical points of <span class="nb"><span class="tex">f(x, y) = x^3 + y^3 - 3xy</span></span> using the Hessian determinant <span class="nb"><span class="tex">D = f_{xx}f_{yy} - f_{xy}^2</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">f_x = 3x^2 - 3y = 0,\ f_y = 3y^2 - 3x = 0 \implies (0, 0)</span> and <span class="nb"><span class="tex">(1, 1)</span>.</span> <span class="nb"><span class="tex">D = 36xy - 9</span>:</span> at <span class="nb"><span class="tex">(0,0)</span>,</span> <span class="nb"><span class="tex">D = -9 \lt 0</span></span> (<strong>saddle point</strong>); at <span class="nb"><span class="tex">(1,1)</span>,</span> <span class="nb"><span class="tex">D = 27 \gt 0</span></span> and <span class="nb"><span class="tex">f_{xx} = 6 \gt 0</span></span> (<strong>local minimum</strong>, <span class="nb"><span class="tex">f(1,1) = -1</span>).</span></p>
+    <div class="sol"><p><strong>Find the critical points.</strong> Set both first partial derivatives equal to zero:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f_x = 3x^2 - 3y = 0 &amp;\qquad\Longrightarrow\qquad y = x^2 \\
+f_y = 3y^2 - 3x = 0 &amp;\qquad\Longrightarrow\qquad x = y^2
+\end{aligned}</div></div>
+<p>Substitute <span class="nb"><span class="tex">y = x^2</span></span> into the second equation:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x &amp;= \left(x^2\right)^2 = x^4 \\
+x^4 - x &amp;= 0 \\
+x\left(x^3 - 1\right) &amp;= 0
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">x = 0</span></span> or <span class="nb"><span class="tex">x = 1</span>.</span> Since <span class="nb"><span class="tex">y = x^2</span>,</span> the critical points are</p>
+<div class="eq"><div class="tex display">(0, 0) \qquad\text{and}\qquad (1, 1)</div></div>
+<p><strong>Compute the Hessian determinant.</strong> The second partial derivatives are</p>
+<div class="eq"><div class="tex display">f_{xx} = 6x, \qquad f_{yy} = 6y, \qquad f_{xy} = -3</div></div>
+<p>so</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+D &amp;= f_{xx}\,f_{yy} - f_{xy}^2 \\
+&amp;= (6x)(6y) - (-3)^2 \\
+&amp;= 36xy - 9
+\end{aligned}</div></div>
+<p><strong>Classify each point.</strong></p>
+<p>At <span class="nb"><span class="tex">(0, 0)</span>:</span></p>
+<div class="eq"><div class="tex display">D = 36(0)(0) - 9 = -9 \lt 0</div></div>
+<p>A negative determinant means a <strong>saddle point</strong>.</p>
+<p>At <span class="nb"><span class="tex">(1, 1)</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+D = 36(1)(1) - 9 = 27 \gt 0 \\[4pt]
+f_{xx} = 6 \gt 0
+\end{gathered}</div></div>
+<p>A positive determinant with positive <span class="nb"><span class="tex">f_{xx}</span></span> means a <strong>local minimum</strong>. Its value is</p>
+<div class="eq"><div class="tex display">f(1, 1) = 1 + 1 - 3 = -1</div></div>
 </div>
   </details>
 </div>
@@ -486,7 +557,28 @@ Optimal interface x1 = 1.362650 | n1*sin(t1) = 0.80620091 | n2*sin(t2) = 0.80620
   <div class="prob-body"><p>Use Lagrange Multipliers to maximize <span class="nb"><span class="tex">f(x, y, z) = xyz</span></span> subject to <span class="nb"><span class="tex">x + y + z = 12</span></span> <span class="nb">(<span class="tex">x, y, z \gt 0</span>).</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\nabla f = \lambda\nabla g \implies yz = xz = xy = \lambda \implies x = y = z = 4,</span> giving <span class="nb"><span class="tex">f_{\max} = 64</span>.</span></p>
+    <div class="sol"><p>Write the constraint as <span class="nb"><span class="tex">g(x, y, z) = 12</span></span> with <span class="nb"><span class="tex">g = x + y + z</span>.</span> At a constrained maximum the gradients of <span class="nb"><span class="tex">f</span></span> and <span class="nb"><span class="tex">g</span></span> are parallel:</p>
+<div class="eq"><div class="tex display">\nabla f = \lambda\,\nabla g</div></div>
+<p><em>The gradients.</em></p>
+<div class="eq"><div class="tex display">\nabla f = \langle yz,\ xz,\ xy \rangle \qquad\text{and}\qquad \nabla g = \langle 1, 1, 1 \rangle</div></div>
+<p><em>The equations.</em> Matching components gives three equations, and the constraint is the fourth:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+yz &amp;= \lambda \\
+xz &amp;= \lambda \\
+xy &amp;= \lambda \\
+x + y + z &amp;= 12
+\end{aligned}</div></div>
+<p><em>Compare the first two equations.</em> Both equal <span class="nb"><span class="tex">\lambda</span>,</span> so</p>
+<div class="eq"><div class="tex display">yz = xz \qquad\Longrightarrow\qquad z\,(y - x) = 0</div></div>
+<p>Since <span class="nb"><span class="tex">z \gt 0</span>,</span> this forces <span class="nb"><span class="tex">x = y</span>.</span></p>
+<p><em>Compare the second and third equations.</em></p>
+<div class="eq"><div class="tex display">xz = xy \qquad\Longrightarrow\qquad x\,(z - y) = 0</div></div>
+<p>Since <span class="nb"><span class="tex">x \gt 0</span>,</span> this forces <span class="nb"><span class="tex">y = z</span>.</span></p>
+<p><em>Use the constraint.</em> All three variables are equal, so</p>
+<div class="eq"><div class="tex display">3x = 12 \qquad\Longrightarrow\qquad x = y = z = 4</div></div>
+<p><em>The maximum value.</em></p>
+<div class="eq"><div class="tex display">f(4, 4, 4) = 4\cdot 4\cdot 4 = 64</div></div>
+<p><strong>Why this is a maximum.</strong> On the part of the plane <span class="nb"><span class="tex">x + y + z = 12</span></span> where all three variables are positive, the product <span class="nb"><span class="tex">xyz</span></span> is positive. It falls to <span class="nb"><span class="tex">0</span></span> at the edges, where one of the variables reaches zero. So the single critical point in the interior must be the highest point.</p>
 </div>
   </details>
 </div>

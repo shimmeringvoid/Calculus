@@ -550,7 +550,20 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>div(H) = 
   <div class="prob-body"><p>Compute the line integral <span class="nb"><span class="tex">\displaystyle \int_C \mathbf{F} \cdot d\mathbf{r}</span></span> for <span class="nb"><span class="tex">\mathbf{F} = \langle y, x^2 \rangle</span></span> along <span class="nb"><span class="tex">\mathbf{r}(t) = \langle t, t^2 \rangle</span></span> <span class="nb">(<span class="tex">0 \le t \le 1</span>).</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{r}'(t) = \langle 1, 2t \rangle \implies \int_0^1 \big(t^2(1) + t^2(2t)\big)\,dt = \int_0^1 (t^2 + 2t^3)\,dt = \frac{1}{3} + \frac{1}{2} = \dfrac{5}{6}.</span></p>
+    <div class="sol"><p>A line integral along a parametrized curve becomes an ordinary integral in <span class="nb"><span class="tex">t</span>:</span></p>
+<div class="eq"><div class="tex display">\int_C \mathbf{F}\cdot d\mathbf{r} = \int_a^b \mathbf{F}\big(\mathbf{r}(t)\big)\cdot\mathbf{r}'(t)\,dt</div></div>
+<p><em>The field along the curve.</em> On the curve, <span class="nb"><span class="tex">x = t</span></span> and <span class="nb"><span class="tex">y = t^2</span>,</span> so</p>
+<div class="eq"><div class="tex display">\mathbf{F}\big(\mathbf{r}(t)\big) = \langle y,\ x^2 \rangle = \langle t^2,\ t^2 \rangle</div></div>
+<p><em>The velocity of the curve.</em></p>
+<div class="eq"><div class="tex display">\mathbf{r}'(t) = \langle 1,\ 2t \rangle</div></div>
+<p><em>Their dot product.</em></p>
+<div class="eq"><div class="tex display">\mathbf{F}\cdot\mathbf{r}' = (t^2)(1) + (t^2)(2t) = t^2 + 2t^3</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_0^1 \left(t^2 + 2t^3\right)dt &amp;= \left[\frac{t^3}{3} + \frac{t^4}{2}\right]_0^1 \\
+&amp;= \frac{1}{3} + \frac{1}{2} \\
+&amp;= \frac{5}{6}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -560,7 +573,28 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>div(H) = 
   <div class="prob-body"><p>Show that <span class="tex">\mathbf{F} = \langle 3x^2 + 2y,\ 2x - 4y^3 \rangle</span> is conservative, find a potential function <span class="nb"><span class="tex">\phi(x, y)</span>,</span> and evaluate <span class="nb"><span class="tex">\int_C \mathbf{F}\cdot d\mathbf{r}</span></span> from <span class="nb"><span class="tex">(0, 0)</span></span> to <span class="nb"><span class="tex">(1, 2)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">Q_x = 2 = P_y</span></span> (conservative). Potential <span class="nb"><span class="tex">\phi(x, y) = x^3 + 2xy - y^4</span>.</span> Work <span class="tex">= \phi(1, 2) - \phi(0, 0) = 1 + 4 - 16 = -11.</span></p>
+    <div class="sol"><p>Write the field as <span class="nb"><span class="tex">\mathbf{F} = \langle P, Q \rangle</span></span> with</p>
+<div class="eq"><div class="tex display">P = 3x^2 + 2y \qquad\text{and}\qquad Q = 2x - 4y^3</div></div>
+<p><strong>Show that the field is conservative.</strong> Compare the cross partial derivatives:</p>
+<div class="eq"><div class="tex display">\frac{\partial P}{\partial y} = 2 \qquad\text{and}\qquad \frac{\partial Q}{\partial x} = 2</div></div>
+<p>They are equal, and the field is defined on the whole plane, so <span class="nb"><span class="tex">\mathbf{F}</span></span> is conservative.</p>
+<p><strong>Find a potential function.</strong> A potential <span class="nb"><span class="tex">\phi</span></span> satisfies <span class="nb"><span class="tex">\phi_x = P</span></span> and <span class="nb"><span class="tex">\phi_y = Q</span>.</span></p>
+<p><em>Integrate <span class="nb"><span class="tex">P</span></span> with respect to <span class="nb"><span class="tex">x</span>.</span></em> The constant of integration may depend on <span class="nb"><span class="tex">y</span>:</span></p>
+<div class="eq"><div class="tex display">\phi = \int \left(3x^2 + 2y\right)dx = x^3 + 2xy + g(y)</div></div>
+<p><em>Differentiate with respect to <span class="nb"><span class="tex">y</span></span> and compare with <span class="nb"><span class="tex">Q</span>.</span></em></p>
+<div class="eq"><div class="tex display">\phi_y = 2x + g'(y) = 2x - 4y^3</div></div>
+<p>So <span class="nb"><span class="tex">g'(y) = -4y^3</span>,</span> and therefore <span class="nb"><span class="tex">g(y) = -y^4</span>.</span></p>
+<p><em>The potential.</em></p>
+<div class="eq"><div class="tex display">\phi(x, y) = x^3 + 2xy - y^4</div></div>
+<p><strong>Evaluate the integral.</strong> For a conservative field the line integral depends only on the endpoints:</p>
+<div class="eq"><div class="tex display">\int_C \mathbf{F}\cdot d\mathbf{r} = \phi(1, 2) - \phi(0, 0)</div></div>
+<p>The two values are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\phi(1, 2) &amp;= 1^3 + 2(1)(2) - 2^4 = 1 + 4 - 16 = -11 \\
+\phi(0, 0) &amp;= 0
+\end{aligned}</div></div>
+<p>So</p>
+<div class="eq"><div class="tex display">\int_C \mathbf{F}\cdot d\mathbf{r} = -11</div></div>
 </div>
   </details>
 </div>
@@ -570,7 +604,22 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>div(H) = 
   <div class="prob-body"><p>Use <strong>Green’s Theorem</strong> to evaluate <span class="nb"><span class="tex">\displaystyle \oint_C (y^2\,dx + 3xy\,dy)</span></span> counterclockwise around the boundary of the upper half-disk <span class="nb"><span class="tex">x^2 + y^2 \le 4,\ y \ge 0</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">Q_x - P_y = 3y - 2y = y</span>.</span> In polar coordinates on <span class="nb"><span class="tex">0 \le r \le 2,\ 0 \le \theta \le \pi</span>:</span> <span class="tex">\int_0^\pi\int_0^2 (r\sin\theta)r\,dr\,d\theta = \frac{8}{3}(2) = \dfrac{16}{3}.</span></p>
+    <div class="sol"><p>Green’s Theorem turns the integral around the boundary into a double integral over the region <span class="nb"><span class="tex">D</span></span> inside:</p>
+<div class="eq"><div class="tex display">\oint_C P\,dx + Q\,dy = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA</div></div>
+<p><em>The integrand.</em> Here <span class="nb"><span class="tex">P = y^2</span></span> and <span class="nb"><span class="tex">Q = 3xy</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 3y - 2y = y</div></div>
+<p><em>The region in polar coordinates.</em> The upper half-disk of radius <span class="nb"><span class="tex">2</span></span> is</p>
+<div class="eq"><div class="tex display">0 \le r \le 2, \qquad 0 \le \theta \le \pi</div></div>
+<p>With <span class="nb"><span class="tex">y = r\sin\theta</span></span> and <span class="nb"><span class="tex">dA = r\,dr\,d\theta</span>,</span></p>
+<div class="eq"><div class="tex display">\iint_D y\,dA = \int_0^{\pi}\!\int_0^2 (r\sin\theta)\,r\,dr\,d\theta</div></div>
+<p><em>Separate the two integrals.</em> The limits are constants and the integrand is a product, so</p>
+<div class="eq"><div class="tex display">\iint_D y\,dA = \left(\int_0^2 r^2\,dr\right)\left(\int_0^{\pi} \sin\theta\,d\theta\right)</div></div>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_0^2 r^2\,dr &amp;= \left[\frac{r^3}{3}\right]_0^2 = \frac{8}{3} \\[4pt]
+\int_0^{\pi} \sin\theta\,d\theta &amp;= \Big[-\cos\theta\Big]_0^{\pi} = 2
+\end{aligned}</div></div>
+<p><em>Multiply.</em></p>
+<div class="eq"><div class="tex display">\oint_C \left(y^2\,dx + 3xy\,dy\right) = \frac{8}{3}\cdot 2 = \frac{16}{3}</div></div>
 </div>
   </details>
 </div>
@@ -580,7 +629,21 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>div(H) = 
   <div class="prob-body"><p>Use <strong>Stokes’ Theorem</strong> to evaluate <span class="nb"><span class="tex">\displaystyle \iint_S (\nabla \times \mathbf{F})\cdot d\mathbf{S}</span></span> for <span class="nb"><span class="tex">\mathbf{F} = \langle -y, x, xyz \rangle</span>,</span> where <span class="nb"><span class="tex">S</span></span> is the paraboloid <span class="nb"><span class="tex">z = 4 - x^2 - y^2</span></span> above <span class="nb"><span class="tex">z = 0</span></span> (oriented upward).</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Boundary <span class="nb"><span class="tex">\partial S</span></span> is the circle <span class="nb"><span class="tex">r = 2</span></span> in <span class="nb"><span class="tex">z = 0</span>,</span> <span class="nb"><span class="tex">\mathbf{r}(t) = \langle 2\cos t, 2\sin t, 0 \rangle</span>.</span> By Stokes’ Theorem, <span class="tex">\oint_{\partial S} \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} (4\sin^2 t + 4\cos^2 t)\,dt = 8\pi.</span></p>
+    <div class="sol"><p>Stokes’ Theorem replaces the surface integral of the curl by a line integral around the edge of the surface:</p>
+<div class="eq"><div class="tex display">\iint_S (\nabla \times \mathbf{F})\cdot d\mathbf{S} = \oint_{\partial S} \mathbf{F}\cdot d\mathbf{r}</div></div>
+<p><em>Find the edge.</em> The paraboloid meets the plane <span class="nb"><span class="tex">z = 0</span></span> where <span class="nb"><span class="tex">4 - x^2 - y^2 = 0</span>,</span> which is the circle of radius <span class="nb"><span class="tex">2</span>.</span> With the surface oriented upward, the circle is traversed counterclockwise as seen from above:</p>
+<div class="eq"><div class="tex display">\mathbf{r}(t) = \langle 2\cos t,\ 2\sin t,\ 0 \rangle, \qquad 0 \le t \le 2\pi</div></div>
+<p><em>The field on the edge.</em> There <span class="nb"><span class="tex">z = 0</span>,</span> so the third component <span class="nb"><span class="tex">xyz</span></span> vanishes:</p>
+<div class="eq"><div class="tex display">\mathbf{F}\big(\mathbf{r}(t)\big) = \langle -y,\ x,\ xyz \rangle = \langle -2\sin t,\ 2\cos t,\ 0 \rangle</div></div>
+<p><em>The velocity of the curve.</em></p>
+<div class="eq"><div class="tex display">\mathbf{r}'(t) = \langle -2\sin t,\ 2\cos t,\ 0 \rangle</div></div>
+<p><em>Their dot product.</em></p>
+<div class="eq"><div class="tex display">\mathbf{F}\cdot\mathbf{r}' = 4\sin^2 t + 4\cos^2 t = 4</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\oint_{\partial S} \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} 4\,dt = 8\pi</div></div>
+<p>Therefore</p>
+<div class="eq"><div class="tex display">\iint_S (\nabla \times \mathbf{F})\cdot d\mathbf{S} = 8\pi</div></div>
+<p>The line integral took three short steps. Computing the curl and integrating it over the curved surface directly would have been much longer.</p>
 </div>
   </details>
 </div>
@@ -590,7 +653,20 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>div(H) = 
   <div class="prob-body"><p>Use the <strong>Divergence Theorem</strong> to compute the outward flux of <span class="nb"><span class="tex">\mathbf{F} = \langle 2x, 3y, 4z \rangle</span></span> across the sphere <span class="nb"><span class="tex">x^2 + y^2 + z^2 = 9</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">\nabla \cdot \mathbf{F} = 2 + 3 + 4 = 9</span>.</span> By Gauss’s Divergence Theorem, <span class="tex">\text{Flux} = 9 \cdot \text{Vol}(\text{ball of radius } 3) = 9 \cdot \frac{4}{3}\pi(27) = 324\pi.</span></p>
+    <div class="sol"><p>The Divergence Theorem replaces the flux through a closed surface by a triple integral over the solid <span class="nb"><span class="tex">E</span></span> inside it:</p>
+<div class="eq"><div class="tex display">\iint_S \mathbf{F}\cdot d\mathbf{S} = \iiint_E (\nabla\cdot\mathbf{F})\,dV</div></div>
+<p><em>The divergence.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\nabla\cdot\mathbf{F} &amp;= \frac{\partial}{\partial x}(2x) + \frac{\partial}{\partial y}(3y) + \frac{\partial}{\partial z}(4z) \\
+&amp;= 2 + 3 + 4 \\
+&amp;= 9
+\end{aligned}</div></div>
+<p><em>The triple integral.</em> The divergence is a constant, so it comes outside, and what remains is the volume of the solid:</p>
+<div class="eq"><div class="tex display">\iiint_E 9\,dV = 9\cdot\text{Volume}(E)</div></div>
+<p><em>The volume.</em> The solid is a ball of radius <span class="nb"><span class="tex">3</span>:</span></p>
+<div class="eq"><div class="tex display">\text{Volume}(E) = \frac{4}{3}\,\pi\,(3)^3 = 36\pi</div></div>
+<p><em>The flux.</em></p>
+<div class="eq"><div class="tex display">\iint_S \mathbf{F}\cdot d\mathbf{S} = 9\cdot 36\pi = 324\pi</div></div>
 </div>
   </details>
 </div>

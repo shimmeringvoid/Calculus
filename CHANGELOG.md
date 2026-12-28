@@ -10,10 +10,9 @@ chain of equalities runs down the page with one equality on each row, and a
 sentence between the steps says what is being done and why. Many solutions
 also gained a check of the answer, or a sentence on what the answer means.
 
-No answer has changed. Every step of every solution was recomputed by
-computer algebra.
-
-Calculus I is done: chapters 1 to 6, 97 solutions. Calculus II and III follow.
+This covers all 192 solutions: 97 in Calculus I, 67 in Calculus II and 28 in
+Calculus III. No answer has changed. Every step of every solution was
+recomputed by computer algebra, 589 checks in all.
 
 In the solutions files each solution now starts at a heading of its own,
 `### Exercise 7`, under the same section headings as the exercises, in place
@@ -21,8 +20,8 @@ of one numbered item for each solution. `tools/build_site.py` reads both
 forms.
 
 On a phone, the panel that holds a solution has a little less padding, which
-leaves more room for its formulas. No displayed formula in a Calculus I
-solution needs sideways scrolling on a phone.
+leaves more room for its formulas. None of the 813 displayed formulas in the
+solutions needs sideways scrolling on a phone.
 
 ## A picture for link previews
 

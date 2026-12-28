@@ -294,7 +294,19 @@ assert sp.simplify((int_val - (sp.E - 1/sp.E)/3).rewrite(sp.exp)) == 0</code></p
   <div class="prob-body"><p>Evaluate the iterated double integral <span class="nb"><span class="tex">\displaystyle \int_0^2 \int_0^{x^2} xy\,dy\,dx</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\int_0^2 \left[\frac{1}{2}xy^2\right]_0^{x^2}dx = \frac{1}{2}\int_0^2 x^5\,dx = \left[\frac{x^6}{12}\right]_0^2 = \dfrac{16}{3}.</span></p>
+    <div class="sol"><p>An iterated integral is worked from the inside out.</p>
+<p><em>The inner integral.</em> Integrate with respect to <span class="nb"><span class="tex">y</span>,</span> treating <span class="nb"><span class="tex">x</span></span> as a constant:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_0^{x^2} xy\,dy &amp;= x\left[\frac{y^2}{2}\right]_0^{x^2} \\
+&amp;= x\cdot\frac{\left(x^2\right)^2}{2} \\
+&amp;= \frac{x^5}{2}
+\end{aligned}</div></div>
+<p><em>The outer integral.</em> Integrate the result with respect to <span class="nb"><span class="tex">x</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_0^2 \frac{x^5}{2}\,dx &amp;= \left[\frac{x^6}{12}\right]_0^2 \\
+&amp;= \frac{64}{12} \\
+&amp;= \frac{16}{3}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -304,7 +316,20 @@ assert sp.simplify((int_val - (sp.E - 1/sp.E)/3).rewrite(sp.exp)) == 0</code></p
   <div class="prob-body"><p>Use polar coordinates to evaluate <span class="tex">\displaystyle \iint_{x^2 + y^2 \le 9} e^{-(x^2 + y^2)}\,dA.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\int_0^{2\pi}\int_0^3 e^{-r^2} r\,dr\,d\theta = 2\pi\left[-\frac{1}{2}e^{-r^2}\right]_0^3 = \pi(1 - e^{-9}).</span></p>
+    <div class="sol"><p><em>Convert to polar coordinates.</em> The region is the disk of radius <span class="nb"><span class="tex">3</span>,</span> and</p>
+<div class="eq"><div class="tex display">x^2 + y^2 = r^2 \qquad\text{and}\qquad dA = r\,dr\,d\theta</div></div>
+<p>So</p>
+<div class="eq"><div class="tex display">\iint_{x^2 + y^2 \le 9} e^{-(x^2 + y^2)}\,dA = \int_0^{2\pi}\!\int_0^3 e^{-r^2}\,r\,dr\,d\theta</div></div>
+<p>The extra factor of <span class="nb"><span class="tex">r</span></span> is exactly what makes the integral possible.</p>
+<p><em>The inner integral.</em> Substitute <span class="nb"><span class="tex">u = r^2</span>,</span> so that <span class="nb"><span class="tex">du = 2r\,dr</span>.</span> An antiderivative of <span class="nb"><span class="tex">e^{-r^2}\,r</span></span> is <span class="nb"><span class="tex">-\frac{1}{2}e^{-r^2}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_0^3 e^{-r^2}\,r\,dr &amp;= \left[-\frac{1}{2}\,e^{-r^2}\right]_0^3 \\
+&amp;= -\frac{1}{2}\,e^{-9} + \frac{1}{2} \\
+&amp;= \frac{1 - e^{-9}}{2}
+\end{aligned}</div></div>
+<p><em>The outer integral.</em> The result does not depend on <span class="nb"><span class="tex">\theta</span>,</span> so integrating over <span class="nb"><span class="tex">\theta</span></span> multiplies it by <span class="nb"><span class="tex">2\pi</span>:</span></p>
+<div class="eq"><div class="tex display">2\pi\cdot\frac{1 - e^{-9}}{2} = \pi\left(1 - e^{-9}\right)</div></div>
+<p>The value is about <span class="nb"><span class="tex">3.1412</span>,</span> just short of <span class="nb"><span class="tex">\pi</span>.</span></p>
 </div>
   </details>
 </div>
@@ -314,7 +339,20 @@ assert sp.simplify((int_val - (sp.E - 1/sp.E)/3).rewrite(sp.exp)) == 0</code></p
   <div class="prob-body"><p>Use cylindrical coordinates to find the volume inside the cylinder <span class="nb"><span class="tex">r = 2</span>,</span> above <span class="nb"><span class="tex">z = 0</span>,</span> and below the paraboloid <span class="nb"><span class="tex">z = 4 - r^2</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\int_0^{2\pi}\int_0^2 (4 - r^2)r\,dr\,d\theta = 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 8\pi.</span></p>
+    <div class="sol"><p><em>Describe the solid in cylindrical coordinates.</em></p>
+<div class="eq"><div class="tex display">0 \le \theta \le 2\pi, \qquad 0 \le r \le 2, \qquad 0 \le z \le 4 - r^2</div></div>
+<p><em>Set up the volume.</em> The volume element is <span class="nb"><span class="tex">dV = r\,dz\,dr\,d\theta</span>:</span></p>
+<div class="eq"><div class="tex display">V = \int_0^{2\pi}\!\int_0^2\!\int_0^{4 - r^2} r\,dz\,dr\,d\theta</div></div>
+<p><em>Integrate with respect to <span class="nb"><span class="tex">z</span>.</span></em> The integrand does not depend on <span class="nb"><span class="tex">z</span>,</span> so this multiplies it by the height <span class="nb"><span class="tex">4 - r^2</span>:</span></p>
+<div class="eq"><div class="tex display">\int_0^{4 - r^2} r\,dz = r\left(4 - r^2\right) = 4r - r^3</div></div>
+<p><em>Integrate with respect to <span class="nb"><span class="tex">r</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_0^2 \left(4r - r^3\right)dr &amp;= \left[2r^2 - \frac{r^4}{4}\right]_0^2 \\
+&amp;= 8 - 4 \\
+&amp;= 4
+\end{aligned}</div></div>
+<p><em>Integrate with respect to <span class="nb"><span class="tex">\theta</span>.</span></em></p>
+<div class="eq"><div class="tex display">V = \int_0^{2\pi} 4\,d\theta = 8\pi</div></div>
 </div>
   </details>
 </div>
@@ -324,7 +362,24 @@ assert sp.simplify((int_val - (sp.E - 1/sp.E)/3).rewrite(sp.exp)) == 0</code></p
   <div class="prob-body"><p>Use spherical coordinates to find the volume of the solid “ice-cream cone” bounded by <span class="nb"><span class="tex">\rho \le 2</span></span> and <span class="nb"><span class="tex">0 \le \phi \le \dfrac{\pi}{4}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\int_0^{2\pi}\int_0^{\pi/4}\int_0^2 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi\left(1 - \frac{\sqrt{2}}{2}\right)\left(\frac{8}{3}\right) = \dfrac{8\pi}{3}\left(2 - \sqrt{2}\right).</span></p>
+    <div class="sol"><p><em>Describe the solid in spherical coordinates.</em></p>
+<div class="eq"><div class="tex display">0 \le \rho \le 2, \qquad 0 \le \phi \le \frac{\pi}{4}, \qquad 0 \le \theta \le 2\pi</div></div>
+<p><em>Set up the volume.</em> The volume element is <span class="nb"><span class="tex">dV = \rho^2\sin\phi\;d\rho\,d\phi\,d\theta</span>:</span></p>
+<div class="eq"><div class="tex display">V = \int_0^{2\pi}\!\int_0^{\pi/4}\!\int_0^2 \rho^2\sin\phi\;d\rho\,d\phi\,d\theta</div></div>
+<p>The limits are all constants and the integrand is a product of a function of <span class="nb"><span class="tex">\rho</span></span> and a function of <span class="nb"><span class="tex">\phi</span>.</span> So the triple integral is a product of three single integrals.</p>
+<p><em>The <span class="nb"><span class="tex">\rho</span></span> integral.</em></p>
+<div class="eq"><div class="tex display">\int_0^2 \rho^2\,d\rho = \left[\frac{\rho^3}{3}\right]_0^2 = \frac{8}{3}</div></div>
+<p><em>The <span class="nb"><span class="tex">\phi</span></span> integral.</em></p>
+<div class="eq"><div class="tex display">\int_0^{\pi/4} \sin\phi\,d\phi = \Big[-\cos\phi\Big]_0^{\pi/4} = 1 - \frac{\sqrt{2}}{2}</div></div>
+<p><em>The <span class="nb"><span class="tex">\theta</span></span> integral.</em></p>
+<div class="eq"><div class="tex display">\int_0^{2\pi} d\theta = 2\pi</div></div>
+<p><em>Multiply.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+V &amp;= \frac{8}{3}\cdot\left(1 - \frac{\sqrt{2}}{2}\right)\cdot 2\pi \\
+&amp;= \frac{16\pi}{3}\left(1 - \frac{\sqrt{2}}{2}\right) \\
+&amp;= \frac{8\pi}{3}\left(2 - \sqrt{2}\right)
+\end{aligned}</div></div>
+<p>The volume is about <span class="nb"><span class="tex">4.907</span>.</span></p>
 </div>
   </details>
 </div>
@@ -334,7 +389,22 @@ assert sp.simplify((int_val - (sp.E - 1/sp.E)/3).rewrite(sp.exp)) == 0</code></p
   <div class="prob-body"><p>Compute the Jacobian <span class="nb"><span class="tex">\left|\dfrac{\partial(x, y)}{\partial(u, v)}\right|</span></span> for the linear transformation <span class="nb"><span class="tex">x = 2u + v,\ y = u - 3v</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><div class="eq"><div class="tex display">\left|\det\begin{pmatrix} 2 &amp; 1 \\ 1 &amp; -3 \end{pmatrix}\right| = |-6 - 1| = 7</div></div>
+    <div class="sol"><p>The Jacobian is the determinant of the matrix of first partial derivatives:</p>
+<div class="eq"><div class="tex display">\frac{\partial(x, y)}{\partial(u, v)} =
+\begin{vmatrix}
+\dfrac{\partial x}{\partial u} &amp; \dfrac{\partial x}{\partial v} \\[10pt]
+\dfrac{\partial y}{\partial u} &amp; \dfrac{\partial y}{\partial v}
+\end{vmatrix}</div></div>
+<p><em>The four partial derivatives.</em> From <span class="nb"><span class="tex">x = 2u + v</span></span> and <span class="nb"><span class="tex">y = u - 3v</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\frac{\partial x}{\partial u} &amp;= 2 &amp; \frac{\partial x}{\partial v} &amp;= 1 \\[4pt]
+\frac{\partial y}{\partial u} &amp;= 1 &amp; \frac{\partial y}{\partial v} &amp;= -3
+\end{aligned}</div></div>
+<p><em>The determinant.</em></p>
+<div class="eq"><div class="tex display">\begin{vmatrix} 2 &amp; 1 \\ 1 &amp; -3 \end{vmatrix} = (2)(-3) - (1)(1) = -7</div></div>
+<p><em>Its absolute value.</em></p>
+<div class="eq"><div class="tex display">\left\vert \frac{\partial(x, y)}{\partial(u, v)} \right\vert = \vert -7 \vert = 7</div></div>
+<p>The transformation multiplies every area by <span class="nb"><span class="tex">7</span>.</span> The negative sign of the determinant means it also reverses orientation.</p>
 </div>
   </details>
 </div>

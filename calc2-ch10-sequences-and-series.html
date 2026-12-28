@@ -697,7 +697,19 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
 </ul>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">a_n = \left(-\dfrac{1}{3}\right)^n</span>,</span> (b) <span class="nb"><span class="tex">a_n = \dfrac{n + 1}{n + 2}</span>.</span></p>
+    <div class="sol"><p><strong>(a)</strong> Look at how each term comes from the one before it:</p>
+<div class="eq"><div class="tex display">1 \;\longrightarrow\; -\frac{1}{3} \;\longrightarrow\; \frac{1}{9} \;\longrightarrow\; -\frac{1}{27}</div></div>
+<p>Each step multiplies by <span class="nb"><span class="tex">-\dfrac{1}{3}</span>.</span> Starting from <span class="nb"><span class="tex">a_0 = 1</span>,</span> after <span class="nb"><span class="tex">n</span></span> steps the term is</p>
+<div class="eq"><div class="tex display">a_n = \left(-\frac{1}{3}\right)^n</div></div>
+<p><strong>Check.</strong> <span class="nb"><span class="tex">a_0 = 1</span>,</span> <span class="nb"><span class="tex">a_1 = -\dfrac{1}{3}</span>,</span> <span class="nb"><span class="tex">a_2 = \dfrac{1}{9}</span>,</span> <span class="nb"><span class="tex">a_3 = -\dfrac{1}{27}</span>.</span></p>
+<p><strong>(b)</strong> Look at the numerators and the denominators separately:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\text{numerators:} &amp;\quad 1,\ 2,\ 3,\ 4,\ \ldots \\
+\text{denominators:} &amp;\quad 2,\ 3,\ 4,\ 5,\ \ldots
+\end{aligned}</div></div>
+<p>With <span class="nb"><span class="tex">n</span></span> starting at <span class="nb"><span class="tex">0</span>,</span> the numerator is <span class="nb"><span class="tex">n + 1</span></span> and the denominator is <span class="nb"><span class="tex">n + 2</span>:</span></p>
+<div class="eq"><div class="tex display">a_n = \frac{n + 1}{n + 2}</div></div>
+<p><strong>Check.</strong> <span class="nb"><span class="tex">a_0 = \dfrac{1}{2}</span>,</span> <span class="nb"><span class="tex">a_1 = \dfrac{2}{3}</span>,</span> <span class="nb"><span class="tex">a_2 = \dfrac{3}{4}</span>,</span> <span class="nb"><span class="tex">a_3 = \dfrac{4}{5}</span>.</span></p>
 </div>
   </details>
 </div>
@@ -707,7 +719,14 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><p>Evaluate: (a) <span class="nb"><span class="tex">\displaystyle \lim_{n\to\infty}\frac{6n + 5}{3n - 3}</span>,</span> (b) <span class="nb"><span class="tex">\displaystyle \lim_{n\to\infty}\frac{5n^2 + 9n + 1}{n^2 + 3n - 2}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">2</span>,</span> (b) <span class="nb"><span class="tex">5</span>.</span></p>
+    <div class="sol"><p><strong>(a)</strong> Divide the numerator and the denominator by <span class="nb"><span class="tex">n</span>,</span> the highest power of <span class="nb"><span class="tex">n</span></span> in the denominator:</p>
+<div class="eq"><div class="tex display">\frac{6n + 5}{3n - 3} = \frac{6 + \dfrac{5}{n}}{3 - \dfrac{3}{n}}</div></div>
+<p>As <span class="nb"><span class="tex">n \to \infty</span>,</span> both <span class="nb"><span class="tex">\dfrac{5}{n}</span></span> and <span class="nb"><span class="tex">\dfrac{3}{n}</span></span> tend to <span class="nb"><span class="tex">0</span>:</span></p>
+<div class="eq"><div class="tex display">\lim_{n \to \infty} \frac{6n + 5}{3n - 3} = \frac{6 + 0}{3 - 0} = 2</div></div>
+<p><strong>(b)</strong> Divide the numerator and the denominator by <span class="nb"><span class="tex">n^2</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{5n^2 + 9n + 1}{n^2 + 3n - 2} = \frac{5 + \dfrac{9}{n} + \dfrac{1}{n^2}}{1 + \dfrac{3}{n} - \dfrac{2}{n^2}}</div></div>
+<p>Every term with <span class="nb"><span class="tex">n</span></span> in its denominator tends to <span class="nb"><span class="tex">0</span>:</span></p>
+<div class="eq"><div class="tex display">\lim_{n \to \infty} \frac{5n^2 + 9n + 1}{n^2 + 3n - 2} = \frac{5 + 0 + 0}{1 + 0 - 0} = 5</div></div>
 </div>
   </details>
 </div>
@@ -717,7 +736,12 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><p>Suppose <span class="nb"><span class="tex">\lim_{n\to\infty} a_n = 5</span></span> and <span class="nb"><span class="tex">\lim_{n\to\infty} b_n = 2</span>.</span> Find <span class="nb"><span class="tex">\displaystyle \lim_{n\to\infty} \frac{a_n^2 - 3b_n^2}{2a_n + b_n}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{5^2 - 3(2^2)}{2(5) + 2} = \dfrac{25 - 12}{12} = \dfrac{13}{12}.</span></p>
+    <div class="sol"><p>The limit laws allow the limit to be taken piece by piece. That is legitimate here because the denominator has a nonzero limit:</p>
+<div class="eq"><div class="tex display">\lim_{n \to \infty}\,(2a_n + b_n) = 2(5) + 2 = 12</div></div>
+<p>The numerator tends to</p>
+<div class="eq"><div class="tex display">\lim_{n \to \infty}\left(a_n^2 - 3b_n^2\right) = 5^2 - 3\left(2^2\right) = 25 - 12 = 13</div></div>
+<p>Therefore</p>
+<div class="eq"><div class="tex display">\lim_{n \to \infty} \frac{a_n^2 - 3b_n^2}{2a_n + b_n} = \frac{13}{12}</div></div>
 </div>
   </details>
 </div>
@@ -732,7 +756,12 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><p>Find the exact sum: (a) <span class="nb"><span class="tex">\displaystyle \sum_{n=0}^\infty \frac{100}{3^n}</span>,</span> (b) <span class="nb"><span class="tex">\displaystyle \sum_{n=0}^\infty (-1)^n \frac{9^n}{10^n}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">\dfrac{100}{1 - 1/3} = 150</span>.</span> (b) <span class="nb"><span class="tex">\dfrac{1}{1 - (-9/10)} = \dfrac{10}{19}</span>.</span></p>
+    <div class="sol"><p>A geometric series with first term <span class="nb"><span class="tex">a</span></span> and ratio <span class="nb"><span class="tex">r</span></span> converges when <span class="nb"><span class="tex">\vert r \vert \lt 1</span>,</span> and then</p>
+<div class="eq"><div class="tex display">\sum_{n=0}^{\infty} a\,r^n = \frac{a}{1 - r}</div></div>
+<p><strong>(a)</strong> Write the series as <span class="nb"><span class="tex">\displaystyle\sum_{n=0}^{\infty} 100\left(\frac{1}{3}\right)^n</span>.</span> Here <span class="nb"><span class="tex">a = 100</span></span> and <span class="nb"><span class="tex">r = \dfrac{1}{3}</span>:</span></p>
+<div class="eq"><div class="tex display">\sum_{n=0}^{\infty} \frac{100}{3^n} = \frac{100}{1 - \frac{1}{3}} = \frac{100}{2/3} = 150</div></div>
+<p><strong>(b)</strong> Write the series as <span class="nb"><span class="tex">\displaystyle\sum_{n=0}^{\infty} \left(-\frac{9}{10}\right)^n</span>.</span> Here <span class="nb"><span class="tex">a = 1</span></span> and <span class="nb"><span class="tex">r = -\dfrac{9}{10}</span>,</span> and <span class="nb"><span class="tex">\vert r \vert \lt 1</span>:</span></p>
+<div class="eq"><div class="tex display">\sum_{n=0}^{\infty} (-1)^n\,\frac{9^n}{10^n} = \frac{1}{1 - \left(-\frac{9}{10}\right)} = \frac{1}{19/10} = \frac{10}{19}</div></div>
 </div>
   </details>
 </div>
@@ -742,7 +771,16 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><p>Convert <span class="nb"><span class="tex">0.\overline{17}</span></span> to a reduced fraction using a geometric series.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">0.\overline{17} = \dfrac{17}{100}\sum_{k=0}^\infty\left(\dfrac{1}{100}\right)^k = \dfrac{17}{100}\cdot\dfrac{100}{99} = \dfrac{17}{99}.</span></p>
+    <div class="sol"><p><em>Write the decimal as a series.</em> Each block of two digits is worth one hundredth of the block before it:</p>
+<div class="eq"><div class="tex display">0.\overline{17} = \frac{17}{100} + \frac{17}{100^2} + \frac{17}{100^3} + \cdots</div></div>
+<p>This is a geometric series with first term <span class="nb"><span class="tex">a = \dfrac{17}{100}</span></span> and ratio <span class="nb"><span class="tex">r = \dfrac{1}{100}</span>.</span></p>
+<p><em>Sum it.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+0.\overline{17} &amp;= \frac{\frac{17}{100}}{1 - \frac{1}{100}} \\[4pt]
+&amp;= \frac{17}{100}\cdot\frac{100}{99} \\[4pt]
+&amp;= \frac{17}{99}
+\end{aligned}</div></div>
+<p>The fraction is already reduced, because <span class="nb"><span class="tex">17</span></span> is prime and does not divide <span class="nb"><span class="tex">99</span>.</span></p>
 </div>
   </details>
 </div>
@@ -752,7 +790,12 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><p>A ball travels <span class="nb"><span class="tex">\frac{5}{7}\text{ m}</span></span> on its first bounce and <span class="nb"><span class="tex">\frac{5}{7}</span></span> of the previous distance on each successive bounce. Find the total distance after infinitely many bounces.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">D = \dfrac{5/7}{1 - 5/7} = \dfrac{5}{2} = 2.5\text{ meters}.</span></p>
+    <div class="sol"><p><em>Write the distances as a series.</em> Each bounce covers <span class="nb"><span class="tex">\dfrac{5}{7}</span></span> of the distance before it:</p>
+<div class="eq"><div class="tex display">D = \frac{5}{7} + \left(\frac{5}{7}\right)^2 + \left(\frac{5}{7}\right)^3 + \cdots</div></div>
+<p>This is a geometric series with first term <span class="nb"><span class="tex">a = \dfrac{5}{7}</span></span> and ratio <span class="nb"><span class="tex">r = \dfrac{5}{7}</span>.</span></p>
+<p><em>Sum it.</em></p>
+<div class="eq"><div class="tex display">D = \frac{\frac{5}{7}}{1 - \frac{5}{7}} = \frac{5/7}{2/7} = \frac{5}{2}</div></div>
+<p>The ball travels <span class="nb"><span class="tex">2.5</span></span> meters in all.</p>
 </div>
   </details>
 </div>
@@ -762,7 +805,10 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><p>Suppose <span class="nb"><span class="tex">\sum_{k=0}^\infty a_k = 17</span></span> and <span class="nb"><span class="tex">\sum_{k=0}^\infty b_k = -5</span>.</span> Find <span class="nb"><span class="tex">\sum_{k=0}^\infty (2a_k + 3b_k)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">2(17) + 3(-5) = 34 - 15 = 19.</span></p>
+    <div class="sol"><p>Convergent series can be added term by term, and constant factors come outside the sum:</p>
+<div class="eq"><div class="tex display">\sum_{k=0}^{\infty} (2a_k + 3b_k) = 2\sum_{k=0}^{\infty} a_k + 3\sum_{k=0}^{\infty} b_k</div></div>
+<p>Substitute the two known sums:</p>
+<div class="eq"><div class="tex display">2(17) + 3(-5) = 34 - 15 = 19</div></div>
 </div>
   </details>
 </div>
@@ -779,7 +825,11 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><div class="eq"><div class="tex display">\sum_{n=0}^\infty \frac{3}{e^n + n^6 + 2n}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><strong>Converges</strong> by Comparison Test: <span class="nb"><span class="tex">\dfrac{3}{e^n + n^6 + 2n} \le \dfrac{3}{e^n}</span>,</span> and <span class="nb"><span class="tex">\sum \frac{3}{e^n} = \frac{3e}{e - 1} \lt \infty</span>.</span></p>
+    <div class="sol"><p><em>Find a simpler series to compare with.</em> The exponential <span class="nb"><span class="tex">e^n</span></span> dominates the denominator. Dropping the other two terms makes the denominator smaller and the fraction larger:</p>
+<div class="eq"><div class="tex display">0 \lt \frac{3}{e^n + n^6 + 2n} \le \frac{3}{e^n}</div></div>
+<p><em>The comparison series converges.</em> It is geometric, with ratio <span class="nb"><span class="tex">\dfrac{1}{e} \lt 1</span>:</span></p>
+<div class="eq"><div class="tex display">\sum_{n=0}^{\infty} \frac{3}{e^n} = \frac{3}{1 - \frac{1}{e}} = \frac{3e}{e - 1}</div></div>
+<p><em>Conclusion.</em> By the Comparison Test, the given series <strong>converges</strong>. Its terms are all positive, so the convergence is absolute.</p>
 </div>
   </details>
 </div>
@@ -789,7 +839,17 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><div class="eq"><div class="tex display">\sum_{n=1}^\infty \frac{n^3 + \pi n + 1}{n^4 + 3n^2 + 8}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><strong>Diverges</strong> by Comparison Test: terms behave like <span class="nb"><span class="tex">\frac{n^3}{n^4} = \frac{1}{n}</span></span> (the divergent harmonic series).</p>
+    <div class="sol"><p><em>Decide what to expect.</em> For large <span class="nb"><span class="tex">n</span></span> the highest powers dominate, and the terms behave like</p>
+<div class="eq"><div class="tex display">\frac{n^3}{n^4} = \frac{1}{n}</div></div>
+<p>That suggests comparing with the harmonic series, which diverges.</p>
+<p><em>Make the comparison precise.</em> For <span class="nb"><span class="tex">n \ge 1</span>,</span> bound the numerator from below and the denominator from above:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+n^3 + \pi n + 1 &amp;\ge n^3 \\[4pt]
+n^4 + 3n^2 + 8 &amp;\le n^4 + 3n^4 + 8n^4 = 12n^4
+\end{aligned}</div></div>
+<p>A smaller numerator over a larger denominator gives a smaller fraction, so</p>
+<div class="eq"><div class="tex display">\frac{n^3 + \pi n + 1}{n^4 + 3n^2 + 8} \ge \frac{n^3}{12n^4} = \frac{1}{12n}</div></div>
+<p><em>Conclusion.</em> The series <span class="nb"><span class="tex">\displaystyle\sum \frac{1}{12n}</span></span> is a constant multiple of the harmonic series, so it diverges. The given series has larger terms, so by the Comparison Test it <strong>diverges</strong> too.</p>
 </div>
   </details>
 </div>
@@ -799,7 +859,13 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><div class="eq"><div class="tex display">\sum_{n=1}^\infty \frac{(-1)^n}{n + 2}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><strong>Converges conditionally</strong> (converges by Alternating Series Test since <span class="nb"><span class="tex">\frac{1}{n+2} \downarrow 0</span>,</span> but <span class="nb"><span class="tex">\sum \frac{1}{n+2}</span></span> diverges by comparison to the harmonic series).</p>
+    <div class="sol"><p><em>Test for convergence.</em> The series alternates in sign, and the sizes of its terms are</p>
+<div class="eq"><div class="tex display">b_n = \frac{1}{n + 2}</div></div>
+<p>These decrease, and they tend to <span class="nb"><span class="tex">0</span>.</span> By the Alternating Series Test, the series converges.</p>
+<p><em>Test for absolute convergence.</em> Remove the signs:</p>
+<div class="eq"><div class="tex display">\sum_{n=1}^{\infty} \frac{1}{n + 2} = \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \cdots</div></div>
+<p>This is the harmonic series with its first two terms missing. Removing finitely many terms does not change whether a series converges, so this series diverges.</p>
+<p><em>Conclusion.</em> The series converges, but not absolutely. It <strong>converges conditionally</strong>.</p>
 </div>
   </details>
 </div>
@@ -814,9 +880,23 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><p>Find the radius and interval of convergence: (a) <span class="nb"><span class="tex">\displaystyle \sum_{n=0}^\infty \frac{(x - 4)^n}{8^n}</span>,</span> (b) <span class="nb"><span class="tex">\displaystyle \sum_{n=0}^\infty \frac{(x + e)^n}{\pi^n}</span>,</span> (c) <span class="nb"><span class="tex">\displaystyle \sum_{n=0}^\infty \frac{x^{2n}}{n!}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) Geometric: <span class="tex">|x - 4| \lt 8 \implies R = 8,\ I = (-4, 12).</span><br/>
-(b) Geometric: <span class="tex">|x + e| \lt \pi \implies R = \pi,\ I = (-\pi - e,\ \pi - e).</span><br/>
-(c) Ratio Test limit <span class="tex">\lim_{n\to\infty}\frac{x^2}{n+1} = 0 \lt 1 \implies R = \infty,\ I = (-\infty, \infty).</span></p>
+    <div class="sol"><p><strong>(a)</strong> The series is geometric:</p>
+<div class="eq"><div class="tex display">\sum_{n=0}^{\infty} \frac{(x - 4)^n}{8^n} = \sum_{n=0}^{\infty} \left(\frac{x - 4}{8}\right)^n</div></div>
+<p>A geometric series converges exactly when its ratio is less than <span class="nb"><span class="tex">1</span></span> in absolute value:</p>
+<div class="eq"><div class="tex display">\left\vert \frac{x - 4}{8} \right\vert \lt 1 \qquad\Longrightarrow\qquad \vert x - 4 \vert \lt 8</div></div>
+<p>So the radius of convergence is <span class="nb"><span class="tex">R = 8</span>.</span> The inequality says <span class="nb"><span class="tex">-8 \lt x - 4 \lt 8</span>,</span> that is,</p>
+<div class="eq"><div class="tex display">-4 \lt x \lt 12</div></div>
+<p>At each endpoint the ratio is <span class="nb"><span class="tex">\pm 1</span></span> and the series diverges. The interval of convergence is <span class="nb"><span class="tex">(-4, 12)</span>.</span></p>
+<p><strong>(b)</strong> This series is geometric too, with ratio <span class="nb"><span class="tex">\dfrac{x + e}{\pi}</span>:</span></p>
+<div class="eq"><div class="tex display">\left\vert \frac{x + e}{\pi} \right\vert \lt 1 \qquad\Longrightarrow\qquad \vert x + e \vert \lt \pi</div></div>
+<p>So <span class="nb"><span class="tex">R = \pi</span>.</span> The inequality says <span class="nb"><span class="tex">-\pi \lt x + e \lt \pi</span>,</span> that is,</p>
+<div class="eq"><div class="tex display">-\pi - e \lt x \lt \pi - e</div></div>
+<p>Again the series diverges at both endpoints. The interval of convergence is <span class="nb"><span class="tex">(-\pi - e,\ \pi - e)</span>.</span></p>
+<p><strong>(c)</strong> This series is not geometric, so use the Ratio Test. With <span class="nb"><span class="tex">a_n = \dfrac{x^{2n}}{n!}</span>,</span></p>
+<div class="eq"><div class="tex display">\left\vert \frac{a_{n+1}}{a_n} \right\vert = \frac{x^{2n+2}}{(n + 1)!}\cdot\frac{n!}{x^{2n}} = \frac{x^2}{n + 1}</div></div>
+<p>For any fixed <span class="nb"><span class="tex">x</span></span> this tends to <span class="nb"><span class="tex">0</span></span> as <span class="nb"><span class="tex">n \to \infty</span>:</span></p>
+<div class="eq"><div class="tex display">\lim_{n \to \infty} \frac{x^2}{n + 1} = 0 \lt 1</div></div>
+<p>The series converges for every <span class="nb"><span class="tex">x</span>.</span> So <span class="nb"><span class="tex">R = \infty</span>,</span> and the interval of convergence is <span class="nb"><span class="tex">(-\infty, \infty)</span>.</span></p>
 </div>
   </details>
 </div>
@@ -831,7 +911,23 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><p>Find the best-fit quadratic <span class="nb"><span class="tex">T_2(x)</span></span> at <span class="nb"><span class="tex">x = 0</span></span> for both <span class="nb"><span class="tex">g(x) = \cosh x</span></span> and <span class="nb"><span class="tex">h(x) = \sqrt{1 + x^2}</span>.</span> What do you notice?</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Both yield <span class="nb"><span class="tex">T_2(x) = 1 + \dfrac{x^2}{2}</span>!</span> The catenary <span class="nb"><span class="tex">y = \cosh x</span></span> and the hyperbola <span class="nb"><span class="tex">y = \sqrt{1 + x^2}</span></span> share the exact same best-fit parabola at <span class="nb"><span class="tex">(0, 1)</span>.</span></p>
+    <div class="sol"><p>The best-fit quadratic at <span class="nb"><span class="tex">x = 0</span></span> is</p>
+<div class="eq"><div class="tex display">T_2(x) = f(0) + f'(0)\,x + \frac{f''(0)}{2}\,x^2</div></div>
+<p><em>For <span class="nb"><span class="tex">g(x) = \cosh x</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+g(x) &amp;= \cosh x &amp; g(0) &amp;= 1 \\
+g'(x) &amp;= \sinh x &amp; g'(0) &amp;= 0 \\
+g''(x) &amp;= \cosh x &amp; g''(0) &amp;= 1
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">T_2(x) = 1 + 0\cdot x + \frac{1}{2}\,x^2 = 1 + \frac{x^2}{2}</div></div>
+<p><em>For <span class="nb"><span class="tex">h(x) = \sqrt{1 + x^2}</span>.</span></em> The first derivative comes from the Chain Rule, and the second from the Quotient Rule:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+h(x) &amp;= \sqrt{1 + x^2} &amp; h(0) &amp;= 1 \\
+h'(x) &amp;= \frac{x}{\sqrt{1 + x^2}} &amp; h'(0) &amp;= 0 \\
+h''(x) &amp;= \frac{1}{\left(1 + x^2\right)^{3/2}} &amp; h''(0) &amp;= 1
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">T_2(x) = 1 + \frac{x^2}{2}</div></div>
+<p><em>What to notice.</em> The two quadratics are identical. The catenary <span class="nb"><span class="tex">y = \cosh x</span></span> and the hyperbola <span class="nb"><span class="tex">y = \sqrt{1 + x^2}</span></span> are different curves, but they share the same best-fit parabola at the point <span class="nb"><span class="tex">(0, 1)</span>.</span> Near that point the two curves are almost indistinguishable.</p>
 </div>
   </details>
 </div>
@@ -841,7 +937,22 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><p>Find <span class="nb"><span class="tex">T_2(x)</span></span> for <span class="nb"><span class="tex">F(x) = \dfrac{1}{x^2 - 2x + 2}</span></span> centered at <span class="nb"><span class="tex">x = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">F(1) = 1,\ F'(1) = 0,\ F''(1) = -2 \implies T_2(x) = 1 - (x - 1)^2.</span></p>
+    <div class="sol"><p>The best-fit quadratic centered at <span class="nb"><span class="tex">x = 1</span></span> is</p>
+<div class="eq"><div class="tex display">T_2(x) = F(1) + F'(1)\,(x - 1) + \frac{F''(1)}{2}\,(x - 1)^2</div></div>
+<p><em>The value.</em></p>
+<div class="eq"><div class="tex display">F(1) = \frac{1}{1 - 2 + 2} = 1</div></div>
+<p><em>The first derivative.</em> Write <span class="nb"><span class="tex">F(x) = \left(x^2 - 2x + 2\right)^{-1}</span></span> and use the Chain Rule:</p>
+<div class="eq"><div class="tex display">F'(x) = -\frac{2x - 2}{\left(x^2 - 2x + 2\right)^2}</div></div>
+<p>At <span class="nb"><span class="tex">x = 1</span></span> the numerator is zero, so <span class="nb"><span class="tex">F'(1) = 0</span>.</span></p>
+<p><em>The second derivative.</em> Apply the Product Rule to <span class="tex">F'(x) = -(2x - 2)\left(x^2 - 2x + 2\right)^{-2}\colon </span></p>
+<div class="eq"><div class="tex display">F''(x) = -\frac{2}{\left(x^2 - 2x + 2\right)^2} + \frac{2\,(2x - 2)^2}{\left(x^2 - 2x + 2\right)^3}</div></div>
+<p>At <span class="nb"><span class="tex">x = 1</span></span> the second term vanishes and the first is <span class="nb"><span class="tex">-2</span>,</span> so <span class="nb"><span class="tex">F''(1) = -2</span>.</span></p>
+<p><em>The polynomial.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+T_2(x) &amp;= 1 + 0\cdot(x - 1) + \frac{-2}{2}\,(x - 1)^2 \\
+&amp;= 1 - (x - 1)^2
+\end{aligned}</div></div>
+<p><strong>Check.</strong> Completing the square gives <span class="nb"><span class="tex">F(x) = \dfrac{1}{1 + (x - 1)^2}</span>.</span> With <span class="nb"><span class="tex">u = (x - 1)^2</span></span> this is <span class="nb"><span class="tex">\dfrac{1}{1 + u}</span>,</span> which begins <span class="nb"><span class="tex">1 - u</span>,</span> the same answer.</p>
 </div>
   </details>
 </div>
@@ -851,7 +962,25 @@ assert abs(approx_5 - 5651/7560) &lt; 1e-12 and err_bound &lt; 0.001</code></pre
   <div class="prob-body"><p>Find the best-fit cubic <span class="nb"><span class="tex">T_3(x)</span></span> for <span class="nb"><span class="tex">T(x) = \tan x</span></span> at <span class="nb"><span class="tex">x = 0</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">T(0) = 0,\ T'(0) = 1,\ T''(0) = 0,\ T'''(0) = 2 \implies T_3(x) = x + \dfrac{x^3}{3}.</span></p>
+    <div class="sol"><p>The best-fit cubic at <span class="nb"><span class="tex">x = 0</span></span> is</p>
+<div class="eq"><div class="tex display">T_3(x) = T(0) + T'(0)\,x + \frac{T''(0)}{2!}\,x^2 + \frac{T'''(0)}{3!}\,x^3</div></div>
+<p><em>The derivatives.</em> Each one uses <span class="nb"><span class="tex">\dfrac{d}{dx}\tan x = \sec^2 x</span></span> and <span class="nb"><span class="tex">\dfrac{d}{dx}\sec x = \sec x\tan x</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+T(x) &amp;= \tan x \\
+T'(x) &amp;= \sec^2 x \\
+T''(x) &amp;= 2\sec^2 x\,\tan x \\
+T'''(x) &amp;= 4\sec^2 x\,\tan^2 x + 2\sec^4 x
+\end{aligned}</div></div>
+<p><em>Their values at</em> <span class="nb"><span class="tex">x = 0</span>,</span> where <span class="nb"><span class="tex">\tan 0 = 0</span></span> and <span class="nb"><span class="tex">\sec 0 = 1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+T(0) &amp;= 0, \qquad T'(0) \\
+&amp;= 1, \qquad T''(0) \\
+&amp;= 0, \qquad T'''(0) \\
+&amp;= 2
+\end{aligned}</div></div>
+<p><em>The polynomial.</em></p>
+<div class="eq"><div class="tex display">T_3(x) = 0 + 1\cdot x + \frac{0}{2}\,x^2 + \frac{2}{6}\,x^3 = x + \frac{x^3}{3}</div></div>
+<p>Only odd powers appear, as they must: the tangent is an odd function.</p>
 </div>
   </details>
 </div>

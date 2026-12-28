@@ -533,8 +533,28 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Exact Sur
   <div class="prob-body"><p>Parametrize: (a) <span class="tex">(x - 3)^2 + (y + 4)^2 = 12^2,</span> (b) <span class="nb"><span class="tex">\dfrac{(x + 3)^2}{25} + \dfrac{(y - 4)^2}{4} = 1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="tex">x = 3 + 12\cos t,\ y = -4 + 12\sin t.</span><br/>
-(b) <span class="nb"><span class="tex">x = -3 + 5\cos t,\ y = 4 + 2\sin t</span>.</span></p>
+    <div class="sol"><p><strong>(a)</strong> The equation describes a circle with center <span class="nb"><span class="tex">(3, -4)</span></span> and radius <span class="nb"><span class="tex">12</span>.</span></p>
+<p>A circle of radius <span class="nb"><span class="tex">r</span></span> centered at the origin is traced by <span class="nb"><span class="tex">x = r\cos t</span>,</span> <span class="nb"><span class="tex">y = r\sin t</span>.</span> Shift it to the new center by adding the center’s coordinates:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x &amp;= 3 + 12\cos t \\
+y &amp;= -4 + 12\sin t
+\end{aligned}
+\qquad 0 \le t \le 2\pi</div></div>
+<p><strong>Check.</strong> Substituting into the left side of the equation,</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(x - 3)^2 + (y + 4)^2 &amp;= 144\cos^2 t + 144\sin^2 t \\
+&amp;= 144 \\
+&amp;= 12^2
+\end{aligned}</div></div>
+<p><strong>(b)</strong> The equation describes an ellipse with center <span class="nb"><span class="tex">(-3, 4)</span>.</span> Its semi-axes are <span class="nb"><span class="tex">\sqrt{25} = 5</span></span> in the <span class="nb"><span class="tex">x</span></span>-direction and <span class="nb"><span class="tex">\sqrt{4} = 2</span></span> in the <span class="nb"><span class="tex">y</span></span>-direction.</p>
+<p>Stretch the cosine by <span class="nb"><span class="tex">5</span></span> and the sine by <span class="nb"><span class="tex">2</span>,</span> then shift to the center:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x &amp;= -3 + 5\cos t \\
+y &amp;= 4 + 2\sin t
+\end{aligned}
+\qquad 0 \le t \le 2\pi</div></div>
+<p><strong>Check.</strong></p>
+<div class="eq"><div class="tex display">\frac{(x + 3)^2}{25} + \frac{(y - 4)^2}{4} = \frac{25\cos^2 t}{25} + \frac{4\sin^2 t}{4} = 1</div></div>
 </div>
   </details>
 </div>
@@ -555,18 +575,38 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Exact Sur
 </ul>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>At <span class="nb"><span class="tex">t = \ln 2</span>:</span> <span class="nb"><span class="tex">\cosh(\ln 2) = \frac{5}{4},\ \sinh(\ln 2) = \frac{3}{4}</span>,</span> so <span class="tex">\dot{x} = \frac{3}{4},\ \dot{y} = \frac{5}{4},\ \ddot{x} = \frac{5}{4},\ \ddot{y} = \frac{3}{4}.</span></p>
-<ul class="parts">
-<li>
-<p>(a) Slope <span class="nb"><span class="tex">\dfrac{dy}{dx} = \dfrac{5/4}{3/4} = \dfrac{5}{3}</span>;</span> tangent line: <span class="nb"><span class="tex">y - \frac{3}{4} = \frac{5}{3}\left(x - \frac{5}{4}\right)</span>.</span></p>
-</li>
-<li>
-<p>(b) Speed <span class="tex">\sqrt{(3/4)^2 + (5/4)^2} = \dfrac{\sqrt{34}}{4}.</span></p>
-</li>
-<li>
-<p>(c) <span class="tex">\kappa = \dfrac{|(3/4)(3/4) - (5/4)(5/4)|}{(\sqrt{34}/4)^3} = \dfrac{1}{(34\sqrt{34})/64} = \dfrac{32}{17\sqrt{34}}.</span></p>
-</li>
-</ul>
+    <div class="sol"><p>All three parts need the values of the hyperbolic functions at <span class="nb"><span class="tex">t = \ln 2</span>.</span> There <span class="nb"><span class="tex">e^t = 2</span></span> and <span class="nb"><span class="tex">e^{-t} = \frac{1}{2}</span>,</span> so</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\cosh(\ln 2) &amp;= \frac{2 + \frac{1}{2}}{2} = \frac{5}{4} \\[4pt]
+\sinh(\ln 2) &amp;= \frac{2 - \frac{1}{2}}{2} = \frac{3}{4}
+\end{aligned}</div></div>
+<p>The derivatives with respect to <span class="nb"><span class="tex">t</span>,</span> written with dots, are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\dot{x} &amp;= \sinh t &amp; \dot{y} &amp;= \cosh t \\
+\ddot{x} &amp;= \cosh t &amp; \ddot{y} &amp;= \sinh t
+\end{aligned}</div></div>
+<p>At <span class="nb"><span class="tex">t = \ln 2</span></span> these are</p>
+<div class="eq"><div class="tex display">\dot{x} = \frac{3}{4}, \qquad \dot{y} = \frac{5}{4}, \qquad \ddot{x} = \frac{5}{4}, \qquad \ddot{y} = \frac{3}{4}</div></div>
+<p><strong>(a) Slope and tangent line.</strong> The slope of a parametric curve is</p>
+<div class="eq"><div class="tex display">\frac{dy}{dx} = \frac{\dot{y}}{\dot{x}} = \frac{5/4}{3/4} = \frac{5}{3}</div></div>
+<p>The point on the curve is <span class="nb"><span class="tex">(x, y) = \left(\frac{5}{4}, \frac{3}{4}\right)</span>,</span> so the tangent line is</p>
+<div class="eq"><div class="tex display">y - \frac{3}{4} = \frac{5}{3}\left(x - \frac{5}{4}\right)</div></div>
+<p>In slope-intercept form,</p>
+<div class="eq"><div class="tex display">y = \frac{5}{3}\,x - \frac{25}{12} + \frac{9}{12} = \frac{5}{3}\,x - \frac{4}{3}</div></div>
+<p><strong>(b) Speed.</strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\frac{ds}{dt} &amp;= \sqrt{\dot{x}^2 + \dot{y}^2} \\
+&amp;= \sqrt{\frac{9}{16} + \frac{25}{16}} \\
+&amp;= \sqrt{\frac{34}{16}} = \frac{\sqrt{34}}{4}
+\end{aligned}</div></div>
+<p>The speed is about <span class="nb"><span class="tex">1.458</span>.</span></p>
+<p><strong>(c) Curvature.</strong> The numerator of the curvature formula is</p>
+<div class="eq"><div class="tex display">\left\vert \dot{x}\ddot{y} - \dot{y}\ddot{x} \right\vert = \left\vert \frac{3}{4}\cdot\frac{3}{4} - \frac{5}{4}\cdot\frac{5}{4} \right\vert = \left\vert \frac{9 - 25}{16} \right\vert = 1</div></div>
+<p>The denominator is the cube of the speed found in part (b):</p>
+<div class="eq"><div class="tex display">\left(\dot{x}^2 + \dot{y}^2\right)^{3/2} = \left(\frac{\sqrt{34}}{4}\right)^3 = \frac{34\sqrt{34}}{64}</div></div>
+<p>Dividing,</p>
+<div class="eq"><div class="tex display">\kappa = \frac{1}{\,34\sqrt{34}/64\,} = \frac{64}{34\sqrt{34}} = \frac{32}{17\sqrt{34}}</div></div>
+<p>The curvature is about <span class="nb"><span class="tex">0.323</span>.</span></p>
 </div>
   </details>
 </div>
@@ -583,7 +623,26 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Exact Sur
   <div class="prob-body"><p><span class="nb"><span class="tex">y = 4x\sqrt{x}</span></span> for <span class="nb"><span class="tex">0 \le x \le 8</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">y' = 6\sqrt{x} \implies L = \int_0^8 \sqrt{1 + 36x}\,dx = \left[\frac{1}{54}(1 + 36x)^{3/2}\right]_0^8 = \dfrac{17^3 - 1}{54} = \dfrac{2456}{27}.</span></p>
+    <div class="sol"><p>The arc length of <span class="nb"><span class="tex">y = f(x)</span></span> from <span class="nb"><span class="tex">x = a</span></span> to <span class="nb"><span class="tex">x = b</span></span> is</p>
+<div class="eq"><div class="tex display">L = \int_a^b \sqrt{1 + (y')^2}\;dx</div></div>
+<p><em>The derivative.</em> Write the function as a power, <span class="nb"><span class="tex">y = 4x^{3/2}</span>:</span></p>
+<div class="eq"><div class="tex display">y' = 4\cdot\frac{3}{2}\,x^{1/2} = 6\sqrt{x}</div></div>
+<p><em>The integrand.</em></p>
+<div class="eq"><div class="tex display">1 + (y')^2 = 1 + 36x</div></div>
+<p><em>The integral.</em></p>
+<div class="eq"><div class="tex display">L = \int_0^8 \sqrt{1 + 36x}\;dx</div></div>
+<p><em>Find an antiderivative.</em> Because of the inner function <span class="nb"><span class="tex">1 + 36x</span>,</span> divide by <span class="nb"><span class="tex">36</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int (1 + 36x)^{1/2}\,dx &amp;= \frac{1}{36}\cdot\frac{2}{3}\,(1 + 36x)^{3/2} \\
+&amp;= \frac{1}{54}\,(1 + 36x)^{3/2}
+\end{aligned}</div></div>
+<p><em>Evaluate.</em> At <span class="nb"><span class="tex">x = 8</span></span> the inner function is <span class="nb"><span class="tex">289 = 17^2</span>,</span> and at <span class="nb"><span class="tex">x = 0</span></span> it is <span class="nb"><span class="tex">1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+L &amp;= \frac{1}{54}\left(289^{3/2} - 1^{3/2}\right) \\
+&amp;= \frac{17^3 - 1}{54} \\
+&amp;= \frac{4912}{54} = \frac{2456}{27}
+\end{aligned}</div></div>
+<p>The length is about <span class="nb"><span class="tex">90.96</span>.</span></p>
 </div>
   </details>
 </div>
@@ -593,7 +652,24 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Exact Sur
   <div class="prob-body"><p><span class="nb"><span class="tex">y = (2x - 3)^{3/2}</span></span> for <span class="nb"><span class="tex">\dfrac{13}{9} \le x \le \dfrac{3}{2}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">y' = 3\sqrt{2x - 3} \implies L = \int_{13/9}^{3/2} \sqrt{18x - 26}\,dx = \dfrac{1}{27}.</span></p>
+    <div class="sol"><p><em>The derivative.</em> By the Chain Rule,</p>
+<div class="eq"><div class="tex display">y' = \frac{3}{2}\,(2x - 3)^{1/2}\cdot 2 = 3\sqrt{2x - 3}</div></div>
+<p><em>The integrand.</em></p>
+<div class="eq"><div class="tex display">1 + (y')^2 = 1 + 9\,(2x - 3) = 18x - 26</div></div>
+<p><em>The integral.</em></p>
+<div class="eq"><div class="tex display">L = \int_{13/9}^{3/2} \sqrt{18x - 26}\;dx</div></div>
+<p><em>Find an antiderivative.</em> Because of the inner function <span class="nb"><span class="tex">18x - 26</span>,</span> divide by <span class="nb"><span class="tex">18</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int (18x - 26)^{1/2}\,dx &amp;= \frac{1}{18}\cdot\frac{2}{3}\,(18x - 26)^{3/2} \\
+&amp;= \frac{1}{27}\,(18x - 26)^{3/2}
+\end{aligned}</div></div>
+<p><em>Evaluate.</em> The inner function takes simple values at the two limits:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\text{at } x = \tfrac{3}{2}: &amp;\qquad 18\cdot\tfrac{3}{2} - 26 = 1 \\
+\text{at } x = \tfrac{13}{9}: &amp;\qquad 18\cdot\tfrac{13}{9} - 26 = 0
+\end{aligned}</div></div>
+<p>Therefore</p>
+<div class="eq"><div class="tex display">L = \frac{1}{27}\left(1^{3/2} - 0^{3/2}\right) = \frac{1}{27}</div></div>
 </div>
   </details>
 </div>
@@ -603,7 +679,29 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Exact Sur
   <div class="prob-body"><p><span class="nb"><span class="tex">y = \dfrac{x(x - 4)}{2}</span></span> for <span class="nb"><span class="tex">1 \le x \le 3</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">y' = x - 2 \implies L = 2\int_0^1 \sqrt{1 + u^2}\,du = \sqrt{2} + \ln(1 + \sqrt{2}).</span></p>
+    <div class="sol"><p><em>The derivative.</em> Multiply out first: <span class="nb"><span class="tex">y = \frac{1}{2}x^2 - 2x</span>,</span> so</p>
+<div class="eq"><div class="tex display">y' = x - 2</div></div>
+<p><em>The integral.</em></p>
+<div class="eq"><div class="tex display">L = \int_1^3 \sqrt{1 + (x - 2)^2}\;dx</div></div>
+<p><em>Shift the variable.</em> Let <span class="nb"><span class="tex">u = x - 2</span>,</span> so <span class="nb"><span class="tex">du = dx</span>,</span> and the limits become <span class="nb"><span class="tex">u = -1</span></span> and <span class="nb"><span class="tex">u = 1</span>:</span></p>
+<div class="eq"><div class="tex display">L = \int_{-1}^{1} \sqrt{1 + u^2}\;du = 2\int_0^1 \sqrt{1 + u^2}\;du</div></div>
+<p>The last step uses the fact that the integrand is an even function.</p>
+<p><em>A hyperbolic substitution.</em> Let <span class="nb"><span class="tex">u = \sinh\theta</span>.</span> Then <span class="nb"><span class="tex">du = \cosh\theta\,d\theta</span>,</span> and the identity <span class="nb"><span class="tex">1 + \sinh^2\theta = \cosh^2\theta</span></span> removes the root:</p>
+<div class="eq"><div class="tex display">\int \sqrt{1 + u^2}\;du = \int \cosh^2\theta\;d\theta</div></div>
+<p><em>Integrate.</em> Use <span class="nb"><span class="tex">\cosh^2\theta = \dfrac{1 + \cosh 2\theta}{2}</span></span> and then <span class="nb"><span class="tex">\sinh 2\theta = 2\sinh\theta\cosh\theta</span>:</span></p>
+<div class="eq"><div class="tex display">\int \cosh^2\theta\;d\theta = \frac{\theta}{2} + \frac{\sinh 2\theta}{4} = \frac{\theta + \sinh\theta\cosh\theta}{2}</div></div>
+<p><em>Return to <span class="nb"><span class="tex">u</span>.</span></em> Here <span class="nb"><span class="tex">\sinh\theta = u</span>,</span> <span class="nb"><span class="tex">\cosh\theta = \sqrt{1 + u^2}</span></span> and <span class="nb"><span class="tex">\theta = \sinh^{-1} u</span>:</span></p>
+<div class="eq"><div class="tex display">\int \sqrt{1 + u^2}\;du = \frac{1}{2}\left(\sinh^{-1} u + u\sqrt{1 + u^2}\right) + C</div></div>
+<p><em>Evaluate from <span class="nb"><span class="tex">0</span></span> to <span class="nb"><span class="tex">1</span>.</span></em> At <span class="nb"><span class="tex">u = 0</span></span> both terms vanish. At <span class="nb"><span class="tex">u = 1</span>,</span></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\sinh^{-1}(1) = \ln\!\left(1 + \sqrt{2}\right) \\[4pt]
+1\cdot\sqrt{1 + 1} = \sqrt{2}
+\end{gathered}</div></div>
+<p>So</p>
+<div class="eq"><div class="tex display">\int_0^1 \sqrt{1 + u^2}\;du = \frac{1}{2}\left(\ln\!\left(1 + \sqrt{2}\right) + \sqrt{2}\right)</div></div>
+<p><em>Double it.</em></p>
+<div class="eq"><div class="tex display">L = \sqrt{2} + \ln\!\left(1 + \sqrt{2}\right)</div></div>
+<p>The length is about <span class="nb"><span class="tex">2.296</span>.</span></p>
 </div>
   </details>
 </div>
@@ -613,7 +711,19 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Exact Sur
   <div class="prob-body"><p><span class="nb"><span class="tex">y = 2\cosh(x/2)</span></span> for <span class="nb"><span class="tex">0 \le x \le 2</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">y' = \sinh(x/2) \implies \sqrt{1 + \sinh^2(x/2)} = \cosh(x/2) \implies L = \int_0^2 \cosh(x/2)\,dx = 2\sinh(1).</span></p>
+    <div class="sol"><p><em>The derivative.</em> By the Chain Rule, the factor <span class="nb"><span class="tex">\frac{1}{2}</span></span> from the inner function cancels the <span class="nb"><span class="tex">2</span></span> in front:</p>
+<div class="eq"><div class="tex display">y' = 2\sinh\!\left(\frac{x}{2}\right)\cdot\frac{1}{2} = \sinh\!\left(\frac{x}{2}\right)</div></div>
+<p><em>The integrand.</em> The identity <span class="nb"><span class="tex">1 + \sinh^2 u = \cosh^2 u</span></span> makes the expression under the root a perfect square:</p>
+<div class="eq"><div class="tex display">\sqrt{1 + \sinh^2\!\left(\frac{x}{2}\right)} = \sqrt{\cosh^2\!\left(\frac{x}{2}\right)} = \cosh\!\left(\frac{x}{2}\right)</div></div>
+<p>No absolute value is needed, because the hyperbolic cosine is always positive.</p>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+L &amp;= \int_0^2 \cosh\!\left(\frac{x}{2}\right)dx \\
+&amp;= \left[2\sinh\!\left(\frac{x}{2}\right)\right]_0^2 \\
+&amp;= 2\sinh(1) - 2\sinh(0) \\
+&amp;= 2\sinh(1)
+\end{aligned}</div></div>
+<p>The length is about <span class="nb"><span class="tex">2.350</span>.</span></p>
 </div>
   </details>
 </div>
@@ -630,7 +740,23 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Exact Sur
   <div class="prob-body"><p><span class="nb"><span class="tex">f(x) = 2x - 1</span></span> on <span class="nb"><span class="tex">[1, 3]</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">ds = \sqrt{5}\,dx \implies S = 2\pi\sqrt{5}\int_1^3 (2x - 1)\,dx = 12\pi\sqrt{5}.</span></p>
+    <div class="sol"><p>The area of the surface made by revolving <span class="nb"><span class="tex">y = f(x)</span></span> about the <span class="nb"><span class="tex">x</span></span>-axis is</p>
+<div class="eq"><div class="tex display">S = \int_a^b 2\pi\,f(x)\,\sqrt{1 + f'(x)^2}\;dx</div></div>
+<p><em>The arc length factor.</em> Here <span class="nb"><span class="tex">f'(x) = 2</span>,</span> so</p>
+<div class="eq"><div class="tex display">\sqrt{1 + f'(x)^2} = \sqrt{1 + 4} = \sqrt{5}</div></div>
+<p><em>The integral.</em> The constant <span class="nb"><span class="tex">\sqrt{5}</span></span> comes outside:</p>
+<div class="eq"><div class="tex display">S = 2\pi\sqrt{5}\int_1^3 (2x - 1)\,dx</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_1^3 (2x - 1)\,dx &amp;= \Big[x^2 - x\Big]_1^3 \\
+&amp;= (9 - 3) - (1 - 1) \\
+&amp;= 6
+\end{aligned}</div></div>
+<p><em>The area.</em></p>
+<div class="eq"><div class="tex display">S = 2\pi\sqrt{5}\cdot 6 = 12\pi\sqrt{5}</div></div>
+<p>The area is about <span class="nb"><span class="tex">84.30</span>.</span></p>
+<p><strong>Check by geometry.</strong> The surface is a frustum of a cone, with end radii <span class="nb"><span class="tex">f(1) = 1</span></span> and <span class="nb"><span class="tex">f(3) = 5</span>.</span> Its slant length is the length of the segment from <span class="nb"><span class="tex">(1, 1)</span></span> to <span class="nb"><span class="tex">(3, 5)</span>,</span> which is <span class="nb"><span class="tex">\sqrt{2^2 + 4^2} = 2\sqrt{5}</span>.</span> The area of a frustum is <span class="nb"><span class="tex">\pi</span></span> times the sum of the radii times the slant length:</p>
+<div class="eq"><div class="tex display">\pi\,(1 + 5)\cdot 2\sqrt{5} = 12\pi\sqrt{5}</div></div>
 </div>
   </details>
 </div>
@@ -640,7 +766,20 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Exact Sur
   <div class="prob-body"><p><span class="nb"><span class="tex">f(x) = 3 - \dfrac{x}{2}</span></span> on <span class="nb"><span class="tex">[0, 4]</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">ds = \frac{\sqrt{5}}{2}\,dx \implies S = \pi\sqrt{5}\int_0^4 \left(3 - \frac{x}{2}\right)dx = 8\pi\sqrt{5}.</span></p>
+    <div class="sol"><p><em>The arc length factor.</em> Here <span class="nb"><span class="tex">f'(x) = -\dfrac{1}{2}</span>,</span> so</p>
+<div class="eq"><div class="tex display">\sqrt{1 + f'(x)^2} = \sqrt{1 + \frac{1}{4}} = \frac{\sqrt{5}}{2}</div></div>
+<p><em>The integral.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+S &amp;= \int_0^4 2\pi\left(3 - \frac{x}{2}\right)\frac{\sqrt{5}}{2}\;dx \\
+&amp;= \pi\sqrt{5}\int_0^4 \left(3 - \frac{x}{2}\right)dx
+\end{aligned}</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\int_0^4 \left(3 - \frac{x}{2}\right)dx = \left[3x - \frac{x^2}{4}\right]_0^4 = 12 - 4 = 8</div></div>
+<p><em>The area.</em></p>
+<div class="eq"><div class="tex display">S = 8\pi\sqrt{5}</div></div>
+<p>The area is about <span class="nb"><span class="tex">56.20</span>.</span></p>
+<p><strong>Check by geometry.</strong> The surface is a frustum with end radii <span class="nb"><span class="tex">f(0) = 3</span></span> and <span class="nb"><span class="tex">f(4) = 1</span></span> and slant length <span class="nb"><span class="tex">\sqrt{4^2 + 2^2} = 2\sqrt{5}</span>:</span></p>
+<div class="eq"><div class="tex display">\pi\,(3 + 1)\cdot 2\sqrt{5} = 8\pi\sqrt{5}</div></div>
 </div>
   </details>
 </div>
@@ -650,7 +789,25 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Exact Sur
   <div class="prob-body"><p><span class="nb"><span class="tex">f(x) = \sqrt{2x}</span></span> on <span class="nb"><span class="tex">[1, 2]</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">y' = \frac{1}{\sqrt{2x}} \implies S = 2\pi\int_1^2 \sqrt{2x + 1}\,dx = \dfrac{2\pi}{3}\left(5\sqrt{5} - 3\sqrt{3}\right).</span></p>
+    <div class="sol"><p><em>The derivative.</em> Write <span class="nb"><span class="tex">f(x) = (2x)^{1/2}</span>:</span></p>
+<div class="eq"><div class="tex display">f'(x) = \frac{1}{2}\,(2x)^{-1/2}\cdot 2 = \frac{1}{\sqrt{2x}}</div></div>
+<p><em>The arc length factor.</em></p>
+<div class="eq"><div class="tex display">\sqrt{1 + f'(x)^2} = \sqrt{1 + \frac{1}{2x}} = \sqrt{\frac{2x + 1}{2x}}</div></div>
+<p><em>Multiply by <span class="nb"><span class="tex">f(x)</span>.</span></em> The factor <span class="nb"><span class="tex">\sqrt{2x}</span></span> cancels the denominator under the root:</p>
+<div class="eq"><div class="tex display">f(x)\,\sqrt{1 + f'(x)^2} = \sqrt{2x}\cdot\sqrt{\frac{2x + 1}{2x}} = \sqrt{2x + 1}</div></div>
+<p><em>The integral.</em></p>
+<div class="eq"><div class="tex display">S = 2\pi\int_1^2 \sqrt{2x + 1}\;dx</div></div>
+<p><em>Find an antiderivative.</em> Because of the inner function <span class="nb"><span class="tex">2x + 1</span>,</span> divide by <span class="nb"><span class="tex">2</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int (2x + 1)^{1/2}\,dx &amp;= \frac{1}{2}\cdot\frac{2}{3}\,(2x + 1)^{3/2} \\
+&amp;= \frac{1}{3}\,(2x + 1)^{3/2}
+\end{aligned}</div></div>
+<p><em>Evaluate.</em> The inner function is <span class="nb"><span class="tex">5</span></span> at <span class="nb"><span class="tex">x = 2</span></span> and <span class="nb"><span class="tex">3</span></span> at <span class="nb"><span class="tex">x = 1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+S &amp;= 2\pi\cdot\frac{1}{3}\left(5^{3/2} - 3^{3/2}\right) \\
+&amp;= \frac{2\pi}{3}\left(5\sqrt{5} - 3\sqrt{3}\right)
+\end{aligned}</div></div>
+<p>The area is about <span class="nb"><span class="tex">12.53</span>.</span></p>
 </div>
   </details>
 </div>
@@ -665,7 +822,19 @@ fig.show()</code></pre><div class="out"><span class="lbl">Output</span>Exact Sur
   <div class="prob-body"><p>For <span class="nb"><span class="tex">\displaystyle \int_0^1 e^{-x^2}\,dx</span>,</span> given <span class="nb"><span class="tex">|f''(x)| \le 2</span></span> on <span class="nb"><span class="tex">[0, 1]</span>,</span> find the minimum <span class="nb"><span class="tex">n</span></span> needed so the Trapezoidal Rule error <span class="tex">|E_T| \le \dfrac{K_2(b - a)^3}{12n^2} \lt 10^{-4}.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{2(1)^3}{12n^2} \lt 10^{-4} \implies n^2 \gt \dfrac{10^4}{6} \approx 1666.7 \implies n \ge 41.</span></p>
+    <div class="sol"><p><em>Substitute the known quantities into the error bound.</em> Here <span class="nb"><span class="tex">K_2 = 2</span></span> and <span class="nb"><span class="tex">b - a = 1</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{K_2\,(b - a)^3}{12n^2} = \frac{2\cdot 1^3}{12n^2} = \frac{1}{6n^2}</div></div>
+<p><em>Require the bound to be below <span class="nb"><span class="tex">10^{-4}</span>.</span></em></p>
+<div class="eq"><div class="tex display">\frac{1}{6n^2} \lt \frac{1}{10^4}</div></div>
+<p><em>Solve for <span class="nb"><span class="tex">n</span>.</span></em> Take reciprocals of both sides, which reverses the inequality:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+6n^2 &amp;\gt 10^4 \\
+n^2 &amp;\gt \frac{10^4}{6} \approx 1666.7 \\
+n &amp;\gt \sqrt{1666.7} \approx 40.8
+\end{aligned}</div></div>
+<p><em>Round up.</em> The number of subintervals must be a whole number, so the smallest that works is</p>
+<div class="eq"><div class="tex display">n = 41</div></div>
+<p><strong>Check.</strong> With <span class="nb"><span class="tex">n = 40</span></span> the bound is <span class="nb"><span class="tex">\dfrac{1}{9600} \approx 1.04\times 10^{-4}</span>,</span> which is too large. With <span class="nb"><span class="tex">n = 41</span></span> it is <span class="nb"><span class="tex">\dfrac{1}{10086} \approx 0.99\times 10^{-4}</span>,</span> which is small enough.</p>
 </div>
   </details>
 </div>

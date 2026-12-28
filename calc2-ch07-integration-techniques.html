@@ -770,7 +770,26 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_0^1 x e^{2x}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Tabular integration gives <span class="tex">\left[\left(\frac{x}{2} - \frac{1}{4}\right)e^{2x}\right]_0^1 = \frac{1}{4}e^2 - \left(-\frac{1}{4}\right) = \dfrac{e^2 + 1}{4}.</span></p>
+    <div class="sol"><p>Integration by parts says</p>
+<div class="eq"><div class="tex display">\int u\,dv = uv - \int v\,du</div></div>
+<p><em>Choose the parts.</em> Differentiating <span class="nb"><span class="tex">x</span></span> makes it simpler, so let</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+u &amp;= x &amp; dv &amp;= e^{2x}\,dx \\
+du &amp;= dx &amp; v &amp;= \tfrac{1}{2}e^{2x}
+\end{aligned}</div></div>
+<p><em>Apply the formula.</em></p>
+<div class="eq"><div class="tex display">\int_0^1 x e^{2x}\,dx = \left[\frac{x}{2}\,e^{2x}\right]_0^1 - \frac{1}{2}\int_0^1 e^{2x}\,dx</div></div>
+<p><em>The first piece.</em></p>
+<div class="eq"><div class="tex display">\left[\frac{x}{2}\,e^{2x}\right]_0^1 = \frac{e^2}{2} - 0 = \frac{e^2}{2}</div></div>
+<p><em>The second piece.</em></p>
+<div class="eq"><div class="tex display">\frac{1}{2}\int_0^1 e^{2x}\,dx = \frac{1}{2}\left[\frac{e^{2x}}{2}\right]_0^1 = \frac{e^2 - 1}{4}</div></div>
+<p><em>Subtract.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_0^1 x e^{2x}\,dx &amp;= \frac{e^2}{2} - \frac{e^2 - 1}{4} \\
+&amp;= \frac{2e^2 - e^2 + 1}{4} \\
+&amp;= \frac{e^2 + 1}{4}
+\end{aligned}</div></div>
+<p>The value is about <span class="nb"><span class="tex">2.097</span>.</span></p>
 </div>
   </details>
 </div>
@@ -780,7 +799,41 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int x^2 \cos x\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Tabular integration: <span class="nb"><span class="tex">x^2\sin x + 2x\cos x - 2\sin x + C</span>.</span></p>
+    <div class="sol"><p>The integrand is a polynomial times a function that is easy to integrate again and again, so tabular integration applies. Differentiate <span class="nb"><span class="tex">x^2</span></span> down to <span class="nb"><span class="tex">0</span></span> in one column, integrate <span class="nb"><span class="tex">\cos x</span></span> the same number of times in the other, and attach alternating signs.</p>
+<div class="tablewrap"><table class="zoo">
+<thead>
+<tr>
+<th style="text-align:center">Sign</th>
+<th style="text-align:center">Derivatives of <span class="nb"><span class="tex">x^2</span></span></th>
+<th style="text-align:center">Integrals of <span class="nb"><span class="tex">\cos x</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><span class="nb"><span class="tex">+</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">x^2</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">\sin x</span></span></td>
+</tr>
+<tr>
+<td style="text-align:center"><span class="nb"><span class="tex">-</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">2x</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">-\cos x</span></span></td>
+</tr>
+<tr>
+<td style="text-align:center"><span class="nb"><span class="tex">+</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">2</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">-\sin x</span></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row contributes its sign times its two entries:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;+\,x^2\,(\sin x) \\
+&amp;-\,2x\,(-\cos x) \\
+&amp;+\,2\,(-\sin x)
+\end{aligned}</div></div>
+<p>Adding the three products,</p>
+<div class="eq"><div class="tex display">\int x^2\cos x\,dx = x^2\sin x + 2x\cos x - 2\sin x + C</div></div>
 </div>
   </details>
 </div>
@@ -790,7 +843,42 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int x^3 e^x\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Tabular integration: <span class="tex">(x^3 - 3x^2 + 6x - 6)e^x + C.</span></p>
+    <div class="sol"><p>Use tabular integration again. Differentiate <span class="nb"><span class="tex">x^3</span></span> down to <span class="nb"><span class="tex">0</span>,</span> and integrate <span class="nb"><span class="tex">e^x</span>,</span> which stays <span class="nb"><span class="tex">e^x</span></span> every time.</p>
+<div class="tablewrap"><table class="zoo">
+<thead>
+<tr>
+<th style="text-align:center">Sign</th>
+<th style="text-align:center">Derivatives of <span class="nb"><span class="tex">x^3</span></span></th>
+<th style="text-align:center">Integrals of <span class="nb"><span class="tex">e^x</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><span class="nb"><span class="tex">+</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">x^3</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">e^x</span></span></td>
+</tr>
+<tr>
+<td style="text-align:center"><span class="nb"><span class="tex">-</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">3x^2</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">e^x</span></span></td>
+</tr>
+<tr>
+<td style="text-align:center"><span class="nb"><span class="tex">+</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">6x</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">e^x</span></span></td>
+</tr>
+<tr>
+<td style="text-align:center"><span class="nb"><span class="tex">-</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">6</span></span></td>
+<td style="text-align:center"><span class="nb"><span class="tex">e^x</span></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row contributes its sign times its two entries:</p>
+<div class="eq"><div class="tex display">x^3 e^x - 3x^2 e^x + 6x\,e^x - 6\,e^x</div></div>
+<p>Factor out <span class="nb"><span class="tex">e^x</span>:</span></p>
+<div class="eq"><div class="tex display">\int x^3 e^x\,dx = \left(x^3 - 3x^2 + 6x - 6\right)e^x + C</div></div>
 </div>
   </details>
 </div>
@@ -800,7 +888,31 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><p><span class="nb"><span class="tex">\displaystyle \int e^{5x}\sin(2x)\,dx</span></span> <em>(cycling integration by parts)</em></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Integrating by parts twice yields <span class="tex">I = \frac{1}{5}e^{5x}\sin(2x) - \frac{2}{25}e^{5x}\cos(2x) - \frac{4}{25}I \implies I = \dfrac{e^{5x}\big(5\sin(2x) - 2\cos(2x)\big)}{29} + C.</span></p>
+    <div class="sol"><p>Call the integral <span class="nb"><span class="tex">I</span>:</span></p>
+<div class="eq"><div class="tex display">I = \int e^{5x}\sin(2x)\,dx</div></div>
+<p>Neither factor gets simpler when differentiated, so the plan is to integrate by parts twice and watch for <span class="nb"><span class="tex">I</span></span> to come back.</p>
+<p><em>First integration by parts.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+u &amp;= \sin(2x) &amp; dv &amp;= e^{5x}\,dx \\
+du &amp;= 2\cos(2x)\,dx &amp; v &amp;= \tfrac{1}{5}e^{5x}
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">I = \frac{1}{5}\,e^{5x}\sin(2x) - \frac{2}{5}\int e^{5x}\cos(2x)\,dx</div></div>
+<p><em>Second integration by parts</em>, on the new integral:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+u &amp;= \cos(2x) &amp; dv &amp;= e^{5x}\,dx \\
+du &amp;= -2\sin(2x)\,dx &amp; v &amp;= \tfrac{1}{5}e^{5x}
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">\int e^{5x}\cos(2x)\,dx = \frac{1}{5}\,e^{5x}\cos(2x) + \frac{2}{5}\,I</div></div>
+<p>The original integral <span class="nb"><span class="tex">I</span></span> has reappeared on the right.</p>
+<p><em>Substitute the second result into the first.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+I &amp;= \frac{1}{5}\,e^{5x}\sin(2x) - \frac{2}{5}\left[\frac{1}{5}\,e^{5x}\cos(2x) + \frac{2}{5}\,I\right] \\
+&amp;= \frac{1}{5}\,e^{5x}\sin(2x) - \frac{2}{25}\,e^{5x}\cos(2x) - \frac{4}{25}\,I
+\end{aligned}</div></div>
+<p><em>Solve for <span class="nb"><span class="tex">I</span>.</span></em> Move the last term to the left side:</p>
+<div class="eq"><div class="tex display">\frac{29}{25}\,I = \frac{1}{5}\,e^{5x}\sin(2x) - \frac{2}{25}\,e^{5x}\cos(2x)</div></div>
+<p>Multiply both sides by <span class="nb"><span class="tex">\dfrac{25}{29}</span>,</span> and add the constant of integration:</p>
+<div class="eq"><div class="tex display">I = \frac{e^{5x}\big(5\sin(2x) - 2\cos(2x)\big)}{29} + C</div></div>
 </div>
   </details>
 </div>
@@ -810,7 +922,24 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int \ln(2x + 1)\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Let <span class="nb"><span class="tex">u = \ln(2x+1),\ dv = dx</span>:</span> <span class="nb"><span class="tex">\left(x + \dfrac{1}{2}\right)\ln(2x + 1) - x + C</span>.</span></p>
+    <div class="sol"><p>A logarithm standing alone is integrated by parts, with <span class="nb"><span class="tex">dv = dx</span>.</span></p>
+<p><em>Choose the parts.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+u &amp;= \ln(2x + 1) &amp; dv &amp;= dx \\
+du &amp;= \frac{2}{2x + 1}\,dx &amp; v &amp;= x
+\end{aligned}</div></div>
+<p><em>Apply the formula.</em></p>
+<div class="eq"><div class="tex display">\int \ln(2x + 1)\,dx = x\ln(2x + 1) - \int \frac{2x}{2x + 1}\,dx</div></div>
+<p><em>Simplify the new integrand.</em> Write the numerator as <span class="nb"><span class="tex">(2x + 1) - 1</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{2x}{2x + 1} = \frac{(2x + 1) - 1}{2x + 1} = 1 - \frac{1}{2x + 1}</div></div>
+<p><em>Integrate it.</em></p>
+<div class="eq"><div class="tex display">\int\left(1 - \frac{1}{2x + 1}\right)dx = x - \frac{1}{2}\ln(2x + 1)</div></div>
+<p><em>Put the pieces together.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;\int \ln(2x + 1)\,dx \\
+&amp;\qquad= x\ln(2x + 1) - x + \frac{1}{2}\ln(2x + 1) + C \\
+&amp;\qquad= \left(x + \frac{1}{2}\right)\ln(2x + 1) - x + C
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -827,7 +956,23 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int \frac{x - 6}{x^2 - 3x}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{x - 6}{x(x - 3)} = \dfrac{2}{x} - \dfrac{1}{x - 3} \implies 2\ln|x| - \ln|x - 3| + C.</span></p>
+    <div class="sol"><p><em>Factor the denominator.</em></p>
+<div class="eq"><div class="tex display">x^2 - 3x = x\,(x - 3)</div></div>
+<p><em>Set up the decomposition.</em></p>
+<div class="eq"><div class="tex display">\frac{x - 6}{x\,(x - 3)} = \frac{A}{x} + \frac{B}{x - 3}</div></div>
+<p><em>Clear the denominators.</em> Multiply both sides by <span class="nb"><span class="tex">x\,(x - 3)</span>:</span></p>
+<div class="eq"><div class="tex display">x - 6 = A\,(x - 3) + B\,x</div></div>
+<p><em>Find the constants.</em> This equation holds for every <span class="nb"><span class="tex">x</span>,</span> so choose values that make one term vanish.</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x = 0: &amp;\qquad -6 = -3A &amp; &amp;\Longrightarrow\quad A = 2 \\
+x = 3: &amp;\qquad -3 = 3B &amp; &amp;\Longrightarrow\quad B = -1
+\end{aligned}</div></div>
+<p><em>Integrate term by term.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;\int \frac{x - 6}{x^2 - 3x}\,dx \\
+&amp;\qquad= \int\left(\frac{2}{x} - \frac{1}{x - 3}\right)dx \\
+&amp;\qquad= 2\ln\vert x \vert - \ln\vert x - 3 \vert + C
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -837,7 +982,21 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int \frac{1}{x^2 - 5x + 6}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{1}{(x - 3)(x - 2)} = \dfrac{1}{x - 3} - \dfrac{1}{x - 2} \implies \ln\left|\dfrac{x - 3}{x - 2}\right| + C.</span></p>
+    <div class="sol"><p><em>Factor the denominator.</em></p>
+<div class="eq"><div class="tex display">x^2 - 5x + 6 = (x - 2)(x - 3)</div></div>
+<p><em>Set up the decomposition.</em></p>
+<div class="eq"><div class="tex display">\frac{1}{(x - 2)(x - 3)} = \frac{A}{x - 3} + \frac{B}{x - 2}</div></div>
+<p><em>Clear the denominators.</em></p>
+<div class="eq"><div class="tex display">1 = A\,(x - 2) + B\,(x - 3)</div></div>
+<p><em>Find the constants.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x = 3: &amp;\qquad 1 = A &amp; &amp;\Longrightarrow\quad A = 1 \\
+x = 2: &amp;\qquad 1 = -B &amp; &amp;\Longrightarrow\quad B = -1
+\end{aligned}</div></div>
+<p><em>Integrate term by term.</em></p>
+<div class="eq"><div class="tex display">\int \frac{dx}{x^2 - 5x + 6} = \ln\vert x - 3 \vert - \ln\vert x - 2 \vert + C</div></div>
+<p>A difference of logarithms is the logarithm of a quotient, so the answer can also be written</p>
+<div class="eq"><div class="tex display">\ln\left\vert \frac{x - 3}{x - 2} \right\vert + C</div></div>
 </div>
   </details>
 </div>
@@ -847,7 +1006,36 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int \frac{7x^2 + 12x - 45}{x^3 - 9x}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\dfrac{7x^2 + 12x - 45}{x(x + 3)(x - 3)} = \dfrac{5}{x} - \dfrac{1}{x + 3} + \dfrac{3}{x - 3} \implies 5\ln|x| - \ln|x + 3| + 3\ln|x - 3| + C.</span></p>
+    <div class="sol"><p><em>Factor the denominator.</em></p>
+<div class="eq"><div class="tex display">x^3 - 9x = x\left(x^2 - 9\right) = x\,(x + 3)(x - 3)</div></div>
+<p><em>Set up the decomposition</em>, with one term for each factor:</p>
+<div class="eq"><div class="tex display">\frac{7x^2 + 12x - 45}{x\,(x + 3)(x - 3)} = \frac{A}{x} + \frac{B}{x + 3} + \frac{C}{x - 3}</div></div>
+<p><em>Clear the denominators.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+7x^2 + 12x - 45 ={}&amp; A\,(x + 3)(x - 3) \\
+&amp;+ B\,x\,(x - 3) \\
+&amp;+ C\,x\,(x + 3)
+\end{aligned}</div></div>
+<p><em>Find the constants.</em> Each of the values <span class="nb"><span class="tex">x = 0</span>,</span> <span class="nb"><span class="tex">x = -3</span></span> and <span class="nb"><span class="tex">x = 3</span></span> makes two of the three terms vanish.</p>
+<p>At <span class="nb"><span class="tex">x = 0</span>:</span></p>
+<div class="eq"><div class="tex display">-45 = A\,(3)(-3) = -9A \qquad\Longrightarrow\qquad A = 5</div></div>
+<p>At <span class="nb"><span class="tex">x = -3</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+63 - 36 - 45 = B\,(-3)(-6) \\[4pt]
+\Longrightarrow\quad -18 = 18B \\[4pt]
+\Longrightarrow\quad B = -1
+\end{gathered}</div></div>
+<p>At <span class="nb"><span class="tex">x = 3</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+63 + 36 - 45 = C\,(3)(6) \\[4pt]
+\Longrightarrow\quad 54 = 18C \\[4pt]
+\Longrightarrow\quad C = 3
+\end{gathered}</div></div>
+<p><em>Integrate term by term.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;\int\left(\frac{5}{x} - \frac{1}{x + 3} + \frac{3}{x - 3}\right)dx \\
+&amp;\qquad= 5\ln\vert x \vert - \ln\vert x + 3 \vert + 3\ln\vert x - 3 \vert + C
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -857,7 +1045,23 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_2^3 \frac{dx}{x^2 - x}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\int_2^3 \left(\frac{1}{x - 1} - \frac{1}{x}\right)dx = \left[\ln\frac{x - 1}{x}\right]_2^3 = \ln\frac{2}{3} - \ln\frac{1}{2} = \ln\!\left(\dfrac{4}{3}\right).</span></p>
+    <div class="sol"><p><em>Decompose the integrand.</em> The denominator factors as <span class="nb"><span class="tex">x\,(x - 1)</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\frac{1}{x\,(x - 1)} = \frac{A}{x - 1} + \frac{B}{x} \\[4pt]
+\Longrightarrow\quad 1 = A\,x + B\,(x - 1)
+\end{gathered}</div></div>
+<p>Setting <span class="nb"><span class="tex">x = 1</span></span> gives <span class="nb"><span class="tex">A = 1</span>,</span> and setting <span class="nb"><span class="tex">x = 0</span></span> gives <span class="nb"><span class="tex">B = -1</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{1}{x^2 - x} = \frac{1}{x - 1} - \frac{1}{x}</div></div>
+<p><em>Integrate.</em> On <span class="nb"><span class="tex">[2, 3]</span></span> both <span class="nb"><span class="tex">x</span></span> and <span class="nb"><span class="tex">x - 1</span></span> are positive, so no absolute values are needed:</p>
+<div class="eq"><div class="tex display">\int_2^3 \left(\frac{1}{x - 1} - \frac{1}{x}\right)dx = \Big[\ln(x - 1) - \ln x\Big]_2^3</div></div>
+<p><em>Evaluate at the two limits.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\text{at } x = 3: &amp;\qquad \ln 2 - \ln 3 \\
+\text{at } x = 2: &amp;\qquad \ln 1 - \ln 2 = -\ln 2
+\end{aligned}</div></div>
+<p><em>Subtract.</em></p>
+<div class="eq"><div class="tex display">(\ln 2 - \ln 3) - (-\ln 2) = 2\ln 2 - \ln 3 = \ln\frac{4}{3}</div></div>
+<p>The value is about <span class="nb"><span class="tex">0.288</span>.</span></p>
 </div>
   </details>
 </div>
@@ -874,7 +1078,14 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_1^\infty \frac{1}{x^e}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">p</span></span>-integral with <span class="nb"><span class="tex">p = e \gt 1</span>:</span> converges to <span class="nb"><span class="tex">\dfrac{1}{e - 1}</span>.</span></p>
+    <div class="sol"><p>The integral is improper because its upper limit is infinite. By definition,</p>
+<div class="eq"><div class="tex display">\int_1^\infty \frac{1}{x^e}\,dx = \lim_{b \to \infty} \int_1^b x^{-e}\,dx</div></div>
+<p><em>Integrate up to <span class="nb"><span class="tex">b</span>.</span></em> The Power Rule gives</p>
+<div class="eq"><div class="tex display">\int_1^b x^{-e}\,dx = \left[\frac{x^{1-e}}{1 - e}\right]_1^b = \frac{b^{\,1-e} - 1}{1 - e}</div></div>
+<p><em>Let <span class="nb"><span class="tex">b \to \infty</span>.</span></em> The exponent <span class="nb"><span class="tex">1 - e \approx -1.718</span></span> is negative, so <span class="nb"><span class="tex">b^{\,1-e} \to 0</span>:</span></p>
+<div class="eq"><div class="tex display">\lim_{b \to \infty} \frac{b^{\,1-e} - 1}{1 - e} = \frac{0 - 1}{1 - e} = \frac{1}{e - 1}</div></div>
+<p>The integral <strong>converges</strong>, and its value is <span class="nb"><span class="tex">\dfrac{1}{e - 1} \approx 0.582</span>.</span></p>
+<p>This is the <span class="nb"><span class="tex">p</span></span>-integral <span class="nb"><span class="tex">\displaystyle\int_1^\infty \frac{dx}{x^p}</span></span> with <span class="nb"><span class="tex">p = e</span>.</span> It converges because <span class="nb"><span class="tex">p \gt 1</span>.</span></p>
 </div>
   </details>
 </div>
@@ -884,7 +1095,15 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_0^1 \frac{1}{x^{\pi - e}}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">p</span></span>-integral on <span class="nb"><span class="tex">(0, 1]</span></span> with <span class="nb"><span class="tex">p = \pi - e \approx 0.423 \lt 1</span>:</span> converges to <span class="nb"><span class="tex">\dfrac{1}{1 - \pi + e}</span>.</span></p>
+    <div class="sol"><p>Write <span class="nb"><span class="tex">p = \pi - e \approx 0.423</span>.</span> The integrand <span class="nb"><span class="tex">\dfrac{1}{x^p}</span></span> grows without bound as <span class="nb"><span class="tex">x \to 0^+</span>,</span> so the integral is improper at its lower limit:</p>
+<div class="eq"><div class="tex display">\int_0^1 \frac{1}{x^p}\,dx = \lim_{h \to 0^+} \int_h^1 x^{-p}\,dx</div></div>
+<p><em>Integrate from <span class="nb"><span class="tex">h</span></span> to <span class="nb"><span class="tex">1</span>.</span></em></p>
+<div class="eq"><div class="tex display">\int_h^1 x^{-p}\,dx = \left[\frac{x^{1-p}}{1 - p}\right]_h^1 = \frac{1 - h^{1-p}}{1 - p}</div></div>
+<p><em>Let <span class="nb"><span class="tex">h \to 0^+</span>.</span></em> The exponent <span class="nb"><span class="tex">1 - p \approx 0.577</span></span> is positive, so <span class="nb"><span class="tex">h^{1-p} \to 0</span>:</span></p>
+<div class="eq"><div class="tex display">\lim_{h \to 0^+} \frac{1 - h^{1-p}}{1 - p} = \frac{1}{1 - p}</div></div>
+<p>The integral <strong>converges</strong>. Putting <span class="nb"><span class="tex">p = \pi - e</span></span> back,</p>
+<div class="eq"><div class="tex display">\int_0^1 \frac{1}{x^{\pi - e}}\,dx = \frac{1}{1 - \pi + e} \approx 1.734</div></div>
+<p>On <span class="nb"><span class="tex">(0, 1]</span></span> the <span class="nb"><span class="tex">p</span></span>-integral converges when <span class="nb"><span class="tex">p \lt 1</span>,</span> the opposite of the rule on <span class="nb"><span class="tex">[1, \infty)</span>.</span></p>
 </div>
   </details>
 </div>
@@ -894,7 +1113,15 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_0^1 \frac{1}{\sqrt{1 - x}}\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Let <span class="nb"><span class="tex">u = 1 - x</span>:</span> <span class="tex">\lim_{h\to 0^+}\int_h^1 u^{-1/2}\,du = \lim_{h\to 0^+}(2 - 2\sqrt{h}) = 2.</span></p>
+    <div class="sol"><p>The integrand grows without bound as <span class="nb"><span class="tex">x \to 1^-</span>,</span> so the integral is improper at its upper limit:</p>
+<div class="eq"><div class="tex display">\int_0^1 \frac{dx}{\sqrt{1 - x}} = \lim_{b \to 1^-} \int_0^b (1 - x)^{-1/2}\,dx</div></div>
+<p><em>Find an antiderivative.</em> Because of the inner function <span class="nb"><span class="tex">1 - x</span>,</span> whose derivative is <span class="nb"><span class="tex">-1</span>,</span></p>
+<div class="eq"><div class="tex display">\int (1 - x)^{-1/2}\,dx = -2\,(1 - x)^{1/2} + C</div></div>
+<p><em>Integrate from <span class="nb"><span class="tex">0</span></span> to <span class="nb"><span class="tex">b</span>.</span></em></p>
+<div class="eq"><div class="tex display">\Big[-2\sqrt{1 - x}\,\Big]_0^b = -2\sqrt{1 - b} + 2</div></div>
+<p><em>Let <span class="nb"><span class="tex">b \to 1^-</span>.</span></em> The square root tends to <span class="nb"><span class="tex">0</span>:</span></p>
+<div class="eq"><div class="tex display">\lim_{b \to 1^-}\left(2 - 2\sqrt{1 - b}\right) = 2</div></div>
+<p>The integral <strong>converges</strong>, and its value is <span class="nb"><span class="tex">2</span>.</span></p>
 </div>
   </details>
 </div>
@@ -904,7 +1131,13 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_{-\infty}^0 \frac{dx}{x^2 + 1}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\lim_{a\to -\infty}\big[\tan^{-1}(0) - \tan^{-1}(a)\big] = 0 - \left(-\frac{\pi}{2}\right) = \dfrac{\pi}{2}.</span></p>
+    <div class="sol"><p>The lower limit is infinite, so by definition</p>
+<div class="eq"><div class="tex display">\int_{-\infty}^0 \frac{dx}{x^2 + 1} = \lim_{a \to -\infty} \int_a^0 \frac{dx}{x^2 + 1}</div></div>
+<p><em>Integrate from <span class="nb"><span class="tex">a</span></span> to <span class="nb"><span class="tex">0</span>.</span></em> An antiderivative is <span class="nb"><span class="tex">\tan^{-1} x</span>:</span></p>
+<div class="eq"><div class="tex display">\int_a^0 \frac{dx}{x^2 + 1} = \tan^{-1}(0) - \tan^{-1}(a) = -\tan^{-1}(a)</div></div>
+<p><em>Let <span class="nb"><span class="tex">a \to -\infty</span>.</span></em> The inverse tangent has the horizontal asymptote <span class="nb"><span class="tex">-\dfrac{\pi}{2}</span></span> on the left:</p>
+<div class="eq"><div class="tex display">\lim_{a \to -\infty}\left(-\tan^{-1}(a)\right) = -\left(-\frac{\pi}{2}\right) = \frac{\pi}{2}</div></div>
+<p>The integral <strong>converges</strong>, and its value is <span class="nb"><span class="tex">\dfrac{\pi}{2}</span>.</span></p>
 </div>
   </details>
 </div>
@@ -914,7 +1147,26 @@ assert abs(s10 - ref) &lt; 1e-5</code></pre><div class="out"><span class="lbl">O
   <div class="prob-body"><div class="eq"><div class="tex display">\int_0^e \ln x\,dx</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\lim_{h\to 0^+}\big[x\ln x - x\big]_h^e = (e - e) - \lim_{h\to 0^+}(h\ln h - h) = 0 - 0 = 0.</span></p>
+    <div class="sol"><p>The logarithm tends to <span class="nb"><span class="tex">-\infty</span></span> as <span class="nb"><span class="tex">x \to 0^+</span>,</span> so the integral is improper at its lower limit:</p>
+<div class="eq"><div class="tex display">\int_0^e \ln x\,dx = \lim_{h \to 0^+} \int_h^e \ln x\,dx</div></div>
+<p><em>Find an antiderivative.</em> Integration by parts, with <span class="nb"><span class="tex">u = \ln x</span></span> and <span class="nb"><span class="tex">dv = dx</span>,</span> gives</p>
+<div class="eq"><div class="tex display">\int \ln x\,dx = x\ln x - x + C</div></div>
+<p><em>Integrate from <span class="nb"><span class="tex">h</span></span> to <span class="nb"><span class="tex">e</span>.</span></em></p>
+<div class="eq"><div class="tex display">\Big[x\ln x - x\Big]_h^e = (e\ln e - e) - (h\ln h - h)</div></div>
+<p>Since <span class="nb"><span class="tex">\ln e = 1</span>,</span> the first bracket is <span class="nb"><span class="tex">e - e = 0</span>.</span> So</p>
+<div class="eq"><div class="tex display">\int_h^e \ln x\,dx = -h\ln h + h</div></div>
+<p><em>Let <span class="nb"><span class="tex">h \to 0^+</span>.</span></em> The product <span class="nb"><span class="tex">h\ln h</span></span> has the form <span class="nb"><span class="tex">0\cdot(-\infty)</span>.</span> Rewrite it as a quotient and use L’Hôpital’s Rule:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\lim_{h \to 0^+} h\ln h &amp;= \lim_{h \to 0^+} \frac{\ln h}{1/h} \\
+&amp;= \lim_{h \to 0^+} \frac{1/h}{-1/h^2} \\
+&amp;= \lim_{h \to 0^+} (-h) \\
+&amp;= 0
+\end{aligned}</div></div>
+<p>Therefore</p>
+<div class="eq"><div class="tex display">\int_0^e \ln x\,dx = -0 + 0 = 0</div></div>
+<p>The integral <strong>converges</strong>, and its value is <span class="nb"><span class="tex">0</span>.</span></p>
+<p><strong>Why zero?</strong> Between <span class="nb"><span class="tex">0</span></span> and <span class="nb"><span class="tex">1</span></span> the logarithm is negative, and between <span class="nb"><span class="tex">1</span></span> and <span class="nb"><span class="tex">e</span></span> it is positive. The two regions have the same area:</p>
+<div class="eq"><div class="tex display">\int_0^1 \ln x\,dx = -1 \qquad\text{and}\qquad \int_1^e \ln x\,dx = 1</div></div>
 </div>
   </details>
 </div>

@@ -816,7 +816,15 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>Simplify without a calculator: (a) <span class="nb"><span class="tex">\log_2(32)</span>,</span> (b) <span class="nb"><span class="tex">\log_{32}(2)</span>,</span> (c) <span class="nb"><span class="tex">3^{2\log_3(5)}</span>,</span> (d) <span class="nb"><span class="tex">\log_2(56) - \log_2(7)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">5</span>,</span> (b) <span class="nb"><span class="tex">\frac{1}{5}</span>,</span> (c) <span class="nb"><span class="tex">25</span>,</span> (d) <span class="nb"><span class="tex">\log_2(8) = 3</span>.</span></p>
+    <div class="sol"><p>Each part uses the meaning of a logarithm: <span class="nb"><span class="tex">\log_b(N)</span></span> is the power to which <span class="nb"><span class="tex">b</span></span> must be raised to give <span class="nb"><span class="tex">N</span>.</span></p>
+<p><strong>(a)</strong> Since <span class="nb"><span class="tex">2^5 = 32</span>,</span></p>
+<div class="eq"><div class="tex display">\log_2(32) = 5</div></div>
+<p><strong>(b)</strong> The question is which power of <span class="nb"><span class="tex">32</span></span> gives <span class="nb"><span class="tex">2</span>.</span> Since <span class="nb"><span class="tex">32 = 2^5</span>,</span> the fifth root of <span class="nb"><span class="tex">32</span></span> is <span class="nb"><span class="tex">2</span>:</span></p>
+<div class="eq"><div class="tex display">32^{1/5} = 2 \qquad\Longrightarrow\qquad \log_{32}(2) = \frac{1}{5}</div></div>
+<p><strong>(c)</strong> Move the factor <span class="nb"><span class="tex">2</span></span> into the exponent of the inner power, then use <span class="nb"><span class="tex">3^{\log_3(5)} = 5</span>:</span></p>
+<div class="eq"><div class="tex display">3^{2\log_3(5)} = \left(3^{\log_3(5)}\right)^2 = 5^2 = 25</div></div>
+<p><strong>(d)</strong> A difference of logarithms is the logarithm of a quotient:</p>
+<div class="eq"><div class="tex display">\log_2(56) - \log_2(7) = \log_2\!\left(\frac{56}{7}\right) = \log_2(8) = 3</div></div>
 </div>
   </details>
 </div>
@@ -826,7 +834,10 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>Suppose <span class="nb"><span class="tex">f</span></span> is invertible and differentiable everywhere with <span class="nb"><span class="tex">f^{-1}(7) = 3</span></span> and <span class="nb"><span class="tex">f'(3) = e^{-1}</span>.</span> Find <span class="nb"><span class="tex">(f^{-1})'(7)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">(f^{-1})'(7) = \dfrac{1}{f'(f^{-1}(7))} = \dfrac{1}{f'(3)} = \dfrac{1}{e^{-1}} = e.</span></p>
+    <div class="sol"><p>The derivative of an inverse function is</p>
+<div class="eq"><div class="tex display">\left(f^{-1}\right)'(y) = \frac{1}{f'\!\left(f^{-1}(y)\right)}</div></div>
+<p>At <span class="nb"><span class="tex">y = 7</span>,</span> the inner value is <span class="nb"><span class="tex">f^{-1}(7) = 3</span>,</span> so the derivative needed is <span class="nb"><span class="tex">f'(3) = e^{-1}</span>:</span></p>
+<div class="eq"><div class="tex display">\left(f^{-1}\right)'(7) = \frac{1}{f'(3)} = \frac{1}{e^{-1}} = e</div></div>
 </div>
   </details>
 </div>
@@ -841,8 +852,20 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>Differentiate: (a) <span class="nb"><span class="tex">y = xe^x - e^x</span>,</span> (b) <span class="nb"><span class="tex">P(x) = 3^{(3^x)}</span></span> and evaluate <span class="nb"><span class="tex">P'(1)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">y' = e^x + xe^x - e^x = xe^x</span>.</span><br/>
-(b) <span class="tex">P(x) = e^{(\ln 3)3^x} \implies P'(x) = (\ln 3)^2 3^x 3^{(3^x)} \implies P'(1) = 81(\ln 3)^2.</span></p>
+    <div class="sol"><p><strong>(a)</strong> <span class="nb"><span class="tex">y = xe^x - e^x</span></span></p>
+<p>The first term is a product, so it needs the Product Rule:</p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\left(xe^x\right) = 1\cdot e^x + x\cdot e^x = e^x + xe^x</div></div>
+<p>The second term is its own derivative. Subtracting,</p>
+<div class="eq"><div class="tex display">y' = e^x + xe^x - e^x = xe^x</div></div>
+<p><strong>(b)</strong> <span class="nb"><span class="tex">P(x) = 3^{(3^x)}</span></span></p>
+<p><em>Rewrite with base <span class="nb"><span class="tex">e</span>.</span></em> Since <span class="nb"><span class="tex">3 = e^{\ln 3}</span>,</span></p>
+<div class="eq"><div class="tex display">P(x) = e^{(\ln 3)\,3^x}</div></div>
+<p><em>Differentiate the exponent.</em> The derivative of <span class="nb"><span class="tex">3^x</span></span> is <span class="nb"><span class="tex">(\ln 3)\,3^x</span>,</span> so</p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\Big[(\ln 3)\,3^x\Big] = (\ln 3)^2\,3^x</div></div>
+<p><em>Apply the Chain Rule.</em> The derivative of <span class="nb"><span class="tex">e^u</span></span> is <span class="nb"><span class="tex">e^u</span></span> times the derivative of <span class="nb"><span class="tex">u</span>:</span></p>
+<div class="eq"><div class="tex display">P'(x) = e^{(\ln 3)\,3^x}\cdot(\ln 3)^2\,3^x = (\ln 3)^2\;3^x\;3^{(3^x)}</div></div>
+<p><em>Evaluate at <span class="nb"><span class="tex">x = 1</span>.</span></em> There <span class="nb"><span class="tex">3^x = 3</span></span> and <span class="nb"><span class="tex">3^{(3^x)} = 3^3 = 27</span>:</span></p>
+<div class="eq"><div class="tex display">P'(1) = (\ln 3)^2\cdot 3\cdot 27 = 81\,(\ln 3)^2 \approx 97.76</div></div>
 </div>
   </details>
 </div>
@@ -852,8 +875,26 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>Evaluate: (a) <span class="nb"><span class="tex">\displaystyle \int_0^1 e^{2x}\,dx</span>,</span> (b) <span class="nb"><span class="tex">\displaystyle \int_0^1 (1 - e^x)^{10} e^x\,dx</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">\left[\frac{e^{2x}}{2}\right]_0^1 = \dfrac{e^2 - 1}{2}</span>.</span><br/>
-(b) Let <span class="nb"><span class="tex">u = 1 - e^x,\ -du = e^x dx</span></span> <span class="nb">(<span class="tex">u: 0 \to 1 - e</span>):</span> <span class="tex">-\left[\frac{u^{11}}{11}\right]_0^{1-e} = -\dfrac{(1 - e)^{11}}{11}.</span></p>
+    <div class="sol"><p><strong>(a)</strong> An antiderivative of <span class="nb"><span class="tex">e^{2x}</span></span> is <span class="nb"><span class="tex">\dfrac{e^{2x}}{2}</span>,</span> because differentiating it brings down a factor of <span class="nb"><span class="tex">2</span></span> that cancels the denominator.</p>
+<div class="eq"><div class="tex display">\int_0^1 e^{2x}\,dx = \left[\frac{e^{2x}}{2}\right]_0^1 = \frac{e^2}{2} - \frac{e^0}{2} = \frac{e^2 - 1}{2}</div></div>
+<p>The value is about <span class="nb"><span class="tex">3.195</span>.</span></p>
+<p><strong>(b)</strong> <em>Choose the substitution.</em> The factor <span class="nb"><span class="tex">e^x</span></span> is, up to sign, the derivative of <span class="nb"><span class="tex">1 - e^x</span>.</span> Let</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+u = 1 - e^x \\[4pt]
+du = -e^x\,dx \quad\Longrightarrow\quad e^x\,dx = -du
+\end{gathered}</div></div>
+<p><em>Change the limits.</em></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+x = 0 \;\Longrightarrow\; u = 1 - e^0 = 0 \\[4pt]
+x = 1 \;\Longrightarrow\; u = 1 - e
+\end{gathered}</div></div>
+<p><em>Rewrite the integral in terms of <span class="nb"><span class="tex">u</span>.</span></em></p>
+<div class="eq"><div class="tex display">\int_0^1 \left(1 - e^x\right)^{10} e^x\,dx = -\int_0^{1-e} u^{10}\,du</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">-\left[\frac{u^{11}}{11}\right]_0^{1-e} = -\frac{(1 - e)^{11}}{11}</div></div>
+<p><em>Tidy the sign.</em> An odd power keeps the sign of its base, so <span class="nb"><span class="tex">(1 - e)^{11} = -(e - 1)^{11}</span>.</span> Therefore</p>
+<div class="eq"><div class="tex display">\int_0^1 \left(1 - e^x\right)^{10} e^x\,dx = \frac{(e - 1)^{11}}{11} \approx 35.05</div></div>
+<p>The answer is positive, as it must be: the integrand is a tenth power times <span class="nb"><span class="tex">e^x</span>,</span> which is never negative.</p>
 </div>
   </details>
 </div>
@@ -868,7 +909,25 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>A bacteria culture doubles in <span class="nb"><span class="tex">2</span></span> hours. How long does it take to reach <span class="nb"><span class="tex">10</span></span> times its initial population?</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">r = \frac{\ln 2}{2} \implies t = \frac{\ln 10}{r} = \dfrac{2\ln 10}{\ln 2} \approx 6.64\text{ hours}</span> <span class="nb">(<span class="tex">\approx 6\text{ hr } 39\text{ min}</span>).</span></p>
+    <div class="sol"><p><em>The model.</em> A population that grows exponentially follows</p>
+<div class="eq"><div class="tex display">P(t) = P_0\,e^{rt}</div></div>
+<p><em>Find the rate <span class="nb"><span class="tex">r</span>.</span></em> The culture doubles in <span class="nb"><span class="tex">2</span></span> hours:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+P_0\,e^{2r} &amp;= 2P_0 \\
+e^{2r} &amp;= 2 \\
+2r &amp;= \ln 2 \\
+r &amp;= \frac{\ln 2}{2}
+\end{aligned}</div></div>
+<p><em>Find the time to reach ten times the starting population.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+P_0\,e^{rt} &amp;= 10P_0 \\
+e^{rt} &amp;= 10 \\
+rt &amp;= \ln 10 \\
+t &amp;= \frac{\ln 10}{r}
+\end{aligned}</div></div>
+<p><em>Substitute the rate.</em></p>
+<div class="eq"><div class="tex display">t = \frac{2\ln 10}{\ln 2} \approx 6.64\ \text{hours}</div></div>
+<p>That is about <span class="nb"><span class="tex">6</span></span> hours and <span class="nb"><span class="tex">39</span></span> minutes.</p>
 </div>
   </details>
 </div>
@@ -878,7 +937,15 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>How old is a skull with <span class="nb"><span class="tex">\frac{1}{5}</span></span> as much radiocarbon-14 (half-life <span class="nb"><span class="tex">5{,}730</span></span> years) as a modern skull?</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">r = \frac{\ln(0.5)}{5730} \implies t = \dfrac{5730\ln(0.2)}{\ln(0.5)} \approx 13{,}305\text{ years}.</span></p>
+    <div class="sol"><p><em>The model.</em> After each half-life, half of the carbon-14 remains. After <span class="nb"><span class="tex">t</span></span> years the remaining fraction is</p>
+<div class="eq"><div class="tex display">\left(\frac{1}{2}\right)^{t/5730}</div></div>
+<p><em>Set the fraction equal to <span class="nb"><span class="tex">\frac{1}{5}</span>.</span></em></p>
+<div class="eq"><div class="tex display">\left(\frac{1}{2}\right)^{t/5730} = \frac{1}{5}</div></div>
+<p><em>Take the natural logarithm of both sides.</em></p>
+<div class="eq"><div class="tex display">\frac{t}{5730}\,\ln\frac{1}{2} = \ln\frac{1}{5}</div></div>
+<p><em>Solve for <span class="nb"><span class="tex">t</span>.</span></em> Since <span class="nb"><span class="tex">\ln\frac{1}{2} = -\ln 2</span></span> and <span class="nb"><span class="tex">\ln\frac{1}{5} = -\ln 5</span>,</span> the minus signs cancel:</p>
+<div class="eq"><div class="tex display">t = 5730\cdot\frac{\ln 5}{\ln 2} \approx 13{,}305\ \text{years}</div></div>
+<p>As a check, <span class="nb"><span class="tex">\frac{1}{5}</span></span> lies between <span class="nb"><span class="tex">\frac{1}{4}</span></span> and <span class="nb"><span class="tex">\frac{1}{8}</span>,</span> so the age should be between two and three half-lives, that is, between <span class="nb"><span class="tex">11{,}460</span></span> and <span class="nb"><span class="tex">17{,}190</span></span> years.</p>
 </div>
   </details>
 </div>
@@ -888,7 +955,22 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>Cairo’s population grew exponentially from <span class="nb"><span class="tex">5</span></span> million to <span class="nb"><span class="tex">10</span></span> million in <span class="nb"><span class="tex">20</span></span> years. After how many years did it reach <span class="nb"><span class="tex">8</span></span> million?</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">r = \frac{\ln 2}{20} \implies t = \dfrac{20\ln(1.6)}{\ln 2} \approx 13.56\text{ years}.</span></p>
+    <div class="sol"><p><em>The model.</em> With <span class="nb"><span class="tex">t</span></span> in years and the population in millions,</p>
+<div class="eq"><div class="tex display">P(t) = 5\,e^{rt}</div></div>
+<p><em>Find the rate <span class="nb"><span class="tex">r</span>.</span></em> The population doubled in <span class="nb"><span class="tex">20</span></span> years:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+5\,e^{20r} &amp;= 10 \\
+e^{20r} &amp;= 2 \\
+r &amp;= \frac{\ln 2}{20}
+\end{aligned}</div></div>
+<p><em>Find when the population was <span class="nb"><span class="tex">8</span></span> million.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+5\,e^{rt} &amp;= 8 \\
+e^{rt} &amp;= 1.6 \\
+t &amp;= \frac{\ln 1.6}{r}
+\end{aligned}</div></div>
+<p><em>Substitute the rate.</em></p>
+<div class="eq"><div class="tex display">t = \frac{20\ln 1.6}{\ln 2} \approx 13.56\ \text{years}</div></div>
 </div>
   </details>
 </div>
@@ -898,7 +980,11 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>The half-life of nicotine is <span class="nb"><span class="tex">2</span></span> hours. After a <span class="nb"><span class="tex">6</span></span>-hour flight, what fraction remains in the bloodstream?</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">6</span></span> hours is <span class="nb"><span class="tex">3</span></span> half-lives, so <span class="nb"><span class="tex">\left(\frac{1}{2}\right)^3 = \dfrac{1}{8}</span></span> remains.</p>
+    <div class="sol"><p><em>Count the half-lives.</em> The flight lasts <span class="nb"><span class="tex">6</span></span> hours and one half-life is <span class="nb"><span class="tex">2</span></span> hours:</p>
+<div class="eq"><div class="tex display">\frac{6}{2} = 3\ \text{half-lives}</div></div>
+<p><em>Halve three times.</em></p>
+<div class="eq"><div class="tex display">\left(\frac{1}{2}\right)^3 = \frac{1}{8}</div></div>
+<p>One eighth of the nicotine, <span class="nb"><span class="tex">12.5\%</span>,</span> is still in the bloodstream.</p>
 </div>
   </details>
 </div>
@@ -913,8 +999,22 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>Differentiate: (a) <span class="nb"><span class="tex">y = x\ln x - x</span>,</span> (b) <span class="nb"><span class="tex">y = \ln(\sec x + \tan x)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">y' = \ln x + 1 - 1 = \ln x</span></span> <em>(proving <span class="nb"><span class="tex">\int \ln x\,dx = x\ln x - x + C</span>)</span></em>.<br/>
-(b) <span class="nb"><span class="tex">y' = \dfrac{\sec x\tan x + \sec^2 x}{\sec x + \tan x} = \sec x</span></span> <em>(proving <span class="tex">\int \sec x\,dx = \ln|\sec x + \tan x| + C</span>)</em>.</p>
+    <div class="sol"><p><strong>(a)</strong> <span class="nb"><span class="tex">y = x\ln x - x</span></span></p>
+<p>The first term is a product:</p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\left(x\ln x\right) = 1\cdot\ln x + x\cdot\frac{1}{x} = \ln x + 1</div></div>
+<p>Subtract the derivative of the second term, which is <span class="nb"><span class="tex">1</span>:</span></p>
+<div class="eq"><div class="tex display">y' = \ln x + 1 - 1 = \ln x</div></div>
+<p>Read backwards, this result is an integration formula:</p>
+<div class="eq"><div class="tex display">\int \ln x\,dx = x\ln x - x + C</div></div>
+<p><strong>(b)</strong> <span class="nb"><span class="tex">y = \ln(\sec x + \tan x)</span></span></p>
+<p><em>Apply the Chain Rule.</em> The derivative of <span class="nb"><span class="tex">\ln u</span></span> is <span class="nb"><span class="tex">\dfrac{u'}{u}</span>.</span> Here <span class="nb"><span class="tex">u = \sec x + \tan x</span>,</span> with</p>
+<div class="eq"><div class="tex display">u' = \sec x\tan x + \sec^2 x</div></div>
+<p>So</p>
+<div class="eq"><div class="tex display">y' = \frac{\sec x\tan x + \sec^2 x}{\sec x + \tan x}</div></div>
+<p><em>Simplify.</em> Factor <span class="nb"><span class="tex">\sec x</span></span> out of the numerator:</p>
+<div class="eq"><div class="tex display">y' = \frac{\sec x\,(\tan x + \sec x)}{\sec x + \tan x} = \sec x</div></div>
+<p>Read backwards, this is the integration formula</p>
+<div class="eq"><div class="tex display">\int \sec x\,dx = \ln\left\vert \sec x + \tan x \right\vert + C</div></div>
 </div>
   </details>
 </div>
@@ -924,8 +1024,36 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>Evaluate: (a) <span class="nb"><span class="tex">\displaystyle \int_0^2 \frac{x}{x^2 + 1}\,dx</span>,</span> (b) <span class="nb"><span class="tex">\displaystyle \int_2^e \frac{dx}{x\ln x}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">\left[\frac{1}{2}\ln(x^2 + 1)\right]_0^2 = \dfrac{1}{2}\ln 5</span>.</span><br/>
-(b) Let <span class="nb"><span class="tex">u = \ln x</span></span> <span class="nb">(<span class="tex">u: \ln 2 \to 1</span>):</span> <span class="nb"><span class="tex">\big[\ln u\big]_{\ln 2}^1 = -\ln(\ln 2)</span>.</span></p>
+    <div class="sol"><p><strong>(a)</strong> <em>Choose the substitution.</em> The numerator <span class="nb"><span class="tex">x</span></span> is, up to a constant, the derivative of the denominator. Let</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+u = x^2 + 1 \\[4pt]
+du = 2x\,dx \quad\Longrightarrow\quad x\,dx = \tfrac{1}{2}\,du
+\end{gathered}</div></div>
+<p><em>Change the limits.</em></p>
+<div class="eq"><div class="tex display">x = 0 \;\Longrightarrow\; u = 1 \qquad\text{and}\qquad x = 2 \;\Longrightarrow\; u = 5</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_0^2 \frac{x}{x^2 + 1}\,dx &amp;= \frac{1}{2}\int_1^5 \frac{du}{u} \\
+&amp;= \frac{1}{2}\Big[\ln u\Big]_1^5 \\
+&amp;= \frac{1}{2}\left(\ln 5 - \ln 1\right) \\
+&amp;= \frac{1}{2}\ln 5
+\end{aligned}</div></div>
+<p>The value is about <span class="nb"><span class="tex">0.805</span>.</span></p>
+<p><strong>(b)</strong> <em>Choose the substitution.</em> The factor <span class="nb"><span class="tex">\dfrac{1}{x}</span></span> is the derivative of <span class="nb"><span class="tex">\ln x</span>.</span> Let</p>
+<div class="eq"><div class="tex display">u = \ln x \qquad\Longrightarrow\qquad du = \frac{dx}{x}</div></div>
+<p><em>Change the limits.</em></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+x = 2 \;\Longrightarrow\; u = \ln 2 \\[4pt]
+x = e \;\Longrightarrow\; u = 1
+\end{gathered}</div></div>
+<p><em>Integrate.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\int_2^e \frac{dx}{x\ln x} &amp;= \int_{\ln 2}^{1} \frac{du}{u} \\
+&amp;= \Big[\ln u\Big]_{\ln 2}^{1} \\
+&amp;= \ln 1 - \ln(\ln 2) \\
+&amp;= -\ln(\ln 2)
+\end{aligned}</div></div>
+<p>Since <span class="nb"><span class="tex">\ln 2 \approx 0.693</span></span> is less than <span class="nb"><span class="tex">1</span>,</span> its logarithm is negative, and the answer is positive: about <span class="nb"><span class="tex">0.367</span>.</span></p>
 </div>
   </details>
 </div>
@@ -940,7 +1068,29 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>Simplify using definitions: (a) <span class="nb"><span class="tex">\cosh x + \sinh x</span>,</span> (b) <span class="nb"><span class="tex">\cosh^2 x + \sinh^2 x</span>,</span> (c) <span class="nb"><span class="tex">(\cosh x + \sinh x)^n</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">e^x</span>,</span> (b) <span class="nb"><span class="tex">\cosh(2x)</span>,</span> (c) <span class="nb"><span class="tex">(e^x)^n = e^{nx}</span>.</span></p>
+    <div class="sol"><p>All three parts start from the definitions</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\cosh x = \frac{e^x + e^{-x}}{2} \\[4pt]
+\sinh x = \frac{e^x - e^{-x}}{2}
+\end{gathered}</div></div>
+<p><strong>(a)</strong> Add the two fractions. The <span class="nb"><span class="tex">e^{-x}</span></span> terms cancel:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\cosh x + \sinh x &amp;= \frac{e^x + e^{-x} + e^x - e^{-x}}{2} \\
+&amp;= \frac{2e^x}{2} \\
+&amp;= e^x
+\end{aligned}</div></div>
+<p><strong>(b)</strong> Square each definition, using <span class="nb"><span class="tex">e^x\cdot e^{-x} = 1</span></span> for the middle terms:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\cosh^2 x &amp;= \frac{e^{2x} + 2 + e^{-2x}}{4} \\[4pt]
+\sinh^2 x &amp;= \frac{e^{2x} - 2 + e^{-2x}}{4}
+\end{aligned}</div></div>
+<p>Add them. The <span class="nb"><span class="tex">+2</span></span> and the <span class="nb"><span class="tex">-2</span></span> cancel:</p>
+<div class="eq"><div class="tex display">\cosh^2 x + \sinh^2 x = \frac{2e^{2x} + 2e^{-2x}}{4} = \frac{e^{2x} + e^{-2x}}{2}</div></div>
+<p>The right side is the definition of the hyperbolic cosine, with <span class="nb"><span class="tex">2x</span></span> in place of <span class="nb"><span class="tex">x</span>:</span></p>
+<div class="eq"><div class="tex display">\cosh^2 x + \sinh^2 x = \cosh(2x)</div></div>
+<p><strong>(c)</strong> By part (a), the quantity in parentheses is <span class="nb"><span class="tex">e^x</span>:</span></p>
+<div class="eq"><div class="tex display">(\cosh x + \sinh x)^n = \left(e^x\right)^n = e^{nx}</div></div>
+<p>Applying part (a) once more, with <span class="nb"><span class="tex">nx</span></span> in place of <span class="nb"><span class="tex">x</span>,</span> the answer can also be written as <span class="nb"><span class="tex">\cosh(nx) + \sinh(nx)</span>.</span></p>
 </div>
   </details>
 </div>
@@ -950,7 +1100,14 @@ assert abs(t_skull - 13304.65) &lt; 0.1</code></pre><div class="out"><span class
   <div class="prob-body"><p>Differentiate: (a) <span class="nb"><span class="tex">\sinh(2x^3 + 5)</span>,</span> (b) <span class="nb"><span class="tex">\dfrac{1}{\cosh x} = \operatorname{sech} x</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>(a) <span class="nb"><span class="tex">6x^2\cosh(2x^3 + 5)</span>,</span> (b) <span class="nb"><span class="tex">-\dfrac{\sinh x}{\cosh^2 x} = -\operatorname{sech} x\tanh x</span>.</span></p>
+    <div class="sol"><p><strong>(a)</strong> Separate the function into an outer and an inner part:</p>
+<div class="eq"><div class="tex display">y = \sinh u \qquad\text{where}\qquad u = 2x^3 + 5</div></div>
+<p>The derivative of <span class="nb"><span class="tex">\sinh u</span></span> is <span class="nb"><span class="tex">\cosh u</span>,</span> and <span class="nb"><span class="tex">\dfrac{du}{dx} = 6x^2</span>.</span> By the Chain Rule,</p>
+<div class="eq"><div class="tex display">\frac{dy}{dx} = \cosh\!\left(2x^3 + 5\right)\cdot 6x^2 = 6x^2\cosh\!\left(2x^3 + 5\right)</div></div>
+<p><strong>(b)</strong> Write the function as a power, <span class="nb"><span class="tex">(\cosh x)^{-1}</span>.</span> The outer function is the power and the inner function is <span class="nb"><span class="tex">\cosh x</span>,</span> whose derivative is <span class="nb"><span class="tex">\sinh x</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{d}{dx}\,(\cosh x)^{-1} = -(\cosh x)^{-2}\cdot\sinh x = -\frac{\sinh x}{\cosh^2 x}</div></div>
+<p>Split the fraction into two familiar factors:</p>
+<div class="eq"><div class="tex display">-\frac{\sinh x}{\cosh^2 x} = -\frac{1}{\cosh x}\cdot\frac{\sinh x}{\cosh x} = -\operatorname{sech} x\,\tanh x</div></div>
 </div>
   </details>
 </div>
