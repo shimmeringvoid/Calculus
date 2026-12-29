@@ -1,5 +1,34 @@
 # Changelog
 
+## Four exercises made consistent
+
+Recomputing every solution turned up four exercises whose given numbers did
+not fit their own statements. Their data have been corrected and their
+solutions worked again.
+
+- **Calculus I, Chapter 4, Exercise 20.** The quantities satisfy
+  $`A^4 = B^2C^3`$, but the given values $`A = 1`$, $`B = -2`$, $`C = -4`$ made
+  the left side $`1`$ and the right side $`-256`$. The values are now
+  $`A = 4`$, $`B = -2`$, $`C = 4`$, for which both sides are $`256`$. The
+  answer changes from $`432`$ to $`\tfrac{3}{4}`$.
+- **Calculus I, Chapter 4, Exercise 21.** The given values $`Z = 2`$,
+  $`X = 3`$, $`Y = -1`$ give $`Z^2 - XY = 7`$, not $`1`$. The equation now
+  reads $`Z^2 - XY = 7`$. The answer, $`-3`$, is unchanged.
+- **Calculus I, Chapter 4, Exercise 28.** With $`P = 60`$ atm, $`V = 100`$ L,
+  $`n = 30`$ mol and $`T = 200`$ K the gas law $`PV = nRT`$ did not hold: the
+  left side was $`6000`$ and the right side $`492.36`$. The volume is now
+  $`8.206`$ L, which makes both sides $`492.36`$, and the three rates are given
+  with their units. The answer changes from about $`-99.78`$ K/s to about
+  $`12.08`$ K/s.
+- **Calculus II, Chapter 8, Exercise 4.** The curve $`y = (2x - 3)^{3/2}`$
+  exists only for $`x \ge \tfrac{3}{2}`$, but its length was asked for on the
+  interval from $`\tfrac{13}{9}`$ to $`\tfrac{3}{2}`$, where it has no points.
+  The interval now runs from $`\tfrac{3}{2}`$ to $`\tfrac{7}{3}`$, and the
+  length is $`\tfrac{7}{3}`$ in place of $`\tfrac{1}{27}`$.
+
+Each of the three related-rates solutions now begins by checking that the
+given numbers satisfy the equation. No other exercise is affected.
+
 ## Live graphs switched on
 
 The site now has a Desmos API key of its own, set in `assets/config.js`. An

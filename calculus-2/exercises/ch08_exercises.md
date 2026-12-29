@@ -18,7 +18,7 @@ Find the exact arc length of each curve:
 
 3. $`y = 4x\sqrt{x}`$ for $`0 \le x \le 8`$.
 
-4. $`y = (2x - 3)^{3/2}`$ for $`\dfrac{13}{9} \le x \le \dfrac{3}{2}`$.
+4. $`y = (2x - 3)^{3/2}`$ for $`\dfrac{3}{2} \le x \le \dfrac{7}{3}`$.
 
 5. $`y = \dfrac{x(x - 4)}{2}`$ for $`1 \le x \le 3`$.
 

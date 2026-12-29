@@ -171,6 +171,8 @@ The length is about $`90.96`$.
 
 ### Exercise 4
 
+*Where the curve lives.* The power $`(2x - 3)^{3/2}`$ is real only when $`2x - 3 \ge 0`$, that is, for $`x \ge \tfrac{3}{2}`$. The interval begins exactly there.
+
 *The derivative.* By the Chain Rule,
 
 ```math
@@ -186,7 +188,7 @@ y' = \frac{3}{2}\,(2x - 3)^{1/2}\cdot 2 = 3\sqrt{2x - 3}
 *The integral.*
 
 ```math
-L = \int_{13/9}^{3/2} \sqrt{18x - 26}\;dx
+L = \int_{3/2}^{7/3} \sqrt{18x - 26}\;dx
 ```
 
 *Find an antiderivative.* Because of the inner function $`18x - 26`$, divide by $`18`$:
@@ -202,15 +204,18 @@ L = \int_{13/9}^{3/2} \sqrt{18x - 26}\;dx
 
 ```math
 \begin{aligned}
-\text{at } x = \tfrac{3}{2}: &\qquad 18\cdot\tfrac{3}{2} - 26 = 1 \\
-\text{at } x = \tfrac{13}{9}: &\qquad 18\cdot\tfrac{13}{9} - 26 = 0
+\text{at } x = \tfrac{7}{3}: &\qquad 18\cdot\tfrac{7}{3} - 26 = 16 \\
+\text{at } x = \tfrac{3}{2}: &\qquad 18\cdot\tfrac{3}{2} - 26 = 1
 \end{aligned}
 ```
 
 Therefore
 
 ```math
-L = \frac{1}{27}\left(1^{3/2} - 0^{3/2}\right) = \frac{1}{27}
+\begin{aligned}
+L &= \frac{1}{27}\left(16^{3/2} - 1^{3/2}\right) \\[4pt]
+&= \frac{64 - 1}{27} = \frac{7}{3}
+\end{aligned}
 ```
 
 ### Exercise 5

@@ -649,15 +649,16 @@ L &amp;= \frac{1}{54}\left(289^{3/2} - 1^{3/2}\right) \\
 
 <div class="prob" id="ex4">
   <div class="prob-head"><span class="pn">Exercise 4</span></div>
-  <div class="prob-body"><p><span class="nb"><span class="tex">y = (2x - 3)^{3/2}</span></span> for <span class="nb"><span class="tex">\dfrac{13}{9} \le x \le \dfrac{3}{2}</span>.</span></p>
+  <div class="prob-body"><p><span class="nb"><span class="tex">y = (2x - 3)^{3/2}</span></span> for <span class="nb"><span class="tex">\dfrac{3}{2} \le x \le \dfrac{7}{3}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><em>The derivative.</em> By the Chain Rule,</p>
+    <div class="sol"><p><em>Where the curve lives.</em> The power <span class="nb"><span class="tex">(2x - 3)^{3/2}</span></span> is real only when <span class="nb"><span class="tex">2x - 3 \ge 0</span>,</span> that is, for <span class="nb"><span class="tex">x \ge \tfrac{3}{2}</span>.</span> The interval begins exactly there.</p>
+<p><em>The derivative.</em> By the Chain Rule,</p>
 <div class="eq"><div class="tex display">y' = \frac{3}{2}\,(2x - 3)^{1/2}\cdot 2 = 3\sqrt{2x - 3}</div></div>
 <p><em>The integrand.</em></p>
 <div class="eq"><div class="tex display">1 + (y')^2 = 1 + 9\,(2x - 3) = 18x - 26</div></div>
 <p><em>The integral.</em></p>
-<div class="eq"><div class="tex display">L = \int_{13/9}^{3/2} \sqrt{18x - 26}\;dx</div></div>
+<div class="eq"><div class="tex display">L = \int_{3/2}^{7/3} \sqrt{18x - 26}\;dx</div></div>
 <p><em>Find an antiderivative.</em> Because of the inner function <span class="nb"><span class="tex">18x - 26</span>,</span> divide by <span class="nb"><span class="tex">18</span>:</span></p>
 <div class="eq"><div class="tex display">\begin{aligned}
 \int (18x - 26)^{1/2}\,dx &amp;= \frac{1}{18}\cdot\frac{2}{3}\,(18x - 26)^{3/2} \\
@@ -665,11 +666,14 @@ L &amp;= \frac{1}{54}\left(289^{3/2} - 1^{3/2}\right) \\
 \end{aligned}</div></div>
 <p><em>Evaluate.</em> The inner function takes simple values at the two limits:</p>
 <div class="eq"><div class="tex display">\begin{aligned}
-\text{at } x = \tfrac{3}{2}: &amp;\qquad 18\cdot\tfrac{3}{2} - 26 = 1 \\
-\text{at } x = \tfrac{13}{9}: &amp;\qquad 18\cdot\tfrac{13}{9} - 26 = 0
+\text{at } x = \tfrac{7}{3}: &amp;\qquad 18\cdot\tfrac{7}{3} - 26 = 16 \\
+\text{at } x = \tfrac{3}{2}: &amp;\qquad 18\cdot\tfrac{3}{2} - 26 = 1
 \end{aligned}</div></div>
 <p>Therefore</p>
-<div class="eq"><div class="tex display">L = \frac{1}{27}\left(1^{3/2} - 0^{3/2}\right) = \frac{1}{27}</div></div>
+<div class="eq"><div class="tex display">\begin{aligned}
+L &amp;= \frac{1}{27}\left(16^{3/2} - 1^{3/2}\right) \\[4pt]
+&amp;= \frac{64 - 1}{27} = \frac{7}{3}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>

@@ -728,18 +728,27 @@ The expensive brick side is the short one, as one would expect.
 
 ### Exercise 20
 
-All three quantities are functions of time $`t`$, and a prime will mean a derivative with respect to $`t`$. Differentiate both sides of $`A^4 = B^2 C^3`$ with respect to $`t`$ first, and substitute the numbers only afterwards. The left side needs the Chain Rule, and the right side needs the Product Rule and then the Chain Rule:
+*Check the data.* The three given values have to satisfy the equation, and they do:
+
+```math
+\begin{aligned}
+A^4 &= 4^4 = 256 \\
+B^2C^3 &= (-2)^2(4)^3 = 256
+\end{aligned}
+```
+
+*Differentiate.* All three quantities are functions of time $`t`$, and a prime will mean a derivative with respect to $`t`$. Differentiate both sides of $`A^4 = B^2 C^3`$ with respect to $`t`$ first, and substitute the numbers only afterwards. The left side needs the Chain Rule, and the right side needs the Product Rule and then the Chain Rule:
 
 ```math
 4A^3 A' = 2B\,B'\,C^3 + B^2\cdot 3C^2\,C'
 ```
 
-Substitute $`A = 1`$, $`B = -2`$, $`B' = 3`$, $`C = -4`$ and $`C' = 5`$, one term at a time:
+*Substitute* $`A = 4`$, $`B = -2`$, $`B' = 3`$, $`C = 4`$ and $`C' = 5`$, one term at a time:
 
 ```math
 \begin{aligned}
-4A^3 A' &= 4(1)^3 A' = 4A' \\
-2B\,B'\,C^3 &= 2(-2)(3)(-64) = 768 \\
+4A^3 A' &= 4(4)^3 A' = 256A' \\
+2B\,B'\,C^3 &= 2(-2)(3)(64) = -768 \\
 3B^2 C^2\,C' &= 3(4)(16)(5) = 960
 \end{aligned}
 ```
@@ -747,24 +756,30 @@ Substitute $`A = 1`$, $`B = -2`$, $`B' = 3`$, $`C = -4`$ and $`C' = 5`$, one ter
 The equation becomes
 
 ```math
-4A' = 768 + 960 = 1728
+256A' = -768 + 960 = 192
 ```
 
 Therefore
 
 ```math
-\frac{dA}{dt} = \frac{1728}{4} = 432
+\frac{dA}{dt} = \frac{192}{256} = \frac{3}{4}
 ```
 
 ### Exercise 21
 
-Differentiate both sides of $`Z^2 - XY = 1`$ with respect to $`t`$, writing a prime for a derivative with respect to $`t`$. The product $`XY`$ needs the Product Rule, and the right side is a constant:
+*Check the data.* The given values satisfy the equation:
+
+```math
+Z^2 - XY = 2^2 - (3)(-1) = 4 + 3 = 7
+```
+
+*Differentiate* both sides of $`Z^2 - XY = 7`$ with respect to $`t`$, writing a prime for a derivative with respect to $`t`$. The product $`XY`$ needs the Product Rule, and the right side is a constant:
 
 ```math
 2Z\,Z' - \left(X'\,Y + X\,Y'\right) = 0
 ```
 
-Substitute $`Z = 2`$, $`X = 3`$, $`X' = 6`$, $`Y = -1`$ and $`Y' = -2`$:
+*Substitute* $`Z = 2`$, $`X = 3`$, $`X' = 6`$, $`Y = -1`$ and $`Y' = -2`$:
 
 ```math
 \begin{aligned}
@@ -981,6 +996,15 @@ s'(t) = 1 + 4t \qquad\Longrightarrow\qquad s'(1) = 5
 
 ### Exercise 28
 
+*Check the data.* The four given values satisfy the gas law:
+
+```math
+\begin{aligned}
+PV &= (60)(8.206) = 492.36 \\
+nRT &= (30)(0.08206)(200) = 492.36
+\end{aligned}
+```
+
 *Differentiate both sides of $`PV = nRT`$ with respect to $`t`$.* Here $`R`$ is a constant, and each side is a product of two changing quantities:
 
 ```math
@@ -991,9 +1015,9 @@ P'\,V + P\,V' = R\left(n'\,T + n\,T'\right)
 
 ```math
 \begin{aligned}
-P'\,V + P\,V' &= (-3)(100) + (60)(2) \\
-&= -300 + 120 \\
-&= -180
+P'\,V + P\,V' &= (-3)(8.206) + (60)(2) \\
+&= -24.618 + 120 \\
+&= 95.382
 \end{aligned}
 ```
 
@@ -1010,17 +1034,19 @@ R\left(n'\,T + n\,T'\right) &= 0.08206\,\big(4(200) + 30\,T'\big) \\
 
 ```math
 \begin{aligned}
--180 &= 65.648 + 2.4618\,T' \\
-2.4618\,T' &= -245.648 \\
-T' &\approx -99.78
+95.382 &= 65.648 + 2.4618\,T' \\
+2.4618\,T' &= 29.734 \\
+T' &\approx 12.08
 \end{aligned}
 ```
 
 So
 
 ```math
-\frac{dT}{dt} \approx -99.78\ \text{K/s}
+\frac{dT}{dt} \approx 12.08\ \text{K/s}
 ```
+
+The temperature is rising. The product $`PV`$ grows at the rate $`95.382`$, and the gas that is being added accounts for only $`65.648`$ of that at the present temperature. The rest has to come from a rise in $`T`$.
 
 ### Exercise 29
 

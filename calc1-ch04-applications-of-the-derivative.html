@@ -1166,33 +1166,40 @@ C(50) &amp;= 40(50) + 20(100) \\
 
 <div class="prob" id="ex20">
   <div class="prob-head"><span class="pn">Exercise 20</span></div>
-  <div class="prob-body"><p><span class="nb"><span class="tex">A^4 = B^2 C^3</span>.</span> Given <span class="tex">A = 1,\ B = -2,\ \frac{dB}{dt} = 3,\ C = -4,\ \frac{dC}{dt} = 5,</span> find <span class="nb"><span class="tex">\frac{dA}{dt}</span>.</span></p>
+  <div class="prob-body"><p><span class="nb"><span class="tex">A^4 = B^2 C^3</span>.</span> Given <span class="tex">A = 4,\ B = -2,\ \frac{dB}{dt} = 3,\ C = 4,\ \frac{dC}{dt} = 5,</span> find <span class="nb"><span class="tex">\frac{dA}{dt}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>All three quantities are functions of time <span class="nb"><span class="tex">t</span>,</span> and a prime will mean a derivative with respect to <span class="nb"><span class="tex">t</span>.</span> Differentiate both sides of <span class="nb"><span class="tex">A^4 = B^2 C^3</span></span> with respect to <span class="nb"><span class="tex">t</span></span> first, and substitute the numbers only afterwards. The left side needs the Chain Rule, and the right side needs the Product Rule and then the Chain Rule:</p>
-<div class="eq"><div class="tex display">4A^3 A' = 2B\,B'\,C^3 + B^2\cdot 3C^2\,C'</div></div>
-<p>Substitute <span class="nb"><span class="tex">A = 1</span>,</span> <span class="nb"><span class="tex">B = -2</span>,</span> <span class="nb"><span class="tex">B' = 3</span>,</span> <span class="nb"><span class="tex">C = -4</span></span> and <span class="nb"><span class="tex">C' = 5</span>,</span> one term at a time:</p>
+    <div class="sol"><p><em>Check the data.</em> The three given values have to satisfy the equation, and they do:</p>
 <div class="eq"><div class="tex display">\begin{aligned}
-4A^3 A' &amp;= 4(1)^3 A' = 4A' \\
-2B\,B'\,C^3 &amp;= 2(-2)(3)(-64) = 768 \\
+A^4 &amp;= 4^4 = 256 \\
+B^2C^3 &amp;= (-2)^2(4)^3 = 256
+\end{aligned}</div></div>
+<p><em>Differentiate.</em> All three quantities are functions of time <span class="nb"><span class="tex">t</span>,</span> and a prime will mean a derivative with respect to <span class="nb"><span class="tex">t</span>.</span> Differentiate both sides of <span class="nb"><span class="tex">A^4 = B^2 C^3</span></span> with respect to <span class="nb"><span class="tex">t</span></span> first, and substitute the numbers only afterwards. The left side needs the Chain Rule, and the right side needs the Product Rule and then the Chain Rule:</p>
+<div class="eq"><div class="tex display">4A^3 A' = 2B\,B'\,C^3 + B^2\cdot 3C^2\,C'</div></div>
+<p><em>Substitute</em> <span class="nb"><span class="tex">A = 4</span>,</span> <span class="nb"><span class="tex">B = -2</span>,</span> <span class="nb"><span class="tex">B' = 3</span>,</span> <span class="nb"><span class="tex">C = 4</span></span> and <span class="nb"><span class="tex">C' = 5</span>,</span> one term at a time:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+4A^3 A' &amp;= 4(4)^3 A' = 256A' \\
+2B\,B'\,C^3 &amp;= 2(-2)(3)(64) = -768 \\
 3B^2 C^2\,C' &amp;= 3(4)(16)(5) = 960
 \end{aligned}</div></div>
 <p>The equation becomes</p>
-<div class="eq"><div class="tex display">4A' = 768 + 960 = 1728</div></div>
+<div class="eq"><div class="tex display">256A' = -768 + 960 = 192</div></div>
 <p>Therefore</p>
-<div class="eq"><div class="tex display">\frac{dA}{dt} = \frac{1728}{4} = 432</div></div>
+<div class="eq"><div class="tex display">\frac{dA}{dt} = \frac{192}{256} = \frac{3}{4}</div></div>
 </div>
   </details>
 </div>
 
 <div class="prob" id="ex21">
   <div class="prob-head"><span class="pn">Exercise 21</span></div>
-  <div class="prob-body"><p><span class="nb"><span class="tex">Z^2 - XY = 1</span>.</span> Given <span class="tex">Z = 2,\ Y = -1,\ \frac{dY}{dt} = -2,\ X = 3,\ \frac{dX}{dt} = 6,</span> find <span class="nb"><span class="tex">\frac{dZ}{dt}</span>.</span></p>
+  <div class="prob-body"><p><span class="nb"><span class="tex">Z^2 - XY = 7</span>.</span> Given <span class="tex">Z = 2,\ Y = -1,\ \frac{dY}{dt} = -2,\ X = 3,\ \frac{dX}{dt} = 6,</span> find <span class="nb"><span class="tex">\frac{dZ}{dt}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Differentiate both sides of <span class="nb"><span class="tex">Z^2 - XY = 1</span></span> with respect to <span class="nb"><span class="tex">t</span>,</span> writing a prime for a derivative with respect to <span class="nb"><span class="tex">t</span>.</span> The product <span class="nb"><span class="tex">XY</span></span> needs the Product Rule, and the right side is a constant:</p>
+    <div class="sol"><p><em>Check the data.</em> The given values satisfy the equation:</p>
+<div class="eq"><div class="tex display">Z^2 - XY = 2^2 - (3)(-1) = 4 + 3 = 7</div></div>
+<p><em>Differentiate</em> both sides of <span class="nb"><span class="tex">Z^2 - XY = 7</span></span> with respect to <span class="nb"><span class="tex">t</span>,</span> writing a prime for a derivative with respect to <span class="nb"><span class="tex">t</span>.</span> The product <span class="nb"><span class="tex">XY</span></span> needs the Product Rule, and the right side is a constant:</p>
 <div class="eq"><div class="tex display">2Z\,Z' - \left(X'\,Y + X\,Y'\right) = 0</div></div>
-<p>Substitute <span class="nb"><span class="tex">Z = 2</span>,</span> <span class="nb"><span class="tex">X = 3</span>,</span> <span class="nb"><span class="tex">X' = 6</span>,</span> <span class="nb"><span class="tex">Y = -1</span></span> and <span class="nb"><span class="tex">Y' = -2</span>:</span></p>
+<p><em>Substitute</em> <span class="nb"><span class="tex">Z = 2</span>,</span> <span class="nb"><span class="tex">X = 3</span>,</span> <span class="nb"><span class="tex">X' = 6</span>,</span> <span class="nb"><span class="tex">Y = -1</span></span> and <span class="nb"><span class="tex">Y' = -2</span>:</span></p>
 <div class="eq"><div class="tex display">\begin{aligned}
 2(2)\,Z' - \big(6(-1) + 3(-2)\big) &amp;= 0 \\
 4Z' - (-12) &amp;= 0 \\
@@ -1341,16 +1348,21 @@ c' &amp;= -\frac{1}{5}
 
 <div class="prob" id="ex28">
   <div class="prob-head"><span class="pn">Exercise 28</span></div>
-  <div class="prob-body"><p>Ideal Gas Law <span class="nb"><span class="tex">PV = nRT</span></span> <span class="nb">(<span class="tex">R = 0.08206</span>).</span> When <span class="tex">P = 60\text{ atm},\ V = 100\text{ L},\ n = 30\text{ mol},\ T = 200\text{ K}</span> with <span class="nb"><span class="tex">\frac{dP}{dt} = -3,\ \frac{dV}{dt} = 2,\ \frac{dn}{dt} = 4</span>,</span> find <span class="nb"><span class="tex">\frac{dT}{dt}</span>.</span></p>
+  <div class="prob-body"><p>Ideal Gas Law <span class="nb"><span class="tex">PV = nRT</span></span> <span class="nb">(<span class="tex">R = 0.08206</span>).</span> When <span class="tex">P = 60\text{ atm},\ V = 8.206\text{ L},\ n = 30\text{ mol},\ T = 200\text{ K}</span> with <span class="tex">\frac{dP}{dt} = -3\text{ atm/s},\ \frac{dV}{dt} = 2\text{ L/s},\ \frac{dn}{dt} = 4\text{ mol/s},</span> find <span class="nb"><span class="tex">\frac{dT}{dt}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><em>Differentiate both sides of <span class="nb"><span class="tex">PV = nRT</span></span> with respect to <span class="nb"><span class="tex">t</span>.</span></em> Here <span class="nb"><span class="tex">R</span></span> is a constant, and each side is a product of two changing quantities:</p>
+    <div class="sol"><p><em>Check the data.</em> The four given values satisfy the gas law:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+PV &amp;= (60)(8.206) = 492.36 \\
+nRT &amp;= (30)(0.08206)(200) = 492.36
+\end{aligned}</div></div>
+<p><em>Differentiate both sides of <span class="nb"><span class="tex">PV = nRT</span></span> with respect to <span class="nb"><span class="tex">t</span>.</span></em> Here <span class="nb"><span class="tex">R</span></span> is a constant, and each side is a product of two changing quantities:</p>
 <div class="eq"><div class="tex display">P'\,V + P\,V' = R\left(n'\,T + n\,T'\right)</div></div>
 <p><em>The left side.</em></p>
 <div class="eq"><div class="tex display">\begin{aligned}
-P'\,V + P\,V' &amp;= (-3)(100) + (60)(2) \\
-&amp;= -300 + 120 \\
-&amp;= -180
+P'\,V + P\,V' &amp;= (-3)(8.206) + (60)(2) \\
+&amp;= -24.618 + 120 \\
+&amp;= 95.382
 \end{aligned}</div></div>
 <p><em>The right side</em>, with <span class="nb"><span class="tex">T'</span></span> still unknown:</p>
 <div class="eq"><div class="tex display">\begin{aligned}
@@ -1359,12 +1371,13 @@ R\left(n'\,T + n\,T'\right) &amp;= 0.08206\,\big(4(200) + 30\,T'\big) \\
 \end{aligned}</div></div>
 <p><em>Solve for <span class="nb"><span class="tex">T'</span>.</span></em></p>
 <div class="eq"><div class="tex display">\begin{aligned}
--180 &amp;= 65.648 + 2.4618\,T' \\
-2.4618\,T' &amp;= -245.648 \\
-T' &amp;\approx -99.78
+95.382 &amp;= 65.648 + 2.4618\,T' \\
+2.4618\,T' &amp;= 29.734 \\
+T' &amp;\approx 12.08
 \end{aligned}</div></div>
 <p>So</p>
-<div class="eq"><div class="tex display">\frac{dT}{dt} \approx -99.78\ \text{K/s}</div></div>
+<div class="eq"><div class="tex display">\frac{dT}{dt} \approx 12.08\ \text{K/s}</div></div>
+<p>The temperature is rising. The product <span class="nb"><span class="tex">PV</span></span> grows at the rate <span class="nb"><span class="tex">95.382</span>,</span> and the gas that is being added accounts for only <span class="nb"><span class="tex">65.648</span></span> of that at the present temperature. The rest has to come from a rise in <span class="nb"><span class="tex">T</span>.</span></p>
 </div>
   </details>
 </div>

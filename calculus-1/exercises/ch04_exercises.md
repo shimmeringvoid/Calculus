@@ -58,9 +58,9 @@
 
 ## Section 4.4: Related Rates *(Complete Original 10-Problem Set)*
 
-20. $`A^4 = B^2 C^3`$. Given $`A = 1,\ B = -2,\ \frac{dB}{dt} = 3,\ C = -4,\ \frac{dC}{dt} = 5`$, find $`\frac{dA}{dt}`$.
+20. $`A^4 = B^2 C^3`$. Given $`A = 4,\ B = -2,\ \frac{dB}{dt} = 3,\ C = 4,\ \frac{dC}{dt} = 5`$, find $`\frac{dA}{dt}`$.
 
-21. $`Z^2 - XY = 1`$. Given $`Z = 2,\ Y = -1,\ \frac{dY}{dt} = -2,\ X = 3,\ \frac{dX}{dt} = 6`$, find $`\frac{dZ}{dt}`$.
+21. $`Z^2 - XY = 7`$. Given $`Z = 2,\ Y = -1,\ \frac{dY}{dt} = -2,\ X = 3,\ \frac{dX}{dt} = 6`$, find $`\frac{dZ}{dt}`$.
 
 22. A cylinder's radius shrinks at $`2\text{ cm/s}`$ while its height grows at $`3\text{ cm/s}`$. Find $`\frac{dV}{dt}`$ when $`r = 10\text{ cm},\ h = 18\text{ cm}`$.
 
@@ -74,6 +74,6 @@
 
 27. A cube's edge grows as $`s(t) = 1 + t + 2t^2`$ (meters, seconds). Find $`\frac{dV}{dt}`$ at $`t = 1`$.
 
-28. Ideal Gas Law $`PV = nRT`$ ($`R = 0.08206`$). When $`P = 60\text{ atm},\ V = 100\text{ L},\ n = 30\text{ mol},\ T = 200\text{ K}`$ with $`\frac{dP}{dt} = -3,\ \frac{dV}{dt} = 2,\ \frac{dn}{dt} = 4`$, find $`\frac{dT}{dt}`$.
+28. Ideal Gas Law $`PV = nRT`$ ($`R = 0.08206`$). When $`P = 60\text{ atm},\ V = 8.206\text{ L},\ n = 30\text{ mol},\ T = 200\text{ K}`$ with $`\frac{dP}{dt} = -3\text{ atm/s},\ \frac{dV}{dt} = 2\text{ L/s},\ \frac{dn}{dt} = 4\text{ mol/s}`$, find $`\frac{dT}{dt}`$.
 
 29. A $`6\text{-ft}`$ tall person walks away from a $`20\text{-ft}`$ lamppost at $`3\text{ mph}`$. How fast is the tip of their shadow moving along the ground when they are $`15\text{ ft}`$ from the lamppost?
